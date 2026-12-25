@@ -144,6 +144,10 @@ ${PAPER_CSS}
 .hud-sheet-picture canvas { flex: none; }
 /* An icon hangs in the arch with a margin round it; a portrait fills it. */
 .hud-sheet-picture canvas:not(.hud-portrait) { scale: 0.8; }
+/* With the lantern lit behind it, since half of what's in town is plum too. */
+.hud-sheet-picture:has(canvas:not(.hud-portrait)) {
+  background: radial-gradient(circle at 50% 45%, ${T.card}, ${T.glow} 78%);
+}
 .hud-sheet-picture .hud-portrait { border: none; border-radius: 0; background: none; }
 /* Its sections, a tab each: a row of folder tabs on the body's edge, the one shown lit. */
 .hud-sheet-tabs {

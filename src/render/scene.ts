@@ -117,7 +117,9 @@ const WALK_FRAME_MS = 140;
 const FEET_BELOW_CENTRE = 14;
 
 /** She carries a little light of her own after dark, so she is never lost in it. */
-export const HER_LIGHT = { radius: 40, strength: 0.45 };
+export const HER_LIGHT = { radius: 44, strength: 0.55 };
+/** And each of her neighbours a little less, which is still enough to know them by. */
+const FOLK_LIGHT = { radius: 36, strength: 0.5 };
 
 /** Bakes the keys of a palette that light up, with every other key left clear. */
 export function glowOf(
@@ -391,6 +393,15 @@ export function drawLight(
     radius: HER_LIGHT.radius,
     strength: HER_LIGHT.strength * light.lamps,
   });
+  // Everyone about carries a little of the lantern's light, so a face is a face after dark.
+  for (const n of light.lamps > 0 ? world.neighbourhood.neighboursIn(world.scene) : []) {
+    lights.push({
+      x: Math.round(n.x) - cam.x,
+      y: Math.round(n.y) - cam.y - 12,
+      radius: FOLK_LIGHT.radius,
+      strength: FOLK_LIGHT.strength * light.lamps,
+    });
+  }
   lighting.apply(ctx, light, lights, soften, tint, season);
   if (light.lamps <= 0 || !drawables.some((d) => d.glow)) return;
 
