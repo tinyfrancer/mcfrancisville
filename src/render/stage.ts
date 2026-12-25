@@ -24,9 +24,12 @@ const stages = new WeakMap<object, Behind>();
 /** Each canvas's stage, so one that's drawn on again and again is only dressed once. */
 const fronts = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
 
-/** How fine the stage is for a screen that shows `scale` device pixels to a world pixel. */
-export function resFor(scale: number): number {
-  return Math.min(FINEST, Math.max(2, Math.round(scale)));
+/**
+ * How fine the stage is for a screen that shows `scale` device pixels to a world pixel; two at the
+ * most when the phone is `easing` off (`pace.ts`).
+ */
+export function resFor(scale: number, easing = false): number {
+  return Math.min(easing ? 2 : FINEST, Math.max(2, Math.round(scale)));
 }
 
 /** The canvas really drawn on behind a stage, or the canvas itself where there's none. */

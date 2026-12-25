@@ -31,7 +31,7 @@ describe('the stage', () => {
   });
 
   it('is two or three times finer, whatever the phone', () => {
-    expect([1, 2, 3, 6].map(resFor)).toEqual([2, 2, 3, 3]);
+    expect([1, 2, 3, 6].map((scale) => resFor(scale))).toEqual([2, 2, 3, 3]);
   });
 
   it('says how big a picture of the HUD’s is, apart from how fine', () => {

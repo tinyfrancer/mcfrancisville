@@ -555,7 +555,7 @@ async function delights() {
     );
     await page.screenshot({ path: '.smoke/delights-caw.png' });
   }
-  await tapToastAway();
+  if ((await page.locator('.hud-toast-shown').count()) > 0) await tapToastAway();
 
   await page.evaluate(() => window.world.travel.home());
   await stepUntil(() => window.world.scene === 'home', 'she flies home');

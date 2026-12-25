@@ -18,6 +18,7 @@ import { runningStandalone } from './persistence/persist';
 import { registerServiceWorker } from './pwa';
 import { SoundBoard } from './audio/SoundBoard';
 import { showGallery } from './render/gallery';
+import { Pace } from './render/pace';
 import { beginFrame, canvasBehind, refine, resFor, stageOf } from './render/stage';
 import { fitPixelScale, fitRoom, placeBetweenBars, TILES_ACROSS } from './render/pixelScale';
 import { readCloseness, writeCloseness } from './settings';
@@ -221,6 +222,7 @@ function startGame(): void {
     return `${shownCloseness()}:${inside ? `${inside.width}x${inside.height}` : 'out'}`;
   };
   let fitted = '';
+  const pace = new Pace();
   const resize = () => {
     // Refitted for a place she has just gone to: the frame she left is kept before it's cleared.
     leaving();
@@ -236,7 +238,7 @@ function startGame(): void {
       ? fitRoom(room.width, room.height, dpr, inside, tiles)
       : fitPixelScale(room.width, room.height, dpr, tiles);
     fitted = fitFor();
-    refine(canvas, resFor(fit.scale));
+    refine(canvas, resFor(fit.scale, pace.easing));
     canvas.width = fit.width;
     canvas.height = fit.height;
     canvas.style.left = `${room.left}px`;
@@ -288,10 +290,12 @@ function startGame(): void {
   let last = performance.now();
   const frame = (now: number) => {
     const started = performance.now();
-    const delta = Math.min(now - last, MAX_FRAME_MS);
+    const gap = now - last;
+    const delta = Math.min(gap, MAX_FRAME_MS);
     last = now;
     // With her camera up the town holds still (1.5's G5); only the view's own clock moves on.
     if (!manual && !world.posing) steps.advance(delta, tick);
+    if (pace.frame(gap) && !manual) resize();
     if (fitFor() !== fitted) resize();
     drawFrame(now);
     placeBed();

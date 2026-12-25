@@ -40,6 +40,8 @@ ${PAPER_CSS}
   letter-spacing: 0.2px;
   box-shadow: ${laid(2)};
 }
+/* What she's writing in is ringed as what she's chosen is. */
+.hud input:focus, .hud textarea:focus { outline: 3px solid ${T.accentButton}; outline-offset: 0; }
 /* What's said about a thing is reading, not a sign: the page's own hand, even on a button. */
 .hud small { font-family: ${T.font}; font-weight: 400; letter-spacing: 0; line-height: 1.3; }
 .hud button:active { transform: translateY(2px); box-shadow: ${laid(0)}; }
@@ -398,9 +400,10 @@ ${PAPER_CSS}
 .hud-item-text .hud-eats[hidden] { display: none; }
 .hud-item-card .hud-row { grid-column: 1 / -1; margin-top: 8px; gap: 8px; }
 .hud-item-card .hud-row[hidden] { display: none; }
-.hud-how-many { display: flex; align-items: center; gap: 4px; }
+/* First in its row, so the button it prices can grow and wrap without moving it off her thumb. */
+.hud-how-many { order: -1; display: flex; align-items: center; gap: 4px; }
 .hud-how-many .hud-chip { width: ${T.touchMin}px; padding: 0; font-size: 20px; }
-.hud-how-many-n { min-width: 2ch; text-align: center; font: 400 21px ${T.display}; color: ${T.text}; }
+.hud-how-many-n { min-width: 2.4em; text-align: center; font: 400 21px ${T.display}; color: ${T.text}; }
 .hud-colours { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .hud-colours small { color: ${T.muted}; font-size: 13px; }
 .hud-colours p { margin: 2px 0 0 !important; font-size: 14px !important; }
@@ -1072,7 +1075,8 @@ ${CAMERA_CSS}
   font-size: 16px;
   line-height: 1.35;
   color: ${T.onDark};
-  text-shadow: 0 1px 4px ${T.dark};
+  /* On a festival's day it runs down as far as the moon, so it brings its own dark with it. */
+  text-shadow: 0 1px 2px ${T.dark}, 0 0 7px ${T.dark}, 0 0 14px ${T.dark};
 }
 .hud-title-festival { margin: 0; font: 400 22px/1.2 ${T.display}; color: ${T.glow}; text-shadow: 0 1px 4px ${T.dark}; }
 .hud-title-festival small { display: block; font: 400 15px ${T.font}; color: ${T.onDark}; }
