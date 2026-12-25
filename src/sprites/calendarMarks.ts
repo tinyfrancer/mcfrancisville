@@ -172,7 +172,7 @@ export const CALENDAR_MARKS: Record<CalendarId, ItemArt> = {
       }
       s.set(7, 7, 'e').set(9, 7, 'e');
     },
-    { b: C.plum, e: C.candle },
+    { b: C.night, e: C.candle },
   ),
   // The weeks a season beyond October (V1's R3): a blossom, sparklers, and a string of lights.
   blossomWeek: mark(

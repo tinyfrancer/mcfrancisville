@@ -21,16 +21,14 @@ type Ctx = CanvasRenderingContext2D;
 const CROP = { tx: 1, ty: 3, w: 8, h: 9 };
 /** Where she stands in the town: on the path in front of her door. */
 const HER = { tx: 4, ty: 10 };
-/** The most and least of the dark garden along the foot, in world pixels, where the words sit. */
-const FRONT = { least: 60, most: 104 };
 /** The least sky over the town, on a phone on its side. */
 const LEAST_SKY = 110;
 
-/** How deep the garden along the foot is in a picture `height` tall: a good part of what's spare. */
-function frontOf(height: number): number {
-  const spare = height - CROP.h * TILE_SIZE;
-  return Math.min(FRONT.most, Math.max(FRONT.least, Math.round(spare * 0.4)));
-}
+/**
+ * How deep the garden along the foot is, in world pixels: room for the button, on a phone held up,
+ * and for the words beside it on its side.
+ */
+const FRONT = { tall: 70, wide: 60 };
 
 /** How big the title's picture is, in world pixels, to fill a screen `wide` × `tall`. */
 export function titleSize(wide: number, tall: number): { width: number; height: number } {
@@ -58,7 +56,7 @@ export function drawTitleScene(
   screen: { wide: number; tall: number },
 ): number {
   const { width, height } = titleSize(screen.wide, screen.tall);
-  const front = frontOf(height);
+  const front = screen.tall >= screen.wide ? FRONT.tall : FRONT.wide;
   const horizon = height - front - (CROP.h * TILE_SIZE - 30);
   const paint = (ctx: Ctx) => {
     paintSky(ctx, width, horizon, day);
@@ -76,7 +74,12 @@ export function drawTitleScene(
 function paintSky(ctx: Ctx, width: number, horizon: number, day: string): void {
   skySheets(ctx, width, horizon + 40, T.sky, horizon + 8);
   const random = seeded(hashString('title-stars'));
-  const moon = { x: width * 0.74, y: Math.max(40, horizon * 0.42), r: Math.min(34, horizon * 0.2) };
+  // It rises behind the castle, low, so the words over it are never read across its face.
+  const moon = {
+    x: Math.max(6, width * 0.06) + 48,
+    y: horizon - 46,
+    r: Math.min(42, horizon * 0.26),
+  };
   for (let k = 0; k < width / 6; k++) {
     const x = random() * width;
     const y = random() * horizon * 0.72;

@@ -206,9 +206,9 @@ export const SPROUT: SpriteSource = drawSprout();
 /** A leafy clump, for what grows low. */
 function drawLow(): SpriteSource {
   const s = mound(new Sketch(SIZE, SIZE));
-  s.sphere(16, 12, 8, 7, 'dllL', { dither: true });
-  s.sphere(9, 18, 7, 6, 'dllL', { dither: true }).sphere(23, 18, 7, 6, 'dllL', { dither: true });
-  s.sphere(16, 21, 9, 5, 'dllL', { dither: true });
+  s.sphere(16, 12, 8, 7, 'dllL');
+  s.sphere(9, 18, 7, 6, 'dllL').sphere(23, 18, 7, 6, 'dllL');
+  s.sphere(16, 21, 9, 5, 'dllL');
   s.line(16, 9, 16, 14, 'd').line(9, 16, 11, 20, 'd').line(23, 16, 21, 20, 'd');
   s.outline(LEAF_LINE);
   return s.toSource();
@@ -486,7 +486,7 @@ function spike(): Sketch {
 /** A marigold: a round, frilly orange pompom. */
 function marigold(): Sketch {
   const s = new Sketch(8, 8);
-  s.sphere(4, 4, 3.5, 3.5, 'qnNh', { dither: true });
+  s.sphere(4, 4, 3.5, 3.5, 'qnNh');
   s.set(2, 2, 'n').set(5, 3, 'n').set(3, 5, 'N');
   s.outline({ n: 'q', N: 'q', h: 'q' });
   return s;

@@ -194,7 +194,7 @@ const PICNIC_TABLE = (() => {
 const PUMPKIN_PILE = (() => {
   const s = new Sketch(32, 36);
   const pumpkin = (cx: number, cy: number, rx: number, ry: number) => {
-    ball(s, cx, cy, rx, ry, ACCENT, { dither: true });
+    ball(s, cx, cy, rx, ry, ACCENT);
     for (const dx of [-rx / 2, 0, rx / 2]) {
       s.rect(
         Math.round(cx + dx),

@@ -123,7 +123,7 @@ const SPAN = FAR * 2 + 1;
 const reaches = new Map<string, Float32Array[]>();
 /** How round big shapes are cut, and how close to its own pixels fine work is (letters, faces). */
 const SOFT = 1.02;
-const FINE = 0.52;
+const FINE = 0.7;
 
 function reachOf(res: number, soft: number): Float32Array[] {
   const key = `${res}:${soft}`;
@@ -143,7 +143,7 @@ function reachOf(res: number, soft: number): Float32Array[] {
 }
 
 /** How much harder a line one pixel wide pulls, so an eyelash isn't cut away with the corners. */
-const THIN = 1.75;
+const THIN = 2.25;
 /** How much lighter or darker than both its sides a line must be to be one. */
 const LINE = 11;
 
@@ -209,7 +209,7 @@ export function cutPaper(source: Raster, res: number, options: CutOptions = {}):
       const slant =
         (sheet[at - gw - 1] === id && sheet[at + gw + 1] === id) ||
         (sheet[at - gw + 1] === id && sheet[at + gw - 1] === id);
-      if (across && down) pull[at] = slant ? THIN : THIN * 0.8;
+      if (across && down) pull[at] = slant ? THIN : THIN * 1.35;
       else if (across || down) pull[at] = THIN * 0.72;
     }
   }

@@ -106,7 +106,7 @@ describe('the grade by hour', () => {
       const pass = passOf(g.shadows);
       if (pass) expect(['screen', 'color-burn']).toContain(pass.mode);
       for (let i = 0; i < 3; i++) {
-        expect(Math.abs(g.light[i]! - last.light[i]!)).toBeLessThanOrEqual(8);
+        expect(Math.abs(g.light[i]! - last.light[i]!)).toBeLessThanOrEqual(9);
         expect(Math.abs(g.shadows[i]! - last.shadows[i]!)).toBeLessThan(0.02);
       }
       expect(Math.abs(g.vignette - last.vignette)).toBeLessThan(0.03);

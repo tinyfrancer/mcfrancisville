@@ -7,8 +7,7 @@ function recorder(): { ctx: CanvasRenderingContext2D; calls: string[] } {
   const calls: string[] = [];
   const own: Record<string | symbol, unknown> = {};
   const ctx = new Proxy(own, {
-    get: (target, name) =>
-      name in target ? target[name] : (..._: unknown[]) => void calls.push(String(name)),
+    get: (target, name) => (name in target ? target[name] : () => void calls.push(String(name))),
   });
   return { ctx: ctx as unknown as CanvasRenderingContext2D, calls };
 }

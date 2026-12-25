@@ -4,6 +4,8 @@ import { TOWN } from '../../src/data/maps';
 import { Ground } from '../../src/render/ground';
 import { parseMap } from '../../src/systems/grid';
 
+const pixels = (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) });
+
 /**
  * The ground's chunks through the seasons (V1's L4): jsdom has no canvas, so each context is a
  * stand-in that takes every call and draws nothing, which is all the bookkeeping needs.
@@ -14,10 +16,10 @@ function stubContext(): CanvasRenderingContext2D {
     {
       get: (_target, name) =>
         name === 'getImageData'
-          ? (_x: number, _y: number, w: number, h: number) => ({
-              data: new Uint8ClampedArray(w * h * 4),
-            })
-          : () => undefined,
+          ? (_x: number, _y: number, w: number, h: number) => pixels(w, h)
+          : name === 'createImageData'
+            ? pixels
+            : () => undefined,
       set: () => true,
     },
   );

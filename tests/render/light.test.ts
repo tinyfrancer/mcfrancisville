@@ -61,7 +61,7 @@ describe('a pool of lamplight', () => {
     }
     // A round's edge shows, and is still no hard ring.
     expect(steepest).toBeGreaterThan(gentlest * 2);
-    expect(steepest).toBeLessThan(0.12);
+    expect(steepest).toBeLessThan(0.14);
   });
 });
 

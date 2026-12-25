@@ -134,14 +134,14 @@ describe('the collection', () => {
 });
 
 describe('icons', () => {
-  it('are scaled to the largest whole number that fits the box', () => {
+  it('fill their box, whatever size they were drawn at: a cut edge has no pixels to keep whole', () => {
     const canvas = document.createElement('canvas');
     for (const [side, box, size] of [
       [16, 48, '48px'],
       [24, 48, '48px'],
       [32, 64, '64px'],
       [64, 64, '64px'],
-      [32, 48, '32px'],
+      [32, 48, '48px'],
     ] as const) {
       canvas.width = side;
       canvas.height = side;

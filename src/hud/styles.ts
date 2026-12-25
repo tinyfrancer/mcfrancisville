@@ -40,6 +40,8 @@ ${PAPER_CSS}
   letter-spacing: 0.2px;
   box-shadow: ${laid(2)};
 }
+/* What's said about a thing is reading, not a sign: the page's own hand, even on a button. */
+.hud small { font-family: ${T.font}; font-weight: 400; letter-spacing: 0; line-height: 1.3; }
 .hud button:active { transform: translateY(2px); box-shadow: ${laid(0)}; }
 .hud button:disabled { opacity: 0.45; }
 .hud-bar {
@@ -138,6 +140,8 @@ ${PAPER_CSS}
   box-shadow: ${HOLE};
 }
 .hud-sheet-picture canvas { flex: none; }
+/* An icon hangs in the arch with a margin round it; a portrait fills it. */
+.hud-sheet-picture canvas:not(.hud-portrait) { scale: 0.8; }
 .hud-sheet-picture .hud-portrait { border: none; border-radius: 0; background: none; }
 /* Its sections, a tab each: a row of folder tabs on the body's edge, the one shown lit. */
 .hud-sheet-tabs {
@@ -1047,7 +1051,7 @@ ${CAMERA_CSS}
   background: linear-gradient(${T.dark}, ${T.stage});
 }
 /* The title is the whole screen: a pop-up book open at her house, its words on the sky and the grass. */
-.hud-title { isolation: isolate; justify-content: flex-start; gap: 8px; padding-top: calc(env(safe-area-inset-top) + 40px); }
+.hud-title { isolation: isolate; justify-content: flex-start; gap: 8px; padding-top: calc(env(safe-area-inset-top) + 32px); }
 .hud-title h1 {
   display: flex;
   margin: 0;
@@ -1070,10 +1074,10 @@ ${CAMERA_CSS}
   color: ${T.onDark};
   text-shadow: 0 1px 4px ${T.dark};
 }
-.hud-title-art + * { margin-top: auto; }
 .hud-title-festival { margin: 0; font: 400 22px/1.2 ${T.display}; color: ${T.glow}; text-shadow: 0 1px 4px ${T.dark}; }
 .hud-title-festival small { display: block; font: 400 15px ${T.font}; color: ${T.onDark}; }
-.hud .hud-title-begin { min-width: 220px; min-height: 54px; font-size: 24px; }
+/* Down in the grass along the foot, under her thumb; the words keep to the sky. */
+.hud .hud-title-begin { min-width: 220px; min-height: 54px; margin-top: auto; font-size: 24px; }
 .hud-dedication { gap: 20px; }
 .hud-dedication-line {
   margin: 0;

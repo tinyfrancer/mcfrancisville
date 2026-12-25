@@ -10,6 +10,9 @@ import { THEME as T } from '../ui/theme';
 
 const FONTS = `${import.meta.env.BASE_URL}fonts/`;
 
+/** Every letter but the ×, which this face cuts as a crossed box: Andika's is used for that. */
+const SIGNS = 'unicode-range: U+0000-00D6, U+00D8-FFFF;';
+
 const face = (family: string, file: string, weight: number, more = '') => `
 @font-face {
   font-family: '${family}';
@@ -131,8 +134,8 @@ export const HOLE = `inset 0 2px 3px ${T.fieldShade}, inset 1.5px 0 2px ${T.fiel
 export const GRAINED = GRAIN;
 
 export const PAPER_CSS = `
-${face('Londrina Solid', 'londrina-solid-latin-400-normal.woff2', 400)}
-${face('Londrina Solid', 'londrina-solid-latin-900-normal.woff2', 900)}
+${face('Londrina Solid', 'londrina-solid-latin-400-normal.woff2', 400, SIGNS)}
+${face('Londrina Solid', 'londrina-solid-latin-900-normal.woff2', 900, SIGNS)}
 ${face('Andika', 'andika-latin-400-normal.woff2', 400, 'size-adjust: 94%;')}
 ${face('Andika', 'andika-latin-700-normal.woff2', 700, 'size-adjust: 94%;')}
 /* A picture is finer than it's shown (\`render/stage.ts\`), so it says its size; a class can say another. */

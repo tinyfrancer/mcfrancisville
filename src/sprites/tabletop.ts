@@ -279,7 +279,7 @@ const HOURGLASS = (() => {
 const CANDY_PAIL = (() => {
   const s = new Sketch(32, 28);
   s.line(6, 10, 9, 3, INK).line(9, 3, 16, 1, INK).line(16, 1, 23, 3, INK).line(23, 3, 26, 10, INK);
-  ball(s, 16, 17, 11, 8.5, ACCENT, { dither: true });
+  ball(s, 16, 17, 11, 8.5, ACCENT);
   for (const x of [11, 16, 21]) s.rect(x, 10, 1, 14, shadeOf(ACCENT));
   s.rect(7, 9, 18, 2, darkOf(ACCENT));
   for (const [x, y, key] of [

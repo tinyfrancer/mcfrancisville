@@ -13,6 +13,7 @@ const DOM = [
   'tests/audio/heard.test.ts',
   'tests/errorNotes.test.ts',
   'tests/render/ground.test.ts',
+  'tests/render/stage.test.ts',
   'tests/render/transition.test.ts',
   'tests/wiring/keeping.test.ts',
   'tests/wiring/perf.test.ts',

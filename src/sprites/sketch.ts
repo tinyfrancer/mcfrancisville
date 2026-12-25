@@ -98,17 +98,9 @@ export class Sketch {
 
   /**
    * A round thing lit from the top left: an ellipse filled from `ramp`, a string of keys from the
-   * darkest tone to the lightest, each step a clean band: a sheet of paper laid on the last. (Art
-   * from before the paper asked some to be dithered between; paper has no in-between.)
+   * darkest tone to the lightest, each step a clean band: a sheet of paper laid on the last.
    */
-  sphere(
-    cx: number,
-    cy: number,
-    rx: number,
-    ry: number,
-    ramp: string,
-    _options: { dither?: boolean } = {},
-  ): this {
+  sphere(cx: number, cy: number, rx: number, ry: number, ramp: string): this {
     this.eachInEllipse(cx, cy, rx, ry, (x, y) => {
       const nx = (x + 0.5 - cx) / rx;
       const ny = (y + 0.5 - cy) / ry;

@@ -227,7 +227,7 @@ export const PALETTE = {
   lightDawn: '#f3cfd2',
   lightDay: '#fff9ee',
   lightGolden: '#ffdcc4',
-  lightDusk: '#c6a0c0',
+  lightDusk: '#cca0ba',
   lightNight: '#7474b8',
   lightMoonlit: '#969fd8',
   // What the night's vignette darkens the edges toward, a cloud's shadow by day, and the silver a
@@ -314,12 +314,12 @@ export const SHADOW_ALPHA = 0.28;
  */
 export const PAPER = {
   lawn: {
-    autumn: ['#647b60', '#748a64', '#849969', '#96a672', '#ab9f75'],
+    autumn: ['#67804f', '#7a9253', '#8ea25a', '#a3ae63', '#b9a26a'],
     spring: ['#62895f', '#74a066', '#88b16e', '#9cbf79', '#b3aa7c'],
     summer: ['#54805a', '#63945f', '#74a464', '#89b26c', '#aaa572'],
     winter: ['#c3cbe6', '#d8ddf0', '#e8eaf6', '#f4f4fb', '#d3cbd2'],
   },
-  blade: { autumn: '#54704f', spring: '#578355', summer: '#487450', winter: '#b9a67e' },
+  blade: { autumn: '#567444', spring: '#578355', summer: '#487450', winter: '#b9a67e' },
   bladeLit: { autumn: '#a9bd80', spring: '#b9d58a', summer: '#a4c97c', winter: '#d9c79b' },
   meadow: {
     autumn: ['#a19a55', '#b5aa62', '#c9bb74'],

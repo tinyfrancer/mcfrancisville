@@ -657,7 +657,7 @@ function hedge(mask: number, variant: number): SpriteSource {
   const placed = CLUMPS.flatMap(([x, y, r]) =>
     [-TILE, 0, TILE].flatMap((dy) => [-TILE, 0, TILE].map((dx) => [x + dx, y + dy, r] as const)),
   ).sort((p, q) => p[1] - q[1]);
-  for (const [x, y, r] of placed) s.sphere(x, y, r, r * 0.85, 'odhHL', { dither: true });
+  for (const [x, y, r] of placed) s.sphere(x, y, r, r * 0.85, 'odhHL');
   if (variant === 1) s.set(9, 11, 'b').set(10, 10, 'b').set(23, 22, 'b').set(24, 23, 'b');
   const field = edges(mask, 9);
   paint(s, field, (e, x, y) => {
