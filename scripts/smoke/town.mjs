@@ -20,6 +20,7 @@ import {
   tapElement,
   tapProp,
   tapTile,
+  tapToastAway,
 } from './lib.mjs';
 
 async function walk() {
@@ -79,6 +80,10 @@ async function camera() {
   await page.evaluate(() => window.world.tapTile(4, 9));
   await stepUntil(() => !window.world.player.moving, 'she walks back to her door');
   await page.evaluate(() => window.view.step(40, 10));
+  // On a real day in December the decorations' toast hangs over the row: sent off with a tap.
+  for (let i = 0; i < 5 && (await page.locator('.hud-toast-shown').count()) > 0; i++) {
+    await tapToastAway();
+  }
   const topRow = await edgeInReach(8, 'top');
   check(
     "the town's top row, above her house, is in the world, under the bar, to be tapped",

@@ -543,7 +543,10 @@ async function finale() {
  */
 async function presents() {
   await openOn('2026-12-25', 17);
+  // The section before leaves her in the castle's hall.
+  await page.evaluate(() => window.world.scene === 'town' || window.world.travel.go('town'));
   await page.evaluate(() => window.view.step(40, 5));
+  await closeSheets();
   const heap = await page.evaluate(() => window.world.townZone.propAt(25, 21)?.id ?? null);
   check(
     'a heap of presents is beside the tree on Christmas Day',

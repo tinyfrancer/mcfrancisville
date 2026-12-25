@@ -80,9 +80,10 @@ async function sound() {
   await tapElement('.hud-sheet button:text("Done")');
 
   const outside = await page.evaluate(() => window.sound.musicPlaying);
+  // By the real date: December's carol, October's tune, or the town's own.
   check(
     'the town has its music playing',
-    /^(town|halloweenFestival)@/.test(outside ?? ''),
+    /^(town|halloweenFestival|christmas)@/.test(outside ?? ''),
     outside ?? 'none',
   );
   await tapProp('homeHouse');
