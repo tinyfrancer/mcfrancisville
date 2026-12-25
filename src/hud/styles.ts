@@ -1083,6 +1083,8 @@ ${CAMERA_CSS}
   text-shadow: 0 1px 2px ${T.dark}, 0 0 7px ${T.dark}, 0 0 14px ${T.dark};
 }
 .hud-title-festival { margin: 0; font: 400 22px/1.2 ${T.display}; color: ${T.glow}; text-shadow: 0 1px 2px ${T.dark}, 0 0 7px ${T.dark}, 0 0 14px ${T.dark}; }
+/* Its mark, lit from behind: a bat is as dark as the sky. */
+.hud-title-festival .hud-glyph { filter: drop-shadow(0 0 1px ${T.glow}) drop-shadow(0 0 3px ${T.glow}); }
 .hud-title-festival small { display: block; font: 400 15px ${T.font}; color: ${T.onDark}; }
 /* Down in the grass along the foot, under her thumb; the words keep to the sky. */
 .hud .hud-title-begin { min-width: 220px; min-height: 54px; margin-top: auto; font-size: 24px; }
