@@ -1,6 +1,5 @@
 import type { ClueId } from '../data/mystery';
 import { CHAIN, CHAIN_AFTER, CHAIN_DAYS, CHAIN_LAST } from '../data/mysteryChain';
-import { WES_CLOSE_CHATS, WES_FRIEND_CHATS, type WesBand } from '../data/wes';
 import { daysBetween, shiftDay } from './calendar';
 
 /** When each clue was pinned, or null while it's still to find. */
@@ -62,13 +61,6 @@ export function inChain(id: ClueId): boolean {
 /** The day the chain's last clue was pinned: the mayor is ready to be met (P3b reads it). */
 export function readyOn(found: FoundOn): string | null {
   return found(CHAIN_LAST);
-}
-
-/** How well Wes knows her, by the days she has stopped to chat. */
-export function wesBand(chats: number): WesBand {
-  if (chats >= WES_CLOSE_CHATS) return 'close';
-  if (chats >= WES_FRIEND_CHATS) return 'friend';
-  return 'hello';
 }
 
 /** How many days after a clue was pinned the neighbours still talk it over. */

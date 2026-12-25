@@ -14,6 +14,9 @@ It is a static site (TypeScript + Vite, Canvas 2D, and a backend, a tiny one: `a
 in `localStorage`, and go up sealed to the cloud save beside it (`src/persistence/cloud.ts`; the
 store is the user's to link, README's "Cloud save").
 
+**1.8 is a small Christmas update** (decision 391, branch `release-1.8`, save v60 → v61): presents
+under the square's tree, cocoa on Christmas evening, and Wes gone from the game. It has no plan
+document, and it goes to her phone only when the user merges its PR.
 **There is no plan now: the last was `docs/v1.7_plan.md`** (settled 2026-10-26, decision 387,
 complete with its release, decision 390), the evening of the last day, from `v1.7-dev`: the rough
 edges 1.6's review logged, the wishing well and leaf piles, and the `1.7` card, the last update
@@ -650,7 +653,7 @@ what each owns, and where it hurts. Update it when a seam moves.
   `src/sprites/villagers.ts`, built from the doll's parts with touches of their own on top
   (`Touch`: Rufus's ears and tail, Barty's bones, Wrapunzel's wraps, decision 154), on the body
   their row's `build` names (required on every row; decision 355: Rufus, Gourdon and the Moon Pie
-  Man stout, Barty, Scarah, Rob Boo and Wes slight, everyone else and Cody hers; the unrowed's in
+  Man stout, Barty, Scarah and Rob Boo slight, everyone else and Cody hers; the unrowed's in
   `UNROWED_BUILDS`); the talk and mail sheets are
   `src/hud/TalkSheet.ts` and `src/hud/MailSheet.ts`. The top bar's 👥 is the neighbours sheet (0.2's U3, decision
   180, `src/hud/NeighboursSheet.ts` through `NeighboursApi`): a page each with hearts, birthday
@@ -818,15 +821,21 @@ what each owns, and where it hurts. Update it when a seam moves.
   first jump of the day in a place (`pile:<zone>`) finds the `goldenLeaf` once ever, else a lost
   thing in town, a critter rustling out for her net (`Collecting.rustle`) or a little Candy. Drawn
   on the ground by the `leafPiles` pass in `src/render/leaves.ts`, art `src/sprites/leafPiles.ts`.
-- **The mayor's mystery:** clues, suspects and the mayor's letters are `src/data/mystery.ts`; where
-  Wes lurks and when the second letter is due, `src/systems/mystery.ts`; the pinned clues,
-  `src/world/Casebook.ts`. `world.mystery` has `wes()` and pins clues as she goes (a `clue`
-  moment); walking up to her corkboard opens `src/hud/CorkboardSheet.ts` (through `MysteryApi`).
-  Wes is drawn half behind his tree by `wesPass` (`src/render/passes/folk.ts`), from the doll's parts like the Moon Pie Man.
+- **Presents under the tree** (1.8, decision 391): on Christmas Day (or the first day she plays up
+  to 31 January) a heap stands beside the square's tree, thirteen presents, one from each
+  neighbour, Cody's last: rows in `src/data/presents.ts`, rules in `src/systems/presents.ts`, the
+  `Presents` keeper (save v61), the `Heap` overlay (`src/world/zones/Heap.ts`), `world.unwrapping`
+  (`Unwrapping`) and `src/hud/PresentsSheet.ts`; art in `src/sprites/presents.ts`. It waits till
+  the lot are open and comes again each Christmas. **A new neighbour needs a present row.**
+- **The mayor's mystery:** clues, suspects (Cornelius the crow and the Moon Pie Man) and the mayor's
+  letters are `src/data/mystery.ts`; when the second letter is due, `src/systems/mystery.ts`; the
+  pinned clues, `src/world/Casebook.ts`. `world.mystery` pins clues as she goes (a `clue`
+  moment; the button's at the willow, `BUTTON_AT`); walking up to her corkboard opens
+  `src/hud/CorkboardSheet.ts` (through `MysteryApi`), Cornelius's photo `drawCrow` in
+  `src/render/sky.ts`. A man named Wes was a suspect until 1.8 (decision 391): don't bring him back.
   Since V1's P3a (decision 302) the mystery comes a step a week, a letter or a clue at a prop
   (`CHAIN` in `src/data/mysteryChain.ts`, `src/systems/mysteryChain.ts`), to the mayor's promise
-  (`world.mystery.ready()`); Wes stays for a chat after the third glimpse (`src/data/wes.ts`,
-  `src/hud/WesSheet.ts`), and the town theorises (`src/data/mysteryTalk.ts`). Then the unmasking
+  (`world.mystery.ready()`), and the town theorises (`src/data/mysteryTalk.ts`). Then the unmasking
   (P3b, decision 303): a happening at the castle's great hall any evening from the promise until
   she comes, the dust sheet off on `src/hud/RevealSheet.ts`, and Rob Boo a neighbour from then
   (`inTown` in `src/systems/mayor.ts`).
@@ -909,8 +918,8 @@ what each owns, and where it hurts. Update it when a seam moves.
   workbench; film night is a happening on the festival's Saturdays (`on: { festival, weekdays }`)
   with `seats`, `faces` and a `set` (the screen and popcorn table, which `Decorations` puts out;
   art in `src/sprites/filmNight.ts`, the film shown by `src/render/passes/filmNight.ts`); and the mayor's story
-  comes a chapter a week (`CHAPTERS` in `src/data/story.ts`, `story:n` letters), the last dropped
-  by Wes (`world.mystery`), pinning a clue. The 31st is J4's (decision 157, `src/data/finale.ts`,
+  comes a chapter a week (`CHAPTERS` in `src/data/story.ts`, `story:n` letters), the last pinning a clue as
+  she reads it. The 31st is J4's (decision 157, `src/data/finale.ts`,
   `world.finale`): the costume contest (a happening before the party, the town lined up at the
   stage, a 👑 in the talk sheet to crown one), the party's `set` (chili, jack-o'-lanterns, her
   cat-o'-lantern if she has one: a piece that's `hers`), Cody in the other half of her costume

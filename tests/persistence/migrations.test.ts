@@ -793,6 +793,30 @@ describe("V1's P4 step (47 to 48)", () => {
   });
 });
 
+describe("1.8's step (60 to 61)", () => {
+  it('lets Wes go and keeps every clue, with no presents come yet', () => {
+    const old = { ...structuredClone(SAVE), version: 60 } as Record<string, unknown>;
+    delete old.presents;
+    const clues = { rumour: '2026-10-08', button: '2026-10-09', assistant: '2026-11-20' };
+    old.mystery = {
+      clues,
+      began: '2026-10-08',
+      wes: { glimpses: 5, chats: 9, talked: '2026-12-20' },
+    };
+    const up = migrateSave(old);
+    expect(up?.version).toBe(SAVE_VERSION);
+    expect(up?.mystery).toEqual({ clues, began: '2026-10-08' });
+    expect(up?.presents).toEqual({ year: null, opened: 0 });
+  });
+
+  it('reads the heap half opened, and refuses it in the wrong shape', () => {
+    const presents = { year: 2026, opened: 5 };
+    expect(migrateSave({ ...SAVE, presents })?.presents).toEqual(presents);
+    expect(migrateSave({ ...SAVE, presents: { year: '2026', opened: 5 } })).toBeNull();
+    expect(migrateSave({ ...SAVE, presents: { year: 2026, opened: -1 } })).toBeNull();
+  });
+});
+
 describe("V1's P3b step (46 to 47)", () => {
   it('keeps the mystery and every friendship as they were, with the mayor not met yet', () => {
     const old = { ...structuredClone(SAVE), version: 46 } as Record<string, unknown>;
@@ -806,7 +830,8 @@ describe("V1's P3b step (46 to 47)", () => {
     old.friends = { scarah: friend };
     const up = migrateSave(old);
     expect(up?.version).toBe(SAVE_VERSION);
-    expect(up?.mystery).toEqual(mystery);
+    // Wes's part in it went with him later (1.8).
+    expect(up?.mystery).toEqual({ clues: mystery.clues, began: mystery.began });
     expect(up?.friends).toEqual({ scarah: friend });
     expect(up?.friends.robBoo).toBeUndefined();
     expect(up?.mystery.clues.unmasked).toBeUndefined();
@@ -823,7 +848,7 @@ describe("V1's P3b step (46 to 47)", () => {
 });
 
 describe("V1's P3a step (45 to 46)", () => {
-  it('starts the chain on its first look, and counts his button as one glimpse of Wes', () => {
+  it('starts the chain on its first look', () => {
     const old = { ...structuredClone(SAVE), version: 45 } as Record<string, unknown>;
     old.mystery = { clues: { welcome: '2026-09-26', button: '2026-09-28' } };
     const up = migrateSave(old);
@@ -831,20 +856,13 @@ describe("V1's P3a step (45 to 46)", () => {
     expect(up?.mystery).toEqual({
       clues: { welcome: '2026-09-26', button: '2026-09-28' },
       began: null,
-      wes: { glimpses: 1, chats: 0, talked: null },
     });
-    const none = migrateSave({ ...old, mystery: { clues: {} } });
-    expect(none?.mystery.wes.glimpses).toBe(0);
   });
 
-  it('reads the chain and Wes, and refuses them in the wrong shape', () => {
-    const wes = { glimpses: 3, chats: 2, talked: '2026-10-10' };
-    const mystery = { clues: {}, began: '2026-10-09', wes };
+  it('reads the chain, and refuses it in the wrong shape', () => {
+    const mystery = { clues: {}, began: '2026-10-09' };
     expect(migrateSave({ ...SAVE, mystery })?.mystery).toEqual(mystery);
     expect(migrateSave({ ...SAVE, mystery: { ...mystery, began: 4 } })).toBeNull();
-    expect(
-      migrateSave({ ...SAVE, mystery: { ...mystery, wes: { ...wes, chats: -1 } } }),
-    ).toBeNull();
     expect(migrateSave({ ...SAVE, mystery: { clues: {} } })).toBeNull();
   });
 });

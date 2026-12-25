@@ -13,6 +13,7 @@ import { calendarApis } from './apis/calendar';
 import { skyApis } from './apis/sky';
 import { welcomeApis } from './apis/welcome';
 import { wellApis } from './apis/well';
+import { presentsApis } from './apis/presents';
 import type { ApiWiring, SheetApis } from './apis/shared';
 
 export { holdablesIn, seedsIn, type ApiWiring, type Waiting } from './apis/shared';
@@ -38,5 +39,6 @@ export function sheetApis(wiring: ApiWiring): SheetApis {
     ...skyApis(wiring),
     ...welcomeApis(wiring),
     ...wellApis(wiring),
+    ...presentsApis(wiring),
   };
 }

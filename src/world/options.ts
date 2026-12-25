@@ -21,6 +21,7 @@ import type { PorchSnapshot } from './Porch';
 import type { WorksSnapshot } from './Works';
 import type { CandyTreeSnapshot } from './services/CandyTree';
 import type { HenhouseState } from '../systems/hens';
+import type { PresentsState } from '../systems/presents';
 import type { LatelySnapshot } from './Lately';
 import type { FreshSnapshot } from './services/Novelty';
 import type { VisitsSnapshot } from './services/Visits';
@@ -84,6 +85,8 @@ export interface WorldOptions {
   henhouse?: Partial<HenhouseState>;
   /** When she was first out under the day's rainbow (1.7's Y1), or null. */
   rainbow?: RainbowSeen | null;
+  /** The presents under the square's tree (1.8). */
+  presents?: Partial<PresentsState>;
   /** Her first day's steps done (V1's R1); a new town's are all still to do. */
   firstDay?: Partial<FirstDaySnapshot>;
   /** What's on the honesty stall, and in its tin. */
@@ -151,6 +154,7 @@ export function fromSave(save: WorldSave | null): WorldOptions {
     candyTree: save.candyTree,
     henhouse: save.henhouse,
     rainbow: save.rainbow ?? null,
+    presents: save.presents,
     stall: save.stall,
     kitchen: save.kitchen,
     errand: save.errand,

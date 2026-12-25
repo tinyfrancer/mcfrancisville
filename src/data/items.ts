@@ -783,6 +783,11 @@ export const ITEMS: Record<ItemId, ItemRow> = {
     description:
       "Wrapunzel's gingerbread, cut like a bat, with icing fangs. It smells like Christmas.",
   },
+  peppermintCocoa: {
+    name: 'Peppermint cocoa',
+    kind: 'treat',
+    description: 'Hot cocoa in a skull mug, with a candy cane to stir it and a ghost marshmallow.',
+  },
   hallKey: {
     name: 'Heart key',
     kind: 'keepsake',

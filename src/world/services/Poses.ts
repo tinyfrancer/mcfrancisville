@@ -101,7 +101,7 @@ export function verbOf(e: WorldEvent): { verb: Verb; afterMs: number } | null {
 
 /**
  * How she feels as a moment happens (V1's L7, decision 296): glad of a catch, surprised by a first
- * one, laughing at a gift they loved, startled by Wes darting off, delighted by a shelf finished.
+ * one, laughing at a gift they loved, delighted by a shelf finished.
  */
 export function feelOf(e: WorldEvent): Feeling | null {
   switch (e.kind) {
@@ -109,12 +109,8 @@ export function feelOf(e: WorldEvent): Feeling | null {
       return e.first ? 'surprised' : 'happy';
     case 'gave':
       return e.reaction === 'loved' ? 'laugh' : e.reaction === 'liked' ? 'happy' : null;
-    // A fright, as gentle as a fright goes: the man in the trench coat, gone again.
-    case 'wesGone':
-    case 'wesDropped':
     case 'clue':
       return 'surprised';
-    case 'wesStays':
     case 'won':
     case 'foundEgg':
     // A butterfly on her hat, and her pets at the door (1.6's X5).

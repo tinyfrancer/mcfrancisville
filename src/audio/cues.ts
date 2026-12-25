@@ -71,7 +71,6 @@ export const CUES = {
   reeled: cue(chime('G5:.2 D5:.5', 0.12)),
   mail: cue(chime('E5:.3 C6:.9'), chime('-:.15 G5:.3 E6:.8', 0.14)),
   clue: cue(pluck('A4:.4 C5:.4 D#5:.4 E5:1.4', 0.24), chime('-:1.2 E6:1', 0.1)),
-  wes: cue(pluck('C4:.25 -:.25 E4:.25 -:.25 G4:.25 -:.25 C5:.4', 0.2, 'sine')),
   goIn: cue(chime('G4:.2 C5:.6', 0.16)),
   goOut: cue(chime('C5:.2 G4:.6', 0.16)),
   found: cue(chime('C5:.2 E5:.2 G5:.2 A5:.2 G5:.9'), pluck('-:.4 C4+G4:1.4', 0.14)),
@@ -334,11 +333,6 @@ export function cueOf(event: WorldEvent): CueId | null {
       return 'mail';
     case 'clue':
       return 'clue';
-    case 'wesGone':
-    case 'wesStays':
-      return 'wes';
-    case 'wesDropped':
-      return 'mail';
     case 'crowned':
       return 'firstCatch';
     case 'photo':
@@ -389,6 +383,9 @@ export function cueOf(event: WorldEvent): CueId | null {
       return HELLO[event.pet];
     case 'petGift':
       return 'found';
+    // A present open (1.8): the chime a letter's gift has.
+    case 'unwrapped':
+      return 'found';
     case 'wished':
       return 'plink';
     case 'leapt':
@@ -414,7 +411,6 @@ const VOICES: Record<Figure, { base: number; wave: Part['wave'] }> = {
   scarah: { base: 63, wave: 'square' },
   robBoo: { base: 67, wave: 'sine' },
   moonPieMan: { base: 50, wave: 'triangle' },
-  wes: { base: 48, wave: 'sine' },
   // Passing through (V1's R3).
   wayfarer: { base: 58, wave: 'triangle' },
   moira: { base: 65, wave: 'sine' },

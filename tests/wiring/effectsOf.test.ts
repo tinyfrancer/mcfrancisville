@@ -65,7 +65,6 @@ const SEEN: WorldEvent[] = [
   { kind: 'mail', from: 'cody' },
   { kind: 'delivered', wares: [{ item: 'wood' }] },
   { kind: 'clue', clue: 'button' },
-  { kind: 'wesGone', line: 0 },
   { kind: 'crowned', villager: 'maude' },
   { kind: 'flew', to: 'home' },
   { kind: 'found', zone: 'whisperwood' },

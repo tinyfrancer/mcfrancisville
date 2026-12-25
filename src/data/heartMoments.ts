@@ -663,10 +663,10 @@ export const HEART_MOMENTS: Partial<Record<VillagerId, readonly HeartMoment[]>> 
     {
       hearts: 8,
       lines: [
-        'Wes came in out of the rain one night, thirty years ago, and said "oh, sorry" to my empty chair.',
-        'I said, "Not at all." Nobody had ever heard me before. I braced myself for him to run.',
-        "He didn't. He sat down, shook the rain off his hat, and asked if I needed an assistant.",
-        "He hides behind trees, I know. But he's the only one who never ran from me. Until you.",
+        'A crow came in out of the rain one night, years ago, and sat himself down on my empty chair.',
+        'I said, "Not at all." Nobody had ever heard me before. I braced myself for him to fly off.',
+        'He didn\'t. He shook the rain off his feathers, looked right at me, and said "Pumpkin."',
+        "Cornelius looks in at my window every week, just to check. He's the only one who never flew from me. Until you.",
       ],
     },
     {

@@ -100,6 +100,7 @@ export const HAPPENING_CALLED: Record<HappeningId, string> = {
   halloweenParty: 'the Halloween party',
   thanksgivingDinner: 'Thanksgiving dinner',
   carols: 'the carols',
+  cocoaByTheTree: 'cocoa by the tree',
   countdown: 'the countdown',
   anniversaryDuet: 'the duet at the castle',
   unmasking: "the mayor's hello",
@@ -257,7 +258,7 @@ const AROUND_HER: Record<
       "The barn creaks and groans in a storm. It's just talking. It's a very old barn with a lot to say.",
     ],
     robBoo: [
-      '{name}, a storm! Every time it thunders, I jump. Right out of my hat, once. Wes had to fetch it.',
+      '{name}, a storm! Every time it thunders, I jump. Right out of my hat, once. It carried on without me.',
       "{name}, the thunder's very loud for such a small town. I've written to it. Politely.",
       "The town hall's clock tower is the tallest thing about. I go up and keep it company in a storm. It's braver with me there.",
     ],
@@ -864,7 +865,7 @@ const AROUND_HER: Record<
     ],
     robBoo: [
       "Off fishing? The pond by the willow has a carp who's older than me. Say good afternoon from the mayor.",
-      '{name}, a rod! I tried fishing once. The line went through me and caught Wes. He was very good about it.',
+      '{name}, a rod! I tried fishing once. The line went through me and caught my own hat. A fine cast, I thought.',
       "{name}, bring me back a fish story. I'll have it typed up for the town records.",
     ],
   },

@@ -4,10 +4,8 @@ import { CHAIN, CHAIN_DAYS, CHAIN_LAST } from '../../src/data/mysteryChain';
 import { MYSTERY_TALK } from '../../src/data/mysteryTalk';
 import { DEFAULT_LOOK } from '../../src/data/outfits';
 import { fill } from '../../src/systems/friendship';
-import { WES_FIRST, WES_GLIMPSES } from '../../src/data/wes';
 import { daysBetween } from '../../src/systems/calendar';
 import { dayKey } from '../../src/systems/clock';
-import { WES_SLOT_MS, wesLurks } from '../../src/systems/mystery';
 import { harness, type Harness } from './harness';
 
 const her = { closet: { look: { ...DEFAULT_LOOK, name: 'Em' } } };
@@ -61,7 +59,7 @@ describe("the mystery, chapter by chapter (V1's P3a)", () => {
     }
     expect(h.world.casebook.foundOn(CHAIN_LAST)).toBe(ready);
     // Both suspects end up cleared.
-    expect(CHAIN.some((s) => CLUES[s.clue].clears === 'wes')).toBe(true);
+    expect(CHAIN.some((s) => CLUES[s.clue].clears === 'cornelius')).toBe(true);
     expect(CHAIN.some((s) => CLUES[s.clue].clears === 'moonPieMan')).toBe(true);
   });
 
@@ -118,17 +116,13 @@ describe("the mystery, chapter by chapter (V1's P3a)", () => {
     expect(mayors().map((m) => m.id)).toContain('mayor:2');
   });
 
-  it('keeps what it began, and Wes, through a save', () => {
+  it('keeps what it began through a save', () => {
     const h = harness(undefined, her);
     h.tick(1);
-    h.world.casebook.glimpses = 2;
-    h.world.casebook.chats = 4;
-    h.world.casebook.talked = '2026-09-25';
     const saved = h.world.save().mystery;
     expect(saved).toEqual({
       clues: {},
       began: '2026-09-26',
-      wes: { glimpses: 2, chats: 4, talked: '2026-09-25' },
     });
   });
 });
@@ -147,81 +141,5 @@ describe("the neighbours theorising (V1's P3a)", () => {
     h.clock.set(new Date(2026, 9, 3, 12));
     h.tick(1);
     expect(heard(h).some((l) => theories.includes(l))).toBe(false);
-  });
-});
-
-describe("Wes, once he stays (V1's P3a)", () => {
-  /** A harness at noon in a minute when Wes is out lurking somewhere she can see him. */
-  function wesOut(options = {}, day = new Date(2026, 8, 26, 12)) {
-    const first = Math.floor(day.getTime() / WES_SLOT_MS);
-    for (let slot = first; slot < first + 200; slot++) {
-      if (!wesLurks(slot)) continue;
-      const h = harness(undefined, { ...her, ...options });
-      h.clock.set(new Date(slot * WES_SLOT_MS + 1000));
-      h.tick(1);
-      if (h.world.mystery.wes() && wesTile(h)) return h;
-    }
-    throw new Error('Wes never came out');
-  }
-
-  /**
-   * Where to tap Wes, at his feet or his hat: not where a neighbour stands in front of him, whom
-   * the tap would go to instead.
-   */
-  function wesTile(h: Harness) {
-    const wes = h.world.mystery.wes()!;
-    return [wes.ty, wes.ty - 1]
-      .map((ty) => ({ tx: wes.tx, ty }))
-      .find((t) => !h.world.neighbourhood.villagerAt(t.tx, t.ty));
-  }
-
-  function tapWes(h: Harness): boolean {
-    const at = wesTile(h)!;
-    return h.world.tapTile(at.tx, at.ty);
-  }
-
-  it('runs off the first three times, and says he will stay the third', () => {
-    const h = wesOut({ mystery: { clues: { button: '2026-09-20' }, wes: { glimpses: 2 } } });
-    tapWes(h);
-    const events = h.until(() => h.world.mystery.wes() === null, 'Wes to scarper');
-    expect(events).toContainEqual({ kind: 'wesStays' });
-    expect(h.world.casebook.glimpses).toBe(WES_GLIMPSES);
-  });
-
-  it('stays for a chat after that, owning up the first time, and a line a talk after', () => {
-    const h = wesOut({
-      mystery: { clues: { button: '2026-09-20' }, wes: { glimpses: WES_GLIMPSES } },
-    });
-    expect(tapWes(h)).toBe(true);
-    const events = h.until(() => h.world.target === null && !h.world.player.moving, 'arriving');
-    const chat = events.find((e) => e.kind === 'wesChat');
-    expect(chat).toBeDefined();
-    if (chat?.kind !== 'wesChat') return;
-    expect(chat.lines).toHaveLength(WES_FIRST.length);
-    expect(chat.lines.join(' ')).toMatch(/assistant/);
-    expect(chat.lines.join(' ')).not.toMatch(/[{}]/);
-    expect(h.world.mystery.wes()).not.toBeNull();
-    expect(h.world.casebook.chats).toBe(1);
-    expect(h.world.casebook.talked).toBe('2026-09-26');
-
-    // Again, the same day: one line, and still one day of chats.
-    tapWes(h);
-    // Already beside him, she arrives on the next step.
-    const again = h.tick(2);
-    const second = again.find((e) => e.kind === 'wesChat');
-    expect(second?.kind === 'wesChat' && second.lines).toHaveLength(1);
-    expect(h.world.casebook.chats).toBe(1);
-  });
-
-  it("hands over the October story's last chapter in its week, rather than dropping it", () => {
-    const h = wesOut(
-      { mystery: { clues: { button: '2026-09-20' }, wes: { glimpses: 5, chats: 2 } } },
-      new Date(2026, 9, 23, 12),
-    );
-    tapWes(h);
-    const events = h.until(() => h.world.target === null && !h.world.player.moving, 'arriving');
-    const chat = events.find((e) => e.kind === 'wesChat');
-    expect(chat?.kind === 'wesChat' ? chat.lines[0] : '').toMatch(/last chapter/);
-    expect(h.world.mailbox.view().map((m) => m.id)).toContain('story:3');
   });
 });

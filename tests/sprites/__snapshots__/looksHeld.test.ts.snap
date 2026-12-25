@@ -1,5 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Christmas's hat, held as it was drawn (1.8) > draws it every way, on every head of hair 1`] = `
+{
+  "santaHat:bob": "e5b26d2729726c70",
+  "santaHat:bunches": "b99bbc4d1a511c56",
+  "santaHat:long": "d3737e1f2beb1a6f",
+  "santaHat:pixie": "0578f6ee868a77dd",
+  "santaHat:splitBob": "179d5ccc5fcd0534",
+}
+`;
+
 exports[`her looks, held as they were (1.1's A5a) > draws every piece in every fabric, and in every pose and action, as it did 1`] = `
 {
   "ballGown": "8652afbc8107a93f",
@@ -305,7 +315,6 @@ exports[`her neighbours' looks, held as they were (1.1's A5a) > draws every figu
   "rufus": "55eea966f3bfc77a",
   "scarah": "d9b13ad18c530ef9",
   "wayfarer": "5ae6ebd9cbbf7f29",
-  "wes": "85a51af2a1b6c3f0",
   "wrapunzel": "0ed9bc39bba735a3",
 }
 `;

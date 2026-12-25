@@ -39,12 +39,13 @@ import type { JoinedSnapshot } from '../systems/joining';
 import type { FirstDaySnapshot } from '../world/services/FirstDay';
 import type { WorksSnapshot } from '../world/Works';
 import type { HenhouseState } from '../systems/hens';
+import type { PresentsState } from '../systems/presents';
 
 /**
  * Bump when `SaveState` changes shape or meaning, and add the step that upgrades the old shape to
  * `migrations.ts` with a test. A save with no chain to this version is set aside, not loaded.
  */
-export const SAVE_VERSION = 60;
+export const SAVE_VERSION = 61;
 
 /**
  * Version 0.1's first save (decisions.md 80). Versions 1 to 11 were version 0's test saves, which
@@ -144,8 +145,7 @@ export interface SaveState {
   /**
    * The mayor's mystery: the day each clue was pinned to her corkboard. Ids are only checked
    * to be strings; the casebook leaves out any it doesn't know. Since V1's P3a (save v46), the
-   * day this build first saw her town (`began`, null until then) and Wes: how many times he ran,
-   * the days she has chatted with him and the last.
+   * day this build first saw her town (`began`, null until then).
    */
   mystery: MysterySnapshot;
   /**
@@ -268,6 +268,11 @@ export interface SaveState {
    * key and the time, so a reload keeps its ten minutes; null with none seen.
    */
   rainbow: RainbowSeen | null;
+  /**
+   * The presents under the square's tree (save v61, 1.8's Christmas, decision 391): the Christmas
+   * the heap came, by its year, null until one has, and how many of it she has opened.
+   */
+  presents: PresentsState;
 }
 
 /** When she was first out under a day's rainbow (1.6's X4), kept since save v60. */
@@ -304,7 +309,7 @@ export function newSave(
     mail: [],
     cabinet: { caught: {}, donated: [], best: {}, shinies: {}, shinyShown: [], stars: {} },
     pets: structuredClone(STARTER_PETS),
-    mystery: { clues: {}, began: null, wes: { glimpses: 0, chats: 0, talked: null } },
+    mystery: { clues: {}, began: null },
     atlas: { found: ['town', 'home'], opened: [] },
     porch: { plant: 'mums' },
     keepsakes: [],
@@ -329,6 +334,7 @@ export function newSave(
     projects: { current: null, given: {}, built: [] },
     henhouse: { fed: null, waiting: 0 },
     rainbow: null,
+    presents: { year: null, opened: 0 },
   };
 }
 
@@ -661,18 +667,9 @@ function isVisitsShape(value: unknown): boolean {
   return Number.isInteger(v.count) && (v.count as number) >= 0 && typeof v.last === 'string';
 }
 
-/** The mystery's chain and Wes (V1's P3a, save v46): a day or null, and Wes's counts. */
+/** The day the mystery's chain began (V1's P3a, save v46): a day or null. */
 function isMysteryMore(m: Record<string, unknown>): boolean {
-  const wes = m.wes as Record<string, unknown> | null;
-  const count = (n: unknown) => Number.isInteger(n) && (n as number) >= 0;
-  return (
-    (m.began === null || typeof m.began === 'string') &&
-    typeof wes === 'object' &&
-    wes !== null &&
-    count(wes.glimpses) &&
-    count(wes.chats) &&
-    (wes.talked === null || typeof wes.talked === 'string')
-  );
+  return m.began === null || typeof m.began === 'string';
 }
 
 /** The shape check a save must pass after migrating, before the game will stand her in it. */
@@ -742,7 +739,17 @@ export function isSaveState(value: unknown): value is SaveState {
     isFirstDayShape(s.firstDay) &&
     isProjectsShape(s.projects) &&
     isHenhouseShape(s.henhouse) &&
-    isRainbowShape(s.rainbow)
+    isRainbowShape(s.rainbow) &&
+    isPresentsShape(s.presents)
+  );
+}
+
+/** The presents under the tree (1.8): a year or null, and how many are open. */
+function isPresentsShape(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) return false;
+  const { year, opened } = value as Record<string, unknown>;
+  return (
+    (year === null || Number.isInteger(year)) && Number.isInteger(opened) && (opened as number) >= 0
   );
 }
 

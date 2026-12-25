@@ -632,6 +632,57 @@ const EVERYDAY: Record<Exclude<HappeningId, WeeklyId | PartyId | RhythmId>, Happ
     },
     gift: 'gingerbreadBat',
   },
+  // Christmas evening (1.8, decision 391): cocoa for everyone, by the tree and the presents.
+  cocoaByTheTree: {
+    name: 'Cocoa by the tree',
+    icon: { item: 'peppermintCocoa' },
+    place: 'round the well',
+    on: { holiday: 'christmas' },
+    from: 16,
+    until: 24,
+    where: { party: true },
+    who: [
+      'wrapunzel',
+      'cody',
+      'maude',
+      'rufus',
+      'agatha',
+      'barty',
+      'ollie',
+      'nessa',
+      'gourdon',
+      'hazel',
+      'boothoven',
+      'scarah',
+      'robBoo',
+    ],
+    says: {
+      wrapunzel:
+        "Merry Christmas, my darling! Cocoa, with peppermint and a marshmallow. I've made a cauldron of it. Agatha's cauldron.",
+      cody: "Merry Christmas, babe. I saved you the spot by the tree. It's the warm one. It's warm because I was in it.",
+      maude:
+        "Merry Christmas, {name}! The steam goes right through me. It's the warmest I've been all year.",
+      rufus:
+        "{name}! DID YOU OPEN MINE?! Was it a hat?! IT WAS A HAT! I've been so good about not telling you!",
+      agatha:
+        "They've borrowed my cauldron. It will taste of cocoa till spring. …I don't mind. Merry Christmas, {name}.",
+      barty:
+        'Merry Christmas, {name}! Warm mug, cold nose, good company. I have no nose. Two out of three.',
+      ollie: "Every last parcel, delivered! I'm not moving from this spot till the cocoa's gone.",
+      nessa:
+        "It's so pretty with the lights in the snow. I'm glad it's you I'm looking at it with.",
+      gourdon:
+        'Good cocoa. Good tree. Good people. Merry Christmas, {name}. That is my whole speech.',
+      hazel: "Look, {name}! Snow in front, stars behind. I couldn't have pointed it better myself.",
+      boothoven:
+        '{name}! Everyone is humming, and nobody planned it. That is the best sort of music there is.',
+      scarah:
+        "Merry Christmas, {name}! Cornelius has had two marshmallows. He's as round as the button on his perch.",
+      robBoo:
+        "Ahem. Merry Christmas, {name}. I used to watch this from my window. It's a good deal warmer down here.",
+    },
+    gift: 'peppermintCocoa',
+  },
   countdown: {
     name: 'The countdown',
     icon: { mark: 'newYearsEve' },

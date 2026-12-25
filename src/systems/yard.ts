@@ -7,7 +7,6 @@ import { isOutdoor } from '../data/yard';
 import type { MapZoneId } from '../types/ids';
 import { covers, footprint, onSurface, type Refusal } from './decor';
 import { walkable, type TileMap } from './grid';
-import { lurksOf } from './mystery';
 import type { Tile } from './pathfinding';
 
 /*
@@ -45,14 +44,13 @@ export function inBox(box: Box, tx: number, ty: number): boolean {
 /**
  * Where nothing of hers may stand, though it's open grass: her door's step and the town's spawn,
  * where the night's snack turns up, every named spot her neighbours keep, where Barty hides an
- * egg, where a lost thing turns up, and where Wes peers round a tree.
+ * egg, and where a lost thing turns up.
  */
 function reserved(map: TileMap, zone: MapZoneId): Tile[] {
   const tiles: Tile[] = [map.spawn, ...map.snackSpots, ...Object.values(SPOTS[zone])];
   for (const p of map.props) if (PROP_FOOTPRINT[p.id].door !== undefined) tiles.push(doorStep(p));
   if (zone === 'town') {
     tiles.push(...EGG_SPOTS, ...LOST_SPOTS.map((s) => s.at));
-    tiles.push(...lurksOf(map, (tx, ty) => walkable(map, tx, ty)));
   }
   return tiles;
 }

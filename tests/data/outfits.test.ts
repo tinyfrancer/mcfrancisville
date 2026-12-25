@@ -64,6 +64,8 @@ describe('the outfits', () => {
       'gardenGloves',
       'scarahHat',
       'mayorHat',
+      // Rufus's present, to match Skelly's (1.8's Christmas).
+      'santaHat',
     ]);
   });
 

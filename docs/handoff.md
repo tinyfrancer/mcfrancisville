@@ -3,14 +3,18 @@
 Written 2026-09-26 for version 0, and kept since by every plan's sessions; rewritten at the top by
 V1's review (decision 324) for after 1.0, by V1.1's (decision 356) for after 1.2, by V1.3's
 (decision 366) for after 1.3, by V1.5's (decision 377) for after 1.5, and by V1.6's
-(decision 386) for after 1.6, and by the 1.7 release (decision 390) for after 1.7, the last
-release of the user's subscription. Read "In progress",
+(decision 386) for after 1.6, by the 1.7 release (decision 390) for after 1.7, and by 1.8's
+Christmas (decision 391). Read "In progress",
 then "If you are starting cold after a long gap", then "After 1.0"; "Where things stand" further
 down is the long history.
 
 ## In progress
 
-Nothing is in progress.
+**1.8, a small Christmas update, is on `release-1.8`** (decision 391, 2026-12-25), its PR to `main`
+a draft until the user says release it. It's whole: presents under the tree, cocoa on Christmas
+evening, Wes gone and Cornelius the crow in his place, save v60 → v61, the `1.8` card. Merging
+publishes it to her phone and migrates her save, so **the merge is the user's**. Mentions of Wes
+further down this file are the history of how the mystery was built; he isn't in the code.
 
 ## If you are starting cold after a long gap
 
@@ -31,11 +35,11 @@ perhaps a year from now. Read this, then "After 1.0", then the code.
 - **Where it lives.** `tinyfrancer/mcfrancisville` on GitHub (public). Vercel deploys `main`, and
   only `main`, to her phone: previews are off for `claude/**`, `release-*` and every dev branch
   (`vercel.json`'s `deploymentEnabled`, the user's call), so **merging to `main` publishes**.
-  **1.7 is the last release** (the release PR from `v1.7-dev`, "Release 1.7", the last update
+  **1.7 is on her phone, and 1.8 waits on the user** ("In progress" above). 1.7 was called the last (the release PR from `v1.7-dev`, "Release 1.7", the last update
   for a while, its card saying so with Cody's own line on it; "After 1.0" says where it stands).
   Her town is in her phone's `localStorage` (`mcfrancisville:save`, save v60 at 1.7), migrated
   forward on load (`src/persistence/`); the installed app is a cached shell (`public/sw.js`), so
-  a deploy reaches her on the next open or the one after. **No plan follows 1.7.**
+  a deploy reaches her on the next open or the one after. **There is no plan now.**
 - **How to run it.** `npm ci` (from the lockfile; "Environment notes" below), `npm run dev`, open
   `http://localhost:5173/`. A dev build takes `?skiptitle`, `?day=2026-12-24&hour=21.5`,
   `?weather=rain`, `?rainbow` and `?loop=manual` (smoke's hand crank); any build takes `?gallery`

@@ -14,6 +14,7 @@ import { SNOW_KEEPSAKE_ART } from './snowman';
 import { KITE_ICON_ART } from './kite';
 import { WELL_ITEM_ART } from './well';
 import { GOLDEN_LEAF_ART } from './leafPiles';
+import { COCOA_ART } from './presents';
 import { FAIR_PRIZE_ART } from './fairPrizes';
 import { BONE, OUTFIT_ART } from './doll';
 import { PALETTE as C, ramp } from './palette';
@@ -2621,6 +2622,7 @@ export const ITEM_ART: Record<ItemId, ItemArt> = {
   // What comes back up the wishing well, and the leaf piles' keepsake (1.7's Y2).
   ...WELL_ITEM_ART,
   goldenLeaf: GOLDEN_LEAF_ART,
+  peppermintCocoa: COCOA_ART,
   // Only ever won at the Hollow Fairground (V1's R6b).
   ...FAIR_PRIZE_ART,
 };

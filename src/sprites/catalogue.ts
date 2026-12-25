@@ -101,6 +101,7 @@ import {
   festivalBanner,
   FESTIVAL_BANNER_PALETTE,
 } from './holidays';
+import { PARCEL, PARCEL_PAPERS } from './presents';
 import { CALENDAR, CALENDAR_IDS } from '../data/calendar';
 import { MAILBOX_FULL, PROP_ART } from './props';
 import { PROJECT_PICTURES } from './projects';
@@ -403,6 +404,8 @@ export function catalogue(): Entry[] {
   for (const [id, art] of Object.entries(DOOR_DRESSINGS)) {
     grid(`holiday:door:${id}`, art.source, art.palette);
   }
+  // A present in each neighbour's paper (1.8's Christmas).
+  for (const id of VILLAGER_IDS) grid(`parcel:${id}`, PARCEL, PARCEL_PAPERS[id]);
   HIDDEN_EGG_PALETTES.forEach((palette, i) => grid(`holiday:egg:${i}`, HIDDEN_EGG, palette));
   // Every building with lights along its eaves while a set that has them is up (0.2's J2).
   for (const [decor, colours] of Object.entries(EAVE_LIGHTS)) {
@@ -427,8 +430,8 @@ export function catalogue(): Entry[] {
     const lines = CALENDAR[id].banner;
     if (lines) grid(`festival:banner:${id}`, festivalBanner(lines), FESTIVAL_BANNER_PALETTE);
   }
-  // Her neighbours, the Moon Pie Man, Wes and those passing through (V1's R3), turning and walking.
-  for (const id of [...VILLAGER_IDS, 'moonPieMan', 'wes', 'wayfarer', 'moira'] as const) {
+  // Her neighbours, the Moon Pie Man and those passing through (V1's R3), turning and walking.
+  for (const id of [...VILLAGER_IDS, 'moonPieMan', 'wayfarer', 'moira'] as const) {
     for (const facing of FACINGS) {
       for (let frame = 0; frame < DOLL_FRAMES; frame++) {
         entries.push({
@@ -500,7 +503,7 @@ export function catalogue(): Entry[] {
   }
   // How each feels about a line (V1's L7): every feeling in a strip, facing her, side on, in
   // costume and blinking through it, so the gallery stays short enough to picture whole.
-  for (const id of [...VILLAGER_IDS, 'moonPieMan', 'wes'] as const) {
+  for (const id of [...VILLAGER_IDS, 'moonPieMan'] as const) {
     for (const feel of FEELINGS) {
       entries.push({
         name: `figure:${id}:mood:${feel}`,
@@ -508,7 +511,7 @@ export function catalogue(): Entry[] {
           beside([
             rasterizeLayers(figureLayers(id, 'down', 0, null, null, { feel })),
             rasterizeLayers(figureLayers(id, 'right', 0, null, null, { feel })),
-            ...(id === 'moonPieMan' || id === 'wes'
+            ...(id === 'moonPieMan'
               ? []
               : [rasterizeLayers(figureLayers(id, 'down', 0, 'own', null, { feel }))]),
             rasterizeLayers(figureLayers(id, 'down', 0, null, null, { feel, blink: true })),

@@ -106,6 +106,8 @@ import type { SmallEvents } from './services/SmallEvents';
 import type { Takings } from './services/Takings';
 import type { Travel } from './services/Travel';
 import type { TrickOrTreat } from './services/TrickOrTreat';
+import type { Unwrapping } from './services/Unwrapping';
+import type { Presents } from './Presents';
 import type { Visits } from './services/Visits';
 import type { Wallet } from './services/Wallet';
 import type { Workbench } from './services/Workbench';
@@ -150,7 +152,7 @@ export abstract class WorldParts {
   readonly casebook: Casebook;
   /** Her mailbox: letters posted, read and opened. */
   readonly mailbox: Mailbox;
-  /** The mayor's mystery: the clues and Wes. */
+  /** The mayor's mystery: the letters and the clues. */
   readonly mystery: Mystery;
   /** Her net, the critters out this hour, and giving them to the museum. */
   readonly collecting: Collecting;
@@ -184,6 +186,9 @@ export abstract class WorldParts {
   readonly pumpkinPatch: PumpkinPatch;
   /** The Halloween Festival's finale: the contest she judges, Cody's half, their photo (J4). */
   readonly finale: Finale;
+  /** The presents under the square's tree at Christmas (1.8). */
+  readonly unwrapping: Unwrapping;
+  private readonly presents: Presents;
   readonly baking: Baking;
   /** Joining in at her neighbours' happenings, and what they remember of it (V1's P4). */
   readonly joining: Joining;
@@ -315,6 +320,7 @@ export abstract class WorldParts {
     ({ wallet: this.wallet, atlas: this.atlas, porch: this.porch } = keepers);
     ({ keepsakes: this.keepsakes, dug: this.dug, yard: this.yard } = keepers);
     this.lately = keepers.lately;
+    this.presents = keepers.presents;
     areaMade('keepers');
     const shared: Shared = {
       ...keepers,
@@ -389,13 +395,14 @@ export abstract class WorldParts {
     ({ smallEvents: this.smallEvents, neighbourhood: this.neighbourhood, talk: this.talk } = near);
     ({ noticeboard: this.noticeboard, baking: this.baking, interiors: this.interiors } = near);
     areaMade('neighbours');
-    this.mystery = mystery(shared, mailbox, this.townZone);
+    this.mystery = mystery(shared, mailbox);
     areaMade('mystery');
     const festival = festivals(shared, {
       stalls: this.stalls,
       neighbourhood: this.neighbourhood,
       outside,
       mailbox,
+      belongings,
     });
     ({
       calendar: this.calendar,
@@ -404,6 +411,7 @@ export abstract class WorldParts {
     } = festival);
     ({ pumpkinPatch: this.pumpkinPatch, finale: this.finale } = festival);
     this.rareEvents = festival.rareEvents;
+    this.unwrapping = festival.unwrapping;
     areaMade('festivals');
     const air = outdoors(shared, zones, outside, mailbox, this.neighbourhood, this.kitchen);
     ({ weather: this.weather, fountain: this.fountain, stargazing: this.stargazing } = air);
@@ -559,6 +567,7 @@ export abstract class WorldParts {
       ...this.joining.snapshot(),
       ...this.firstDay.snapshot(),
       ...this.projects.snapshot(),
+      ...this.presents.snapshot(),
     };
   }
 

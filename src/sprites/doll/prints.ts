@@ -144,6 +144,7 @@ export const OUTFIT_ART: Record<OutfitId, OutfitArt> = {
   // A gingham patch on the crown and a scarlet band (0.3's F3).
   scarahHat: { accents: { x: C.rose, y: C.scarlet } },
   mayorHat: { accents: { x: C.gold } },
+  santaHat: { accents: { x: C.white, y: C.snowShade } },
   // The winter wardrobe (1.4's G2): wooden toggles, cream stripes and fringe, a snowflake on each
   // mitten, a hat's band of snowflakes, white and scarlet hearts and diamonds on the jumper, tartan
   // and its piping, a fluffy gown's lighter belt, the onesie's pale tummy, and pompoms.

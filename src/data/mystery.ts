@@ -3,6 +3,7 @@
  * her corkboard, and who they point at. v0 ships the first few clues; the reveal is later work.
  */
 
+import type { PropId } from '../types/ids';
 import { CHAIN, CHAIN_CLUES, REVEAL_CLUES, type ChainClueId } from './mysteryChain';
 
 export type ClueId =
@@ -18,7 +19,7 @@ export type ClueId =
   // V1's P3b: the unmasking itself, pinned as she meets the mayor.
   | 'unmasked';
 
-export type SuspectId = 'wes' | 'moonPieMan';
+export type SuspectId = 'cornelius' | 'moonPieMan';
 
 export interface ClueRow {
   /** On its card. */
@@ -41,18 +42,20 @@ export const CLUES: Record<ClueId, ClueRow> = {
     hint: 'Read your first letter.',
   },
   rumour: {
-    title: 'A name: Wes',
+    title: 'A name: Cornelius',
     note:
-      'A neighbour leaned in close: a man called Wes is always lurking about. Trench coat, hat ' +
-      'pulled low. Nobody knows where he lives.',
+      "A neighbour leaned in close: Scarah's crow has been seen on the town hall roof, night " +
+      'after night, looking in at the window. What does he know? He only says "Pumpkin."',
     hint: 'Get to know a neighbour.',
-    points: 'wes',
+    points: 'cornelius',
   },
   button: {
-    title: 'A trench-coat button',
-    note: "Found right where Wes was lurking, a moment after he wasn't. Big, brown, and very suspicious.",
-    hint: "Catch Wes lurking. He's very bad at hiding.",
-    points: 'wes',
+    title: 'A shiny brown button',
+    note:
+      'Tucked in the roots of the willow with three teaspoons and a bottle top, and a black ' +
+      'feather beside them. Big, brown, and very suspicious.',
+    hint: 'Have a look under the big willow in the park.',
+    points: 'cornelius',
   },
   visitorBook: {
     title: "The museum's visitor book",
@@ -73,17 +76,17 @@ export const CLUES: Record<ClueId, ClueRow> = {
     title: "The mayor's second letter",
     note:
       'The same typewriter, and its W sticks: every W is a little darker than the rest. W… for ' +
-      'Wes?',
+      'wings?',
     hint: 'Wait for the mayor to write again.',
-    points: 'wes',
+    points: 'cornelius',
   },
   lastChapter: {
     title: "The story's last chapter",
     note:
-      "The mayor's October story ended in pages Wes dropped, not in the post. The mayor's " +
-      "typewriter, sticky W and all. Wes says he was only delivering it. He's a terrible fibber.",
+      "The mayor's October story came with a black feather tucked between its last two pages. The " +
+      "mayor's typewriter, sticky W and all. Who has been reading over whose shoulder?",
     hint: "Read the mayor's October story, all four chapters.",
-    points: 'wes',
+    points: 'cornelius',
   },
   ...CHAIN_CLUES,
   ...REVEAL_CLUES,
@@ -99,10 +102,10 @@ export interface SuspectRow {
 }
 
 export const SUSPECTS: Record<SuspectId, SuspectRow> = {
-  wes: {
-    name: 'Wes',
-    note: 'Always lurking. Always sneaking. Extremely bad at it.',
-    cleared: "Cleared! The mayor's assistant, checking the town is ready. Still lurking, though.",
+  cornelius: {
+    name: 'Cornelius',
+    note: 'Always on a fence. Always watching. Only ever says the one word.',
+    cleared: "Cleared! The mayor's lookout, checking the town is ready. Still watching, though.",
   },
   moonPieMan: {
     name: 'The Moon Pie Man',
@@ -110,6 +113,9 @@ export const SUSPECTS: Record<SuspectId, SuspectRow> = {
     cleared: "Cleared! He only sells the mayor's envelopes. He's been humming ever since.",
   },
 };
+
+/** What the shiny button lies under, in town: walking up to it pins its clue. */
+export const BUTTON_AT: PropId = 'willow';
 
 /** How many kinds of critter she has caught when the visitor book turns up. */
 export const VISITOR_BOOK_CRITTERS = 5;
@@ -127,8 +133,8 @@ export const MAYOR_LETTERS: readonly { letter: string; clue: ClueId }[] = [
       'Dear {name},\n\nWelcome to McFrancisVille! The house with the bat on the door is yours, and ' +
       'everything in it. The neighbours are lovely, the pumpkins are enormous, and nothing here ' +
       "ever wilts.\n\nI'm so sorry I couldn't be there to meet you. Being mayor keeps me terribly " +
-      'busy. We will meet soon. Probably.\n\nWarmly,\nThe Mayor\n\nP.S. If you see a man in a ' +
-      "trench coat behind a tree, don't mind him.",
+      'busy. We will meet soon. Probably.\n\nWarmly,\nThe Mayor\n\nP.S. If a crow looks at you ' +
+      "as if he knows something, don't mind him. He does.",
     clue: 'welcome',
   },
   {
@@ -141,15 +147,4 @@ export const MAYOR_LETTERS: readonly { letter: string; clue: ClueId }[] = [
   },
   // V1's P3a: the chain's letters, `mayor:2` on.
   ...CHAIN.flatMap((step) => ('letter' in step ? [{ letter: step.letter, clue: step.clue }] : [])),
-];
-
-/**
- * What she finds where Wes was a moment ago, after the first time, when his button is already on
- * her board.
- */
-export const WES_GONE: readonly string[] = [
-  'Wes was right here a second ago! Now there is only a tree, looking very innocent.',
-  'Gone again! Nobody behind the tree but a beetle. Wes is getting quicker.',
-  'The leaves rustle, and the tip of a hat ducks out of sight. Wes, is that you?',
-  'Wes has scarpered. Somewhere nearby, someone trips over a root and says "oof".',
 ];

@@ -67,7 +67,9 @@ const WINTER: readonly OutfitId[] = [
   'batHood',
   'fluffySlippers',
 ];
-const BEFORE = EVERYTHING.filter((id) => !WINTER.includes(id));
+/** Christmas's hat (1.8, decision 391), held apart the same way. */
+const CHRISTMAS: readonly OutfitId[] = ['santaHat'];
+const BEFORE = EVERYTHING.filter((id) => !WINTER.includes(id) && !CHRISTMAS.includes(id));
 const BRACELETS = Object.keys(BRACELET_BEADS) as BraceletId[];
 
 const hash = (thing: unknown) =>
@@ -265,7 +267,21 @@ describe("the winter wardrobe, held as it was drawn (1.4's G2)", () => {
   }, 120_000);
 });
 
-const FIGURES: Figure[] = [...VILLAGER_IDS, 'moonPieMan', 'wes', 'wayfarer', 'moira'];
+describe("Christmas's hat, held as it was drawn (1.8)", () => {
+  it('draws it every way, on every head of hair', () => {
+    const held = Object.fromEntries(
+      CHRISTMAS.flatMap((id) =>
+        idsOf(HAIR_STYLES).map((hairStyle) => [
+          `${id}:${hairStyle}`,
+          hash(everyWay(wear({ ...DEFAULT_LOOK, hairStyle }, id, EVERYTHING), true)),
+        ]),
+      ),
+    );
+    expect(held).toMatchSnapshot();
+  }, 60_000);
+});
+
+const FIGURES: Figure[] = [...VILLAGER_IDS, 'moonPieMan', 'wayfarer', 'moira'];
 
 /** A figure every way it stands, walks, waves, sits, breathes, blinks, works and feels. */
 function figureEveryWay(id: Figure): unknown[] {

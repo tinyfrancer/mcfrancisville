@@ -165,6 +165,7 @@ const ORDER = [
   'everyone',
   'scarah',
   'holidays',
+  'presents',
   'seasons',
   'snowDay',
   'rare',

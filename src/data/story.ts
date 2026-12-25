@@ -2,8 +2,8 @@ import type { FestivalId } from './calendar';
 
 /**
  * The mayor's spooky story (0.2's J3, decision 156): four chapters over the Halloween Festival,
- * one a week. The first three come in the post; the last Wes drops as he scarpers, typed on the
- * mayor's typewriter, which is a step of the mystery. Each nods to one of her films
+ * one a week, in the post; the last, typed on the mayor's typewriter with a feather between its
+ * pages, is a step of the mystery. Each nods to one of her films
  * (personal_touches.md, question 46) in the game's own words: a stranded couple at a castle on a
  * stormy night with a dance everyone knows, a fuzzy little critter with rules, a mysterious phone
  * call answered with a giggle, and a film night to end on (question 31).
@@ -15,8 +15,8 @@ export const STORY_FESTIVAL: FestivalId = 'halloweenFestival';
 export interface ChapterRow {
   /** The festival's day it's due on, from 1: a week apart. */
   day: number;
-  /** Whether Wes drops it rather than the post bringing it. */
-  wes?: true;
+  /** Whether reading it pins the mystery's `lastChapter` clue. */
+  clue?: true;
   /** The letter, `{name}` her name. */
   letter: string;
 }
@@ -59,7 +59,7 @@ export const CHAPTERS: readonly ChapterRow[] = [
   },
   {
     day: 22,
-    wes: true,
+    clue: true,
     letter:
       "Dear {name},\n\nChapter Four: The Friendly Ghost\n\nIt was Nibbles on the phone.\n\nHe'd " +
       'had the biscuit (just the one, and it was a very small biscuit), and instead of anything ' +
@@ -70,8 +70,3 @@ export const CHAPTERS: readonly ChapterRow[] = [
       "typewriter's W is sticking again. Wonder why.",
   },
 ];
-
-/** She finds the last chapter where Wes was a moment ago. */
-export const WES_DROPPED =
-  'Wes scarpers, and drops something as he goes: typed pages tied up with string. "Chapter ' +
-  'Four." You tuck them in with your letters to read.';

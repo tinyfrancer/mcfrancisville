@@ -32,7 +32,7 @@ import { scale2x } from './scale2x';
 const AMBLE_FRAME_MS = 180;
 
 /**
- * A neighbour (or the Moon Pie Man, or Wes), baked for one facing and frame, in `costume` for the
+ * A neighbour (or the Moon Pie Man), baked for one facing and frame, in `costume` for the
  * Halloween Festival.
  */
 export function bakeFigure(

@@ -318,6 +318,30 @@ const EARFLAP_HAT: HatStyle = (view) => {
 };
 
 /**
+ * A Santa hat (1.8's Christmas): a soft cap whose point flops over to one side, a fluffy brim and
+ * a bobble on its end.
+ */
+const SANTA_HAT: HatStyle = (view) => {
+  const s = new Sketch(DOLL_WIDTH, DOLL_HEIGHT + BOBBLE_ROOM);
+  const cx = view === 'side' ? 15 : 16;
+  const top = BOBBLE_ROOM;
+  // Flopped to her left: the viewer's right from the front, the left from behind and side on.
+  const way = view === 'front' ? 1 : -1;
+  s.ellipse(cx, top + 9.5, 11.5, 9.5, 'm').rect(0, top + 9, DOLL_WIDTH, 40, CLEAR);
+  // The brim, in tufts.
+  s.rect(cx - 12, top + 8, 25, 3, 'x');
+  for (let x = cx - 11; x <= cx + 11; x += 3) s.set(x, top + 10, 'y').set(x + 1, top + 7, 'x');
+  // The point, folded over the brim to hang by her ear, narrowing to the bobble.
+  for (let i = 0; i <= 13; i++) {
+    const x = cx + way * Math.round(5 + 8 * Math.sin((i / 13) * (Math.PI / 2)));
+    const half = i < 5 ? 2 : i < 10 ? 1 : 0;
+    s.rect(x - half, top + 1 + i, half * 2 + 1, 1, 'm').set(x - way * half, top + 1 + i, 'M');
+  }
+  s.ellipse(cx + way * 13, top + 16, 2.2, 2.2, 'x').set(cx + way * 13, top + 17, 'y');
+  return s;
+};
+
+/**
  * Fluffy earmuffs (1.4's G2): two round pompoms over her ears, tufted at the edge, on a thin
  * silver band over the top of her head.
  */
@@ -380,6 +404,7 @@ const EAR_ROOM = 5;
 
 export const HATS: Partial<Record<CutId, HatStyle>> = {
   earflapHat: EARFLAP_HAT,
+  santaHat: SANTA_HAT,
   earmuffs: EARMUFFS,
   batHood: BAT_HOOD,
   beanie: BEANIE,

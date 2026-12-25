@@ -240,7 +240,7 @@ games she loves lends a cue, and the 3D ones are reimagined as 2D sprites:
   lines as legs, grey flecks as dirt) comes out.
 - **A build is the body under the look** (1.1's A5a and A5b, decisions 354 and 355;
   `src/data/builds.ts`, `src/sprites/doll/`): her `regular` body, `stout` (Rufus, Gourdon, the
-  Moon Pie Man) and `slight` (Barty, Scarah, Rob Boo, Wes); everyone else is hers, and so is
+  Moon Pie Man) and `slight` (Barty, Scarah, Rob Boo); everyone else is hers, and so is
   Cody. A build changes only how wide each part of the body is: the stout chest two pixels out
   each side and round over narrower hips, a thicker neck, arms a pixel thicker hung out past the
   chest, legs a pixel thicker; the slight chest a pixel in each side (ten across) over hips as
@@ -253,7 +253,7 @@ games she loves lends a cue, and the 3D ones are reimagined as 2D sprites:
   as onto her. A cut that places a detail (a strap, a pocket, a button, a seam, a knee) steps in
   from what the body measures (`measureOf`: the chest, hips, neck and legs), never from a column
   of hers; a detail at the middle (a fly, laces, a lapel, a print) stays at the middle. So does
-  a neighbour's touch (Barty's ribs, the mayor's sash, Wes's trench, Scarah's patches, Cornelius
+  a neighbour's touch (Barty's ribs, the mayor's sash, Scarah's patches, Cornelius
   on her shoulder): it measures the body it's drawn on. An arm drawn for her (an action, a job)
   lands on a build moved out or in with its shoulders, and what's in the hands is as much wider
   or narrower as the hands are apart. She is always `regular`; a new neighbour's row says which

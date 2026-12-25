@@ -794,6 +794,15 @@ export const OUTFITS: Record<OutfitId, OutfitRow> = {
     fabrics: ['ink'],
     fixed: true,
   },
+  santaHat: {
+    name: 'Santa hat',
+    description:
+      "A floppy scarlet hat with a fluffy brim and a bobble, just like Skelly's. Rufus only chewed the bobble a bit.",
+    slot: 'hat',
+    cut: 'santaHat',
+    fabrics: ['scarlet'],
+    fixed: true,
+  },
   // The winter wardrobe (1.4's G2), at Cobweb Corner from November: snow days and nights in.
   duffelCoat: {
     name: 'Duffel coat',

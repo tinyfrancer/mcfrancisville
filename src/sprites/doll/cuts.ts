@@ -504,6 +504,7 @@ function cutRows(cut: CutId, art: OutfitArt, view: View, body: Grid): string[] {
       // All of them is on her back (`backRows`).
       return [...EMPTY];
     case 'earflapHat':
+    case 'santaHat':
     case 'earmuffs':
     case 'batHood':
       return HATS[cut]!(view).rows;

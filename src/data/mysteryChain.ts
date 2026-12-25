@@ -42,12 +42,12 @@ export const CHAIN_CLUES: Record<ChainClueId, ClueRow> = {
     hint: 'Say hello to Skelly by your door.',
   },
   assistant: {
-    title: "Wes, the mayor's assistant",
+    title: "Cornelius, the mayor's lookout",
     note:
-      'The mayor says Wes has been checking the town is ready for a surprise. All that lurking ' +
-      'was assisting! Wes, cleared. (He says he will keep lurking. It is a habit now.)',
+      'The mayor says Cornelius has been checking the town is ready for a surprise. All that ' +
+      'watching was helping! Cornelius, cleared. (He says "Pumpkin.")',
     hint: 'Wait for the mayor to write again.',
-    clears: 'wes',
+    clears: 'cornelius',
   },
   typing: {
     title: 'Typing by the well',
@@ -107,11 +107,12 @@ export const CHAIN: readonly ChainStep[] = [
   {
     clue: 'assistant',
     letter:
-      'Dear {name},\n\nI believe you have met Wes. Or nearly met him. Or seen his hat go ' +
-      'behind a tree.\n\nWes is my assistant. I asked him to make sure the town was ready for ' +
-      "something. I can't say what. It's a surprise, and I'm not ready, and he says I'm the " +
-      "one who isn't ready. He is very good at checking and very bad at hiding. I have told " +
-      "him so, kindly.\n\nPlease don't be cross with him. He knitted me a scarf once.\n\n" +
+      'Dear {name},\n\nI believe you know Cornelius. Or he knows you. He is the one on the ' +
+      'fence, looking as if he has read your post.\n\nI asked him to make sure the town was ' +
+      "ready for something. I can't say what. It's a surprise, and I'm not ready, and he gives " +
+      "me a look that says I'm the one who isn't ready. He is very good at checking. His " +
+      "reports are one word long.\n\nPlease don't be cross with him. He brought me a button " +
+      'for my sash once. I have since heard whose it was.\n\n' +
       'Warmly,\nThe Mayor\n\nP.S. The W on my typewriter sticks. I know. I have always known.',
   },
   {
@@ -122,7 +123,7 @@ export const CHAIN: readonly ChainStep[] = [
     clue: 'promise',
     letter:
       'Dear {name},\n\nI have decided. I am going to say hello. Properly, in person, with ' +
-      'everyone there, before I can change my mind.\n\nWes is pressing my sash. The castle ' +
+      'everyone there, before I can change my mind.\n\nMy sash is pressed. The castle ' +
       'has been told. I have practised my wave in the mirror. (Very little of me shows up in ' +
       "the mirror. That's another thing I'll explain.)\n\nSoon. I promise. Please don't make " +
       'a fuss. Or make a small one. A small fuss would be lovely.\n\nWarmly, and nearly ' +

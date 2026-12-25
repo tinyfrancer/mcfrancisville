@@ -188,3 +188,15 @@ export function perchDrawables(
     return [{ footY, sprite, x: arm.x - PERCH_FEET.x, y: arm.y - PERCH_FEET.y }];
   });
 }
+
+/** Cornelius's photo for her corkboard: a crow sat up, four to a pixel in a bust's 64. */
+export function drawCrow(canvas: HTMLCanvasElement): void {
+  const sprite = bake('sky:crow:perched:0', CROW_PERCHED[0]!, CROW_PALETTE);
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, 64, 64);
+  ctx.drawImage(sprite, 4, 4, sprite.width * 4, sprite.height * 4);
+}

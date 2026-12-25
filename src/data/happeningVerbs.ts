@@ -372,6 +372,13 @@ const EVERYDAY: Record<
     remembers:
       "{name}, we sang {choice} for you last year. We've been practising it since. Mostly Rufus.",
   },
+  cocoaByTheTree: {
+    label: 'Raise a mug',
+    glyph: { item: 'peppermintCocoa' },
+    done: 'Mugs up, everyone! To {name}, my darlings, and to being warm together. Oh, Rufus. In the mug, dear, not on it.',
+    remembers:
+      "{name}! You raised the first mug last Christmas, dear, so nobody's touched theirs yet. We waited for you.",
+  },
   countdown: {
     label: 'Make a resolution',
     glyph: { mark: 'newYearsEve' },
