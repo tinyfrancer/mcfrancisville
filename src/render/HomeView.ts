@@ -38,6 +38,7 @@ import {
   type SceneView,
   type Tapped,
 } from './scene';
+import { dashed } from './snips';
 import { layerLike } from './stage';
 
 /** A piece she has picked up while decorating floats this far above where it stands. */
@@ -316,12 +317,8 @@ export class HomeView implements SceneView {
     const x = piece.tx * TILE_SIZE - cam.x;
     const y = piece.ty * TILE_SIZE - cam.y;
     ctx.globalAlpha = 0.6 + 0.4 * Math.sin(nowMs / 200);
-    ctx.fillStyle = PALETTE.candle;
-    const line = 2;
-    ctx.fillRect(x, y, w * TILE_SIZE, line);
-    ctx.fillRect(x, y + h * TILE_SIZE - line, w * TILE_SIZE, line);
-    ctx.fillRect(x, y, line, h * TILE_SIZE);
-    ctx.fillRect(x + w * TILE_SIZE - line, y, line, h * TILE_SIZE);
+    ctx.strokeStyle = PALETTE.candle;
+    dashed(ctx, x, y, w * TILE_SIZE, h * TILE_SIZE);
     ctx.globalAlpha = 1;
   }
 }

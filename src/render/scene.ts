@@ -17,6 +17,7 @@ import {
 } from '../sprites/doll';
 import { TIPPED_CAN } from '../sprites/actions';
 import { softShadow } from './ground';
+import { star } from './snips';
 import type { Lighting, ScreenLight } from './lighting';
 import { drawBloom } from './bloom';
 import type { Daylight } from '../systems/clock';
@@ -344,14 +345,17 @@ export function drawTarget(
   if (!target) return;
   const { x, y } = tileCentre(target);
   const r = 4 + 2 * Math.round((Math.sin(nowMs / 160) + 1) * 1.5);
-  const px = 2;
-  const cx = Math.round(x) - cam.x - px / 2;
-  const cy = Math.round(y) - cam.y - px / 2;
+  const cx = Math.round(x) - cam.x;
+  const cy = Math.round(y) - cam.y;
+  // Two stars cut from tissue, the little one laid across the big one, on a scrap of its shade.
+  ctx.globalAlpha = 0.3;
+  ctx.fillStyle = PALETTE.night;
+  star(ctx, cx + 1, cy + 1.6, r + 3);
+  ctx.globalAlpha = 1;
   ctx.fillStyle = PALETTE.candle;
-  ctx.fillRect(cx - r, cy, r * 2 + px, px);
-  ctx.fillRect(cx, cy - r, px, r * 2 + px);
+  star(ctx, cx, cy, r + 3);
   ctx.fillStyle = PALETTE.candleBright;
-  ctx.fillRect(cx, cy, px, px);
+  star(ctx, cx, cy, r * 0.75);
 }
 
 /**

@@ -1,5 +1,6 @@
 import { PALETTE as C } from '../sprites/palette';
 import { THEME as T } from '../ui/theme';
+import { cut, GRAINED, HOLE, laid } from './paperStyles';
 
 /**
  * The photo mode (1.5's G5): with the camera up the bars go but for one strip along the bottom
@@ -25,7 +26,7 @@ export const CAMERA_CSS = `
   gap: 8px;
 }
 .hud .hud-camera-done { padding: 0 12px; }
-.hud .hud-camera-button[aria-pressed="true"] { border-color: ${T.accent}; }
+.hud .hud-camera-button[aria-pressed="true"] { background: ${T.glow}; }
 .hud .hud-camera-button[data-full] { opacity: 0.7; }
 .hud .hud-camera-shutter {
   width: 60px;
@@ -35,7 +36,7 @@ export const CAMERA_CSS = `
   border-radius: 50%;
   border: 4px solid ${T.polaroid};
   background: ${T.accentButton};
-  box-shadow: 0 2px 0 ${T.shadow}, 0 0 0 2px ${T.panelEdge};
+  box-shadow: 0 3px 0 ${T.accentShade}, 0 0 0 2px ${T.barShade};
 }
 .hud-camera-drawer {
   position: absolute;
@@ -47,14 +48,14 @@ export const CAMERA_CSS = `
   justify-content: center;
   gap: 8px;
   padding: 8px;
-  background: ${T.panel};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius * 1.5}px;
+  background: ${GRAINED}, ${T.panel};
+  border-radius: ${cut(T.radius * 1.5)};
+  box-shadow: ${laid(3)};
   pointer-events: auto;
 }
 .hud-camera-drawer[hidden] { display: none; }
-.hud .hud-camera-filter { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 15px; }
-.hud .hud-camera-filter[aria-pressed="true"] { border-color: ${T.accent}; }
+.hud .hud-camera-filter { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 18px; }
+.hud .hud-camera-filter[aria-pressed="true"] { background: ${T.glow}; }
 .hud-camera-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid ${T.panelEdge}; }
 .hud-filter-plain .hud-camera-swatch { background: linear-gradient(135deg, ${C.rose}, ${C.leafLight}, ${C.sky}); }
 .hud-filter-sepia .hud-camera-swatch { background: linear-gradient(135deg, ${C.cream}, ${C.wood}); }
@@ -74,8 +75,9 @@ export const CAMERA_CSS = `
   min-width: 0;
   min-height: ${T.touchMin}px;
   padding: 0 10px;
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  border: none;
+  border-radius: 4px;
+  box-shadow: ${HOLE};
   background: ${T.polaroid};
   color: ${T.polaroidInk};
   font: 16px ${T.font};
@@ -92,7 +94,6 @@ export const CAMERA_CSS = `
 .hud-camera-stickers { position: absolute; inset: 0; }
 .hud .hud-camera-sticker {
   position: fixed;
-  image-rendering: pixelated;
   pointer-events: auto;
   touch-action: none;
 }
@@ -107,7 +108,7 @@ export const CAMERA_CSS = `
   overflow: hidden;
   white-space: nowrap;
   color: ${T.polaroidInk};
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: ${T.display};
   pointer-events: none;
 }
 .hud-camera-say {
@@ -120,7 +121,8 @@ export const CAMERA_CSS = `
   margin: 0;
   padding: 3px 10px;
   border-radius: ${T.radius}px;
-  background: ${T.shadow};
+  background: ${T.dim};
+  color: ${T.onDark};
   text-align: center;
   font-size: 14px;
   pointer-events: none;

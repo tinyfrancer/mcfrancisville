@@ -133,7 +133,8 @@ function reachOf(res: number, soft: number): Float32Array[] {
     for (let s = 0; s < res; s++) {
       const at = (s + 0.5) / res - 0.5;
       const row = new Float32Array(SPAN);
-      for (let i = -FAR; i <= FAR; i++) row[i + FAR] = Math.exp(-((i - at) ** 2) / (2 * soft * soft));
+      for (let i = -FAR; i <= FAR; i++)
+        row[i + FAR] = Math.exp(-((i - at) ** 2) / (2 * soft * soft));
       hit.push(row);
     }
     reaches.set(key, hit);

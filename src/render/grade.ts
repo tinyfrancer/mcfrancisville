@@ -39,7 +39,12 @@ export interface GradeRow {
 export const GRADE: Record<Sky, GradeRow> = {
   dawn: { light: PALETTE.lightDawn, shadows: [0.05, 0.035, 0.07], vignette: 0.12, clouds: 0.4 },
   day: { light: PALETTE.lightDay, shadows: [0, 0, 0], vignette: 0, clouds: 1 },
-  golden: { light: PALETTE.lightGolden, shadows: [-0.06, -0.08, -0.07], vignette: 0.1, clouds: 0.5 },
+  golden: {
+    light: PALETTE.lightGolden,
+    shadows: [-0.06, -0.08, -0.07],
+    vignette: 0.1,
+    clouds: 0.5,
+  },
   dusk: { light: PALETTE.lightDusk, shadows: [0.015, 0.035, 0.1], vignette: 0.3, clouds: 0 },
   night: { light: PALETTE.lightNight, shadows: [0.02, 0.03, 0.065], vignette: 0.55, clouds: 0 },
   moonlit: {

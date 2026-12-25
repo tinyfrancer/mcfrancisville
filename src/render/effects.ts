@@ -24,6 +24,7 @@ import { bakeIcon } from './items';
 import { forPhoto } from './photo';
 import type { Pass } from './passes/pass';
 import { playerDrawable } from './scene';
+import { bracket } from './snips';
 import { overHead } from './villagers';
 
 export type { Emote } from '../sprites/villagers';
@@ -540,7 +541,7 @@ export class Effects {
       const x = p.x - cam.x;
       const y = p.y - cam.y;
       if (p.kind === 'paw') {
-        ctx.fillRect(x - 1, y, 3, 2);
+        ctx.fillRect(x - 1, y, 3, 2.4);
         ctx.fillRect(x - 2, y - 2, 1, 1);
         ctx.fillRect(x, y - 3, 1, 1);
         ctx.fillRect(x + 2, y - 2, 1, 1);
@@ -665,7 +666,7 @@ export class Effects {
     }
   }
 
-  /** The fireflies' soft lights: a bright middle and a fainter cross round it, each breathing. */
+  /** The fireflies' soft lights: a bright middle and two fainter rounds of tissue over it, each breathing. */
   private drawFireflies(ctx: CanvasRenderingContext2D, cam: Point): void {
     if (this.glow === 0) return;
     ctx.fillStyle = PALETTE.fireflyGlow;
@@ -675,12 +676,11 @@ export class Effects {
       const x = Math.round(f.x) - cam.x;
       const y = Math.round(f.y) - cam.y;
       ctx.globalAlpha = this.glow * (0.35 + 0.65 * breath);
-      ctx.fillRect(x - 1, y - 1, 2, 2);
-      ctx.globalAlpha = this.glow * 0.35 * breath;
-      ctx.fillRect(x - 1, y - 2, 2, 1);
-      ctx.fillRect(x - 1, y + 1, 2, 1);
-      ctx.fillRect(x - 2, y - 1, 1, 2);
-      ctx.fillRect(x + 1, y - 1, 1, 2);
+      dot(ctx, x, y, 1.2);
+      ctx.globalAlpha = this.glow * 0.3 * breath;
+      dot(ctx, x, y, 2.6);
+      ctx.globalAlpha = this.glow * 0.12 * breath;
+      dot(ctx, x, y, 5);
     }
     ctx.globalAlpha = 1;
   }
@@ -1014,43 +1014,10 @@ const RING_STILL_R = 7;
 /** The ring's and the brackets' pixel, two of the world's, as the bed's brackets are. */
 const PX = 2;
 
-/**
- * A ring of whole pixels round `at` (a midpoint circle, each point a 2-pixel square), in the
- * candle's colour that marks where she's going.
- */
-export function ringPoints(r: number): Point[] {
-  const points: Point[] = [];
-  const seen = new Set<string>();
-  const add = (x: number, y: number) => {
-    const k = `${x},${y}`;
-    if (seen.has(k)) return;
-    seen.add(k);
-    points.push({ x, y });
-  };
-  let x = r;
-  let y = 0;
-  let err = 1 - r;
-  while (x >= y) {
-    for (const [px, py] of [
-      [x, y],
-      [y, x],
-      [-y, x],
-      [-x, y],
-      [-x, -y],
-      [-y, -x],
-      [y, -x],
-      [x, -y],
-    ] as const) {
-      add(px, py);
-    }
-    y++;
-    if (err < 0) err += 2 * y + 1;
-    else {
-      x--;
-      err += 2 * (y - x) + 1;
-    }
-  }
-  return points;
+function dot(ctx: CanvasRenderingContext2D, x: number, y: number, r: number): void {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function drawRing(
@@ -1061,10 +1028,11 @@ function drawRing(
 ): void {
   if (ring.alpha <= 0) return;
   ctx.globalAlpha = ring.alpha;
-  ctx.fillStyle = PALETTE.candleBright;
-  const cx = Math.round(at.x) - cam.x - PX / 2;
-  const cy = Math.round(at.y) - cam.y - PX / 2;
-  for (const p of ringPoints(ring.r)) ctx.fillRect(cx + p.x, cy + p.y, PX, PX);
+  ctx.strokeStyle = PALETTE.candleBright;
+  ctx.lineWidth = PX;
+  ctx.beginPath();
+  ctx.arc(Math.round(at.x) - cam.x, Math.round(at.y) - cam.y, ring.r, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.globalAlpha = 1;
 }
 
@@ -1108,7 +1076,7 @@ function drawBrackets(
 ): void {
   if (at.alpha <= 0) return;
   ctx.globalAlpha = at.alpha;
-  ctx.fillStyle = PALETTE.candleBright;
+  ctx.strokeStyle = PALETTE.candleBright;
   const left = Math.round(rect.x) - cam.x - at.out;
   const top = Math.round(rect.y) - cam.y - at.out;
   const right = Math.round(rect.x + rect.w) - cam.x + at.out - PX;
@@ -1122,8 +1090,7 @@ function drawBrackets(
       [top, 1],
       [bottom, -1],
     ] as const) {
-      ctx.fillRect(dx > 0 ? cx : cx - arm + PX, cy, arm, PX);
-      ctx.fillRect(cx, dy > 0 ? cy : cy - arm + PX, PX, arm);
+      bracket(ctx, { x: cx + PX / 2, y: cy + PX / 2, dx, dy }, arm - PX / 2, PX);
     }
   }
   ctx.globalAlpha = 1;

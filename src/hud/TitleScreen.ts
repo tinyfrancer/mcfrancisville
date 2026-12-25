@@ -19,8 +19,8 @@ export const TITLE_FADE_MS = 420;
 
 /** What the title screen shows, and remembers per phone. */
 export interface TitleApi {
-  /** Draws the title's picture, at 1×. */
-  art(canvas: HTMLCanvasElement): void;
+  /** Draws the title's picture to fill a screen this size, and says how many CSS pixels each of its own is. */
+  art(canvas: HTMLCanvasElement, screen: { wide: number; tall: number }): number;
   /** His words to her, who signs them, and her answer. */
   dedication: { line: string; signed: string; reply: string };
   /** The festival on, if one is ("The Halloween Festival"), its mark, and its countdown. */
@@ -53,15 +53,9 @@ function markSeen(): void {
 export function openTitle(hud: HTMLElement, api: TitleApi, onStart: () => void): void {
   const { dedication } = api;
   const art = el('canvas', { className: 'hud-title-picture' });
-  api.art(art);
-  // At a whole scale of her pixels that fits the phone, so every one of them stays square.
-  // On its side the picture stands beside the words, so it's the height it has to fit.
-  const sideways = window.innerWidth > window.innerHeight && window.innerHeight <= 560;
-  const room = sideways ? window.innerHeight - 40 : Math.min(window.innerWidth, 480) - 48;
-  const along = sideways ? art.height : art.width;
-  const scale = Math.max(1, Math.floor(room / Math.max(1, along)));
-  art.style.width = `${art.width * scale}px`;
-  // Bats cross its night sky (V1's L5), at its own scale, in the game's own pixels.
+  // The whole screen is the picture, whichever way up the phone is (decision 392).
+  const scale = api.art(art, { wide: window.innerWidth, tall: window.innerHeight });
+  // Bats cross its night sky (V1's L5), at its own scale.
   const scene = el('div', { className: 'hud-title-art' }, art);
   scene.style.setProperty('--scale', String(scale));
   BATS.forEach(({ y, x, seconds, after }, k) => {
@@ -84,7 +78,7 @@ export function openTitle(hud: HTMLElement, api: TitleApi, onStart: () => void):
   const screen = el(
     'div',
     { className: 'hud-title' },
-    el('h1', { textContent: 'McFrancisVille' }),
+    el('h1', {}, ...lettered('McFrancisVille')),
     el('p', { className: 'hud-title-line', textContent: 'a cozy little spooky town' }),
     scene,
   );
@@ -123,13 +117,23 @@ export function openTitle(hud: HTMLElement, api: TitleApi, onStart: () => void):
   screen.addEventListener('click', start);
 }
 
+/** A name as cut letters, each laid down a little crooked, always the same way. */
+function lettered(name: string): HTMLElement[] {
+  return [...name].map((letter, i) => {
+    const cut = el('span', { textContent: letter });
+    cut.style.setProperty('--tilt', String([-5, 3, -2, 4, -3, 2][i % 6]!));
+    cut.style.setProperty('--drop', String([1, -2, 2, 0, -1, 3, -2][i % 7]!));
+    return cut;
+  });
+}
+
 /** His words to her, the whole screen to themselves, until she answers. */
 function openDedication(hud: HTMLElement, dedication: TitleApi['dedication'], onDone: () => void) {
   const reply = el('button', {
     type: 'button',
     className: 'hud-primary hud-dedication-reply',
   });
-  // Her answer (`reply`, a heart) in the game's own pixels, not the phone's (V1's L5).
+  // Her answer (`reply`, a heart), the game's own and not the phone's (V1's L5).
   reply.append(glyph('heart', 32));
   reply.setAttribute('aria-label', 'Love you too');
   const card = el(

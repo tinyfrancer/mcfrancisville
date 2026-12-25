@@ -15,6 +15,7 @@ import type {
   WallpaperId,
   WindowPaperId,
 } from '../types/ids';
+import { paintPicture, paintSprite } from './stage';
 
 /**
  * A piece of furniture, facing her, standing at the bottom of a square canvas of the HUD's at 1×:
@@ -46,12 +47,9 @@ export function drawFixtureIcon(canvas: HTMLCanvasElement, id: FixtureId): void 
 
 function standAtFoot(canvas: HTMLCanvasElement, sprite: HTMLCanvasElement): void {
   const side = Math.ceil(Math.max(sprite.width, sprite.height) / 32) * 32;
-  canvas.width = side;
-  canvas.height = side;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.clearRect(0, 0, side, side);
-  ctx.drawImage(sprite, Math.floor((side - sprite.width) / 2), side - sprite.height);
+  paintPicture(canvas, side, side, (ctx) =>
+    ctx.drawImage(sprite, Math.floor((side - sprite.width) / 2), side - sprite.height),
+  );
 }
 
 /** One tile of a wallpaper or a flooring, at 1×. */
@@ -63,25 +61,21 @@ export function drawSurfaceIcon(
     'wallpaper' in surface
       ? [`wallpaper:${surface.wallpaper}`, WALLPAPER_ART[surface.wallpaper]]
       : [`flooring:${surface.flooring}`, FLOORING_ART[surface.flooring]];
-  const tile = bake(key, art.source, art.palette);
+  const tile = bake(key, art.source, art.palette, { tile: true });
   if ('wallpaper' in surface && isWindowPaper(surface.wallpaper)) {
     drawWindowIcon(canvas, surface.wallpaper, tile);
     return;
   }
-  canvas.width = tile.width;
-  canvas.height = tile.height;
-  canvas.getContext('2d')?.drawImage(tile, 0, 0);
+  paintSprite(canvas, tile);
 }
 
 /** A wallpaper with windows (0.3's S4): two tiles of its paper each way, a window on it by day. */
 function drawWindowIcon(canvas: HTMLCanvasElement, id: WindowPaperId, tile: HTMLCanvasElement) {
   const side = tile.width * 2;
-  canvas.width = side;
-  canvas.height = side;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  for (const x of [0, tile.width]) for (const y of [0, tile.height]) ctx.drawImage(tile, x, y);
   const art = windowArt(id, 'day');
   const pane = bake(`window:${id}:day`, art.source, art.palette);
-  ctx.drawImage(pane, Math.floor((side - pane.width) / 2), side - 4 - pane.height);
+  paintPicture(canvas, side, side, (ctx) => {
+    for (const x of [0, tile.width]) for (const y of [0, tile.height]) ctx.drawImage(tile, x, y);
+    ctx.drawImage(pane, Math.floor((side - pane.width) / 2), side - 4 - pane.height);
+  });
 }

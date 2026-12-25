@@ -264,10 +264,7 @@ export function* paintSteps(
 ): Generator<undefined, PaintedGround, undefined> {
   const { season, snow, lawn } = plan;
   const at = (tx: number, ty: number) =>
-    plan.at(
-      Math.min(plan.width - 1, Math.max(0, tx)),
-      Math.min(plan.height - 1, Math.max(0, ty)),
-    );
+    plan.at(Math.min(plan.width - 1, Math.max(0, tx)), Math.min(plan.height - 1, Math.max(0, ty)));
   const X0 = rect.x - REACH;
   const Y0 = rect.y - REACH;
   const W = (rect.width + REACH * 2) * res;
@@ -387,7 +384,10 @@ export function* paintSteps(
       return;
     }
     // In winter the snow lies on the tops, and the shaded leaves show under it.
-    put(c.hedge[bulge < 0.7 ? Math.max(0, tier - 1) : tier]!, H.hedge + tier * 0.9 + (bulge > 0.7 ? 0.5 : 0));
+    put(
+      c.hedge[bulge < 0.7 ? Math.max(0, tier - 1) : tier]!,
+      H.hedge + tier * 0.9 + (bulge > 0.7 ? 0.5 : 0),
+    );
   };
 
   const cliff = () => {
@@ -422,7 +422,10 @@ export function* paintSteps(
     const frozen = inside(ICE);
     // Farther out, how many tiles it is to the shore says how deep it goes.
     const out =
-      depth[k00]! * w00 + depth[k00 + 1]! * w10 + depth[k00 + across]! * w01 + depth[k00 + across + 1]! * w11;
+      depth[k00]! * w00 +
+      depth[k00 + 1]! * w10 +
+      depth[k00 + across]! * w01 +
+      depth[k00 + across + 1]! * w11;
     d = Math.min(d, 9) + Math.max(0, out - 0.8) * 17;
     const swell = noise(wx, wy, 34, 14) * 4;
     if (frozen > 1 + noise(wx, wy, 9, 15) * 2) {
@@ -596,7 +599,9 @@ export function* paintSteps(
       const id = at(Math.floor(x / TILE), Math.floor(y / TILE));
       const roll = dice(gx, gy, 42);
       // Only where all of it lies on the grass it's cut from.
-      const clear = [-6, 6].every((e) => at(Math.floor((x + e) / TILE), Math.floor((y + e) / TILE)) === id);
+      const clear = [-6, 6].every(
+        (e) => at(Math.floor((x + e) / TILE), Math.floor((y + e) / TILE)) === id,
+      );
       if (!clear) continue;
       if (id === 'grass' && roll < 0.3) {
         blade(x - 2, y, -2.2, 4.6, c.blade, H.lawn + 1.5);

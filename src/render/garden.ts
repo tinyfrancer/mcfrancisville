@@ -22,6 +22,8 @@ import type { Point } from './camera';
 import { MOONPETAL_LIGHT } from './passes/givers';
 import type { Pass } from './passes/pass';
 import { glowOf, type Drawable, type WorldLight } from './scene';
+import { bracket } from './snips';
+import { paintPicture } from './stage';
 
 /*
  * Hosta La Vista Farm as it's drawn (phase P), and every bed beyond it (0.2's N1): each bed dry or
@@ -74,14 +76,11 @@ export function drawBedPicture(canvas: HTMLCanvasElement, world: World, bed: Plo
   const left = bed.tx * TILE_SIZE;
   const bottom = (bed.ty + 1) * TILE_SIZE;
   const top = Math.min(...drawables.map((d) => d.y));
-  canvas.width = TILE_SIZE;
-  canvas.height = bottom - top;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return false;
-  ctx.imageSmoothingEnabled = false;
-  for (const d of [...drawables].sort((a, b) => a.footY - b.footY)) {
-    ctx.drawImage(d.sprite, d.x - left, d.y - top);
-  }
+  paintPicture(canvas, TILE_SIZE, bottom - top, (ctx) => {
+    for (const d of [...drawables].sort((a, b) => a.footY - b.footY)) {
+      ctx.drawImage(d.sprite, d.x - left, d.y - top);
+    }
+  });
   return true;
 }
 
@@ -229,7 +228,7 @@ export function drawBedLook(
   const left = bed.tx * TILE_SIZE - cam.x - out;
   const top = bed.ty * TILE_SIZE - cam.y - out;
   const size = TILE_SIZE + out * 2 - px;
-  ctx.fillStyle = PALETTE.candleBright;
+  ctx.strokeStyle = PALETTE.candleBright;
   for (const [cx, dx] of [
     [left, 1],
     [left + size, -1],
@@ -238,8 +237,7 @@ export function drawBedLook(
       [top, 1],
       [top + size, -1],
     ] as const) {
-      ctx.fillRect(dx > 0 ? cx : cx - arm + px, cy, arm, px);
-      ctx.fillRect(cx, dy > 0 ? cy : cy - arm + px, px, arm);
+      bracket(ctx, { x: cx + px / 2, y: cy + px / 2, dx, dy }, arm - px / 2, px);
     }
   }
 }

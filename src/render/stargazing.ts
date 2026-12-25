@@ -1,11 +1,13 @@
 import { CONSTELLATION_IDS, CONSTELLATIONS, SKY_BOX } from '../data/constellations';
-import { NIGHT, STAR_LOOKS, type StarLook } from '../sprites/stars';
+import { NIGHT, type StarLook } from '../sprites/stars';
 import { PALETTE as C } from '../sprites/palette';
 import { moonAge } from '../systems/calendar';
 import { hashString, seeded } from '../systems/random';
 import { linesLit, starAt } from '../systems/stars';
 import type { ConstellationId } from '../types/ids';
 import { drawMoon } from './title';
+import { paintPicture, stageOf } from './stage';
+import { bracket, skySheets, star, thread } from './snips';
 
 /*
  * The night sky (1.5's G4, decision 373), drawn: the telescope's view on the sky sheet, her star
@@ -58,7 +60,10 @@ const plot = (ctx: CanvasRenderingContext2D, x: number, y: number, colour: strin
   ctx.fillRect(x, y, 1, 1);
 };
 
-/** A star's look at `x`, `y` in its tones. */
+/** How far each look of star reaches from its middle. */
+const STAR_REACH: Record<StarLook, number> = { faint: 0.9, small: 2, bright: 3.3, lit: 4.8 };
+
+/** A star's look at `x`, `y` in its tones: one cut star on another, over a round of its halo. */
 function drawStar(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -66,48 +71,44 @@ function drawStar(
   look: StarLook,
   tones: { c: string; a: string; h: string },
 ): void {
-  for (const [dx, dy, tone] of STAR_LOOKS[look]) plot(ctx, x + dx, y + dy, tones[tone]);
+  const [cx, cy, r] = [x + 0.5, y + 0.5, STAR_REACH[look]];
+  if (look === 'bright' || look === 'lit') {
+    ctx.fillStyle = tones.h;
+    const alpha = ctx.globalAlpha;
+    ctx.globalAlpha = alpha * 0.45;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.62, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = alpha;
+  }
+  ctx.fillStyle = tones.a;
+  star(ctx, cx, cy, r);
+  ctx.fillStyle = tones.c;
+  star(ctx, cx, cy, r * 0.72);
 }
 
-/** A line of whole pixels from one point to another. */
+/** A thread from one star to another, middle to middle. */
 function drawLine(
   ctx: CanvasRenderingContext2D,
   from: { x: number; y: number },
   to: { x: number; y: number },
   colour: string,
 ): void {
-  const steps = Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y));
-  ctx.fillStyle = colour;
-  for (let k = 0; k <= steps; k++) {
-    const t = steps === 0 ? 0 : k / steps;
-    ctx.fillRect(
-      Math.round(from.x + (to.x - from.x) * t),
-      Math.round(from.y + (to.y - from.y) * t),
-      1,
-      1,
-    );
-  }
+  const middle = (p: { x: number; y: number }) => ({ x: p.x + 0.5, y: p.y + 0.5 });
+  thread(ctx, [middle(from), middle(to)], colour, 0.8);
 }
 
-/** The stage's night: bands of dark dithered into each other, field stars and tonight's moon. */
+/** The stage's night: sheets of dark torn one over another, field stars and tonight's moon. */
 const backdrops = new Map<string, HTMLCanvasElement>();
 function backdrop(day: string): HTMLCanvasElement {
   const known = backdrops.get(day);
   if (known) return known;
-  const canvas = document.createElement('canvas');
+  const canvas = stageOf(document.createElement('canvas'), 4);
   canvas.width = STAGE.w;
   canvas.height = STAGE.h;
   const ctx = canvas.getContext('2d')!;
   const bands = NIGHT.bands;
-  const step = STAGE.h / bands.length;
-  for (let y = 0; y < STAGE.h; y++) {
-    const at = y / step;
-    const band = Math.floor(at);
-    const near = at - band > 0.75 && band < bands.length - 1;
-    for (let x = 0; x < STAGE.w; x++) {
-      plot(ctx, x, y, bands[near && (x + y) % 2 === 0 ? band + 1 : band]!);
-    }
-  }
+  skySheets(ctx, STAGE.w, STAGE.h, bands);
   drawMoon(ctx, moonAge(day), MOON);
   if (backdrops.size > 4) backdrops.clear();
   backdrops.set(day, canvas);
@@ -128,11 +129,10 @@ const FIELD = (() => {
 
 /** The telescope's view: the night, the field, the shape as far as it's traced, and the moon. */
 export function drawSky(canvas: HTMLCanvasElement, view: SkyView): void {
-  if (canvas.width !== STAGE.w) canvas.width = STAGE.w;
-  if (canvas.height !== STAGE.h) canvas.height = STAGE.h;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.imageSmoothingEnabled = false;
+  paintPicture(canvas, STAGE.w, STAGE.h, (ctx) => paintNight(ctx, view));
+}
+
+function paintNight(ctx: CanvasRenderingContext2D, view: SkyView): void {
   ctx.drawImage(backdrop(view.day), 0, 0);
   const shape = view.shape;
   const stars = shape
@@ -219,7 +219,7 @@ export function chartAt(fx: number, fy: number): ConstellationId | null {
   return CONSTELLATION_IDS[row * CHART.cols + col] ?? null;
 }
 
-/** A tiny question mark of whole pixels, 3 wide and 5 tall, for a shape still to find. */
+/** A tiny question mark, 3 wide and 5 tall, for a shape still to find. */
 const QUERY = ['###', '..#', '.##', '...', '.#.'];
 
 /**
@@ -231,18 +231,15 @@ export function drawStarChart(
   found: (id: ConstellationId) => boolean,
   picked: ConstellationId | null,
 ): void {
-  canvas.width = CHART_SIZE.w;
-  canvas.height = CHART_SIZE.h;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = C.night;
-  ctx.fillRect(0, 0, CHART_SIZE.w, CHART_SIZE.h);
-  for (let y = 0; y < CHART_SIZE.h; y++) {
-    for (let x = (y % 2) * 1; x < CHART_SIZE.w; x += 2) {
-      if (y > CHART_SIZE.h * 0.6) plot(ctx, x, y, C.dusk);
-    }
-  }
+  paintPicture(canvas, CHART_SIZE.w, CHART_SIZE.h, (ctx) => paintChart(ctx, found, picked));
+}
+
+function paintChart(
+  ctx: CanvasRenderingContext2D,
+  found: (id: ConstellationId) => boolean,
+  picked: ConstellationId | null,
+): void {
+  skySheets(ctx, CHART_SIZE.w, CHART_SIZE.h, [C.night, C.dusk], CHART_SIZE.h * 1.2);
   const random = seeded(hashString('chart-field'));
   for (let k = 0; k < 70; k++) {
     plot(ctx, Math.floor(random() * CHART_SIZE.w), Math.floor(random() * CHART_SIZE.h), C.plum);
@@ -274,7 +271,7 @@ export function drawStarChart(
       );
     }
     if (picked === id) {
-      ctx.fillStyle = C.gold;
+      ctx.strokeStyle = C.gold;
       const { w, h } = CHART.cell;
       for (const [x, y, dx, dy] of [
         [cell.x, cell.y, 1, 1],
@@ -282,8 +279,7 @@ export function drawStarChart(
         [cell.x, cell.y + h - 1, 1, -1],
         [cell.x + w - 1, cell.y + h - 1, -1, -1],
       ] as const) {
-        ctx.fillRect(Math.min(x, x + dx * 3), y, 4, 1);
-        ctx.fillRect(x, Math.min(y, y + dy * 3), 1, 4);
+        bracket(ctx, { x: x + 0.5, y: y + 0.5, dx, dy }, 4, 1);
       }
     }
   });

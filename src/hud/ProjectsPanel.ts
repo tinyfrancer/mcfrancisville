@@ -3,7 +3,7 @@ import { CANDY_LOT, PROJECTS, type ProjectStage } from '../data/projects';
 import type { ItemId, ProjectId } from '../types/ids';
 import type { Gift, ProjectView } from '../world/services/Projects';
 import { fitIcon } from './collection';
-import { button, el } from './dom';
+import { artSize, button, el } from './dom';
 import { glyph, price } from './glyph';
 import { howMany } from './itemCard';
 
@@ -78,7 +78,7 @@ export function projectsPanel(panel: HTMLElement, api: ProjectsPanelApi): { rend
   const picture = (id: ProjectId) => {
     const canvas = el('canvas');
     api.projectPicture(canvas, id);
-    fitIcon(canvas, Math.min(PICTURE_BOX, canvas.width * 2));
+    fitIcon(canvas, Math.min(PICTURE_BOX, artSize(canvas).width * 2));
     return el('div', { className: 'hud-project-picture' }, canvas);
   };
 

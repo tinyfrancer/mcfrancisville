@@ -4,7 +4,7 @@
  * The icons are the one place the game needs image files (iOS will not take a canvas as a
  * home-screen icon or a splash), so they are generated from code like every other sprite
  * (decisions.md 2) and committed. The picture is `src/sprites/appIcon.ts` (V1's L5, decision
- * 295), a 64-pixel grid, loaded through Vite's module runner as `npm run sprite` loads the
+ * 295), a 64-pixel grid cut from paper, loaded through Vite's module runner as `npm run sprite` loads the
  * catalogue. Rerun with `npm run icons` after changing it.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { runnerImport } from 'vite';
 const { module } = /** @type {{ module: {
   appIcon: () => Raster,
   splash: (width: number, height: number) => Raster,
-  ICON_GRID: number,
+  shrunk: (from: Raster, width: number, height: number, crop?: number) => Raster,
 } }} */ (await runnerImport('/src/sprites/appIcon.ts', { logLevel: 'silent' }));
 
 /**
@@ -38,19 +38,24 @@ export const SPLASHES = [
 ];
 
 /**
- * A raster as a PNG, `scale` device pixels to each of its pixels, cropped by `crop` of its own
- * pixels on every side.
- * @param {Raster} r @param {number} scale @param {number} [crop]
+ * A raster as a PNG, each channel to the nearest `step`: a launch screen is big, seen for a moment
+ * and kept offline on every phone, and flat sheets of paper lose nothing by it.
+ * @param {Raster} r @param {number} [step]
  */
-function png(r, scale, crop = 0) {
-  const width = (r.width - crop * 2) * scale;
-  const height = (r.height - crop * 2) * scale;
+function png(r, step = 2) {
+  const shade = (/** @type {number | undefined} */ v) =>
+    Math.min(255, Math.round((v ?? 0) / step) * step);
+  const { width, height } = r;
   const rows = [];
   for (let y = 0; y < height; y++) {
     const row = Buffer.alloc(1 + width * 3);
+    // Each row as what's changed from the one above (PNG's filter 2): flat sheets come to nothing.
+    row[0] = 2;
     for (let x = 0; x < width; x++) {
-      const at = ((Math.floor(y / scale) + crop) * r.width + Math.floor(x / scale) + crop) * 4;
-      row.set([r.data[at] ?? 0, r.data[at + 1] ?? 0, r.data[at + 2] ?? 0], 1 + x * 3);
+      for (let c = 0; c < 3; c++) {
+        const at = (y * width + x) * 4 + c;
+        row[1 + x * 3 + c] = shade(r.data[at]) - (y > 0 ? shade(r.data[at - width * 4]) : 0);
+      }
     }
     rows.push(row);
   }
@@ -79,14 +84,13 @@ function chunk(type, data) {
 const icons = new URL('../public/icons/', import.meta.url);
 mkdirSync(icons, { recursive: true });
 const icon = module.appIcon();
-const grid = module.ICON_GRID;
-for (const [name, scale, crop] of /** @type {const} */ ([
-  ['icon-192.png', 192 / grid, 0],
-  ['icon-512.png', 512 / grid, 0],
-  // 180 isn't a whole number of 64s: the middle 60 at three each, the sky's edge let go.
-  ['apple-touch-icon.png', 3, 2],
+for (const [name, size, crop] of /** @type {const} */ ([
+  ['icon-192.png', 192, 0],
+  ['icon-512.png', 512, 0],
+  // An iPhone rounds this one itself, so a little of the sky's edge is let go.
+  ['apple-touch-icon.png', 180, 16],
 ])) {
-  writeFileSync(new URL(name, icons), png(icon, scale, crop));
+  writeFileSync(new URL(name, icons), png(module.shrunk(icon, size, size, crop)));
   console.log(`wrote public/icons/${name}`);
 }
 
@@ -94,6 +98,6 @@ const splashes = new URL('../public/splash/', import.meta.url);
 mkdirSync(splashes, { recursive: true });
 for (const [w, h, ratio] of SPLASHES) {
   const name = `${w * ratio}x${h * ratio}.png`;
-  writeFileSync(new URL(name, splashes), png(module.splash(w * ratio, h * ratio), 1));
+  writeFileSync(new URL(name, splashes), png(module.splash(w * ratio, h * ratio), 10));
   console.log(`wrote public/splash/${name}`);
 }

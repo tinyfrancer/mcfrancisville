@@ -3,6 +3,7 @@ import { closeUpOf } from '../sprites/closeUp';
 import { dollKey, dollLayers, isAction, type Rest } from '../sprites/doll';
 import type { Facing, Pose, Slot } from '../types/ids';
 import type { Look, Worn } from '../types/look';
+import { paintPicture, paintSprite } from './stage';
 
 /**
  * Her, baked for one facing and frame, or a pose, standing at `rest` (breathing out, blinking).
@@ -29,12 +30,7 @@ export function bakeDoll(
  */
 export function drawDollPreview(canvas: HTMLCanvasElement, look: Look, facing: Facing): void {
   const sprite = bakeDoll(look, facing, 0);
-  canvas.width = sprite.width;
-  canvas.height = sprite.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(sprite, 0, 0);
+  paintSprite(canvas, sprite);
 }
 
 /** The size of the canvas a close-up is drawn into, which the HUD shows at 1×. */
@@ -55,15 +51,11 @@ export function drawWornDetail(canvas: HTMLCanvasElement, look: Look, slot: Slot
       ? { ...look, outfit: { top: SHOE_STAND, ...pick(look.outfit, slot) } }
       : look;
   const sprite = bakeDoll(shown, 'down', 0);
-  canvas.width = DETAIL;
-  canvas.height = DETAIL;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.imageSmoothingEnabled = false;
-  ctx.clearRect(0, 0, DETAIL, DETAIL);
   // Framed to the piece (0.2's K2), and drawn whole at that scale, so a frame wider than her is
   // her with room round her rather than a stretched edge.
   const { x, y, size } = closeUpOf(shown, slot);
   const k = DETAIL / size;
-  ctx.drawImage(sprite, -x * k, -y * k, sprite.width * k, sprite.height * k);
+  paintPicture(canvas, DETAIL, DETAIL, (ctx) =>
+    ctx.drawImage(sprite, -x * k, -y * k, sprite.width * k, sprite.height * k),
+  );
 }

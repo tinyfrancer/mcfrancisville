@@ -105,9 +105,10 @@ export interface Pixels {
 
 /**
  * Puts a picture's pixels through a filter in place. The moonlit filter's stars twinkle only where
- * it's dark enough to see them, so they never sit on her face in daylight.
+ * it's dark enough to see them, so they never sit on her face in daylight. `res` is how many of the
+ * picture's pixels there are to one of hers, so the stars are as big on a fine picture.
  */
-export function filterPixels(image: Pixels, id: FilterId): void {
+export function filterPixels(image: Pixels, id: FilterId, res = 1): void {
   if (id === 'plain') return;
   const { data, width: w, height: h } = image;
   for (let y = 0; y < h; y++) {
@@ -129,6 +130,21 @@ export function filterPixels(image: Pixels, id: FilterId): void {
     const i = (y * w + x) * 4;
     [data[i], data[i + 1], data[i + 2]] = STAR;
   };
+  if (res > 1) {
+    for (const s of starsOf(Math.floor(w / res), Math.floor(h / res))) {
+      const [cx, cy] = [Math.round((s.x + 0.5) * res), Math.round((s.y + 0.5) * res)];
+      if (cx >= w || cy >= h || !dark(cx, cy)) continue;
+      // Four-pointed, as every star in the paper town is.
+      const r = res * (s.big ? 2 : 1);
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (Math.sqrt(Math.abs(dx)) + Math.sqrt(Math.abs(dy)) <= Math.sqrt(r))
+            light(cx + dx, cy + dy);
+        }
+      }
+    }
+    return;
+  }
   for (const s of starsOf(w, h)) {
     if (!dark(s.x, s.y)) continue;
     light(s.x, s.y);

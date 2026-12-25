@@ -1,0 +1,44 @@
+name: Look (temporary, removed before this is done)
+
+on:
+  push:
+    branches: [claude/paper-lantern]
+
+concurrency:
+  group: look-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: mkdir -p out
+      - run: npm run lint > out/lint.txt 2>&1 || true
+      - run: npm run format:check > out/format.txt 2>&1 || true
+      - run: npm run typecheck > out/types.txt 2>&1 || true
+      - run: npx vitest run --reporter=json --outputFile=out/vitest.json > out/vitest.txt 2>&1 || true
+      - run: npx vite build --base ./ --outDir out/dist > out/build.txt 2>&1 || true
+      - uses: actions/upload-artifact@v7
+        with: { name: tests, path: out/, retention-days: 3 }
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p .smoke
+          npm run dev > .smoke/dev.txt 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:5173 >/dev/null && break; sleep 1; done
+      - run: if [ -f scripts/look-shots.mjs ]; then node scripts/look-shots.mjs > .smoke/shots.txt 2>&1 || true; fi
+      - uses: actions/upload-artifact@v7
+        with: { name: shots, path: .smoke/, retention-days: 3 }
+      - run: npm run smoke > .smoke/smoke.txt 2>&1 || true
+      - uses: actions/upload-artifact@v7
+        with: { name: smoke, path: .smoke/, retention-days: 3 }

@@ -28,6 +28,7 @@ import type { Point } from './camera';
 import type { Pass } from './passes/pass';
 import { standing } from './passes/standing';
 import { glowOf, type Drawable } from './scene';
+import { thread } from './snips';
 
 /*
  * The holidays drawn outdoors (phase U): what hangs on every front door, the garlands strung
@@ -127,19 +128,13 @@ function along(from: Tile, to: Tile): Point[] {
   });
 }
 
-/** A string of pixels between points along a garland. */
+/** The string between points along a garland. */
 function drawString(ctx: CanvasRenderingContext2D, points: readonly Point[], cam: Point): void {
-  ctx.fillStyle = PALETTE.iron;
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1]!;
-    const b = points[i]!;
-    const n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
-    for (let k = 0; k < n; k++) {
-      const x = Math.round(a.x + ((b.x - a.x) * k) / n);
-      const y = Math.round(a.y + ((b.y - a.y) * k) / n);
-      ctx.fillRect(x - cam.x, y - cam.y, 1, 1);
-    }
-  }
+  thread(
+    ctx,
+    points.map((p) => ({ x: p.x - cam.x + 0.5, y: p.y - cam.y + 0.5 })),
+    PALETTE.iron,
+  );
 }
 
 /**
@@ -172,18 +167,30 @@ export function drawGarlands(ctx: CanvasRenderingContext2D, decor: DecorId, cam:
       const y = p.y - cam.y;
       if (style.kind === 'bulbs') {
         // A bulb under its little socket, with a glint, so it reads as glass by day (V1's L6).
-        ctx.fillRect(x - 1, y + 2, 3, 3);
-        ctx.fillRect(x, y + 5, 1, 1);
+        bulb(ctx, x + 0.5, y + 1);
         ctx.fillStyle = PALETTE.ink;
-        ctx.fillRect(x, y + 1, 1, 1);
+        ctx.fillRect(x - 0.3, y + 0.4, 1.6, 1.2);
         ctx.fillStyle = PALETTE.ghost;
-        ctx.fillRect(x - 1, y + 2, 1, 1);
+        ctx.fillRect(x - 0.9, y + 2.2, 0.9, 1.2);
       } else {
-        for (let j = 0; j < 5; j++)
-          ctx.fillRect(x - 2 + Math.ceil(j / 2), y + 1 + j, 5 - 2 * Math.ceil(j / 2), 1);
+        ctx.beginPath();
+        ctx.moveTo(x - 2.2, y + 0.4);
+        ctx.lineTo(x + 3.2, y + 0.4);
+        ctx.lineTo(x + 0.5, y + 6.4);
+        ctx.fill();
       }
     });
   }
+}
+
+/** One bulb, hanging from `y`: round at its neck and drawn to a point. */
+function bulb(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  ctx.beginPath();
+  ctx.moveTo(x, y + 5.4);
+  ctx.quadraticCurveTo(x - 2.6, y + 3, x - 1.6, y + 1);
+  ctx.quadraticCurveTo(x, y + 0.2, x + 1.6, y + 1);
+  ctx.quadraticCurveTo(x + 2.6, y + 3, x, y + 5.4);
+  ctx.fill();
 }
 
 /** The garlands' bulbs lit after dark, twinkling in turn, over the night. */
@@ -204,7 +211,7 @@ export function drawGarlandLights(
         const colour = style.colours[i % style.colours.length]!;
         ctx.globalAlpha = lamps * ((i + beat) % 3 === 0 ? 0.55 : 1);
         ctx.fillStyle = LIT_BULB[colour] ?? PALETTE.candleBright;
-        ctx.fillRect(p.x - cam.x - 1, p.y - cam.y + 2, 3, 3);
+        bulb(ctx, p.x - cam.x + 0.5, p.y - cam.y + 1);
       });
   }
   ctx.globalAlpha = 1;

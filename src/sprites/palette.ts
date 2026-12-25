@@ -363,3 +363,45 @@ export const PAPER = {
   bloom: ['#f3e6d0', '#e9b44c', '#d98a9e', '#c7a4dc'],
   snowDrift: '#eef0fa',
 } as const;
+
+/**
+ * The HUD's paper (docs/art_style.md, "The pages"): warm storybook pages with plum ink, the theatre
+ * the town stands in (its bars, cut from evening), and the lantern's light for what's picked.
+ */
+export const PAGE = {
+  sheet: '#f7ead2',
+  sheetLit: '#fff9ec',
+  /** A window cut in the page, and the shade its edge throws in it. */
+  well: '#ead5b2',
+  wellShade: '#c5a578',
+  edge: '#d6b78c',
+  /** A tag she can press. */
+  tag: '#fff7e6',
+  tagEdge: '#e0c59c',
+  ink: '#3a2546',
+  inkSoft: '#6d5270',
+  /** Words that matter: a price, a heading, what's on today. */
+  ember: '#98371a',
+  /** The main thing to press, and what's picked. */
+  pumpkin: '#f49b45',
+  pumpkinShade: '#c86a24',
+  lantern: '#ffcf6e',
+  /** The bars: a valance along the top and the hedges along the foot. */
+  valance: '#4d3266',
+  valanceLit: '#6b4a88',
+  valanceShade: '#2f1d44',
+  /** The evening behind a picture: her in the mirror, a telescope's eyepiece. */
+  evening: '#5b4279',
+  eveningLit: '#8465a3',
+  shade: '#28163a',
+} as const;
+
+/** The title's paper hills, from the farthest to the nearest, and the sky down to them. */
+export const TITLE_PAPER = {
+  sky: ['#1b1236', '#2b1d52', '#43306f', '#69468a', '#a05d92', '#d98584'],
+  hills: ['#6d4a86', '#4c3570', '#33264f'],
+  moon: '#fbe9b8',
+  moonShade: '#e9c987',
+  moonDark: '#54407a',
+  front: ['#241737', '#150c24'],
+} as const;

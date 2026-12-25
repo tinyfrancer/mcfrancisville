@@ -7,8 +7,10 @@ import { TODAY_CSS } from './todayStyles';
 import { FAIR_CSS } from './fairStyles';
 import { CLOUD_CSS } from './cloudStyles';
 import { CAMERA_CSS } from './cameraStyles';
+import { COUNTRY, cut, GRAINED, HOLE, laid, PAPER_CSS } from './paperStyles';
 
 const CSS = `
+${PAPER_CSS}
 .hud {
   position: absolute;
   inset: 0;
@@ -30,13 +32,15 @@ const CSS = `
   min-width: ${T.touchMin}px;
   min-height: ${T.touchMin}px;
   padding: 0 16px;
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  border: 2px solid transparent;
+  border-radius: ${cut(T.radius)};
   background: ${T.button};
   color: ${T.buttonText};
-  font: 600 17px ${T.font};
+  font: 400 19px ${T.display};
+  letter-spacing: 0.2px;
+  box-shadow: ${laid(2)};
 }
-.hud button:active { transform: translateY(1px); }
+.hud button:active { transform: translateY(2px); box-shadow: ${laid(0)}; }
 .hud button:disabled { opacity: 0.45; }
 .hud-bar {
   position: relative;
@@ -45,19 +49,16 @@ const CSS = `
   gap: 8px;
   padding-left: calc(env(safe-area-inset-left) + 10px);
   padding-right: calc(env(safe-area-inset-right) + 10px);
-  background: ${T.panel};
   pointer-events: auto;
 }
 .hud-top {
   gap: 6px;
   padding-top: calc(env(safe-area-inset-top) + 6px);
-  padding-bottom: 6px;
-  border-bottom: 2px solid ${T.panelEdge};
+  padding-bottom: 4px;
 }
 .hud-bottom {
   padding-top: 6px;
   padding-bottom: calc(env(safe-area-inset-bottom) + 6px);
-  border-top: 2px solid ${T.panelEdge};
 }
 .hud-view { position: relative; min-height: 0; overflow: hidden; }
 .hud-trim { flex: 1; min-width: 0; overflow: hidden; text-align: right; font-size: 18px; line-height: 1; opacity: 0.9; }
@@ -85,23 +86,22 @@ const CSS = `
   right: calc(env(safe-area-inset-right) + 6px);
   bottom: calc(100% + 8px);
   padding: 8px;
-  background: ${T.panel};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius * 1.5}px;
+  background: ${T.bar};
+  border-radius: ${cut(T.radius * 2)};
+  box-shadow: 0 4px 12px ${T.dim};
 }
-.hud-bottom[data-open] .hud-more { border-color: ${T.accent}; }
+.hud-bottom[data-open] .hud-more { background: ${T.glow}; }
 .hud-round {
   width: ${T.touchMin}px;
   height: ${T.touchMin}px;
   padding: 0 !important;
   border-radius: 50% !important;
   font-size: 22px !important;
-  box-shadow: 0 2px 0 ${T.shadow};
 }
 .hud-backdrop {
   position: absolute;
   inset: 0;
-  background: ${T.shadow};
+  background: ${T.dim};
 }
 .hud-sheet {
   position: absolute;
@@ -112,9 +112,7 @@ const CSS = `
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  background: ${T.panel};
-  border-top: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius * 1.5}px ${T.radius * 1.5}px 0 0;
+  background: ${GRAINED}, linear-gradient(${T.card}, ${T.panel} 120px);
   -webkit-user-select: text;
   user-select: text;
 }
@@ -123,7 +121,7 @@ const CSS = `
   padding-right: calc(env(safe-area-inset-right) + 18px);
 }
 .hud-sheet { font-size: 17px; }
-.hud-sheet-head { flex: none; padding-top: 18px; padding-bottom: 4px; }
+.hud-sheet-head { flex: none; padding-top: 14px; padding-bottom: 4px; }
 /* 0.2's U2: a picture beside the title, and a line under it. */
 .hud-sheet-title { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
 .hud-sheet-named { flex: 1; min-width: 0; }
@@ -135,11 +133,11 @@ const CSS = `
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: ${T.stage};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: radial-gradient(circle at 50% 40%, ${T.stageLit}, ${T.stage} 70%);
+  border-radius: ${T.picture / 2}px ${T.picture / 2}px 10px 12px;
+  box-shadow: ${HOLE};
 }
-.hud-sheet-picture canvas { flex: none; image-rendering: pixelated; }
+.hud-sheet-picture canvas { flex: none; }
 .hud-sheet-picture .hud-portrait { border: none; border-radius: 0; background: none; }
 /* Its sections, a tab each: a row of folder tabs on the body's edge, the one shown lit. */
 .hud-sheet-tabs {
@@ -147,22 +145,24 @@ const CSS = `
   gap: 6px;
   overflow-x: auto;
   margin: 2px 0 6px;
-  border-bottom: 2px solid ${T.panelEdge};
+  padding-top: 4px;
+  border-bottom: 3px solid ${T.glow};
   scrollbar-width: none;
 }
 .hud-sheet-tabs::-webkit-scrollbar { display: none; }
 .hud .hud-sheet-tab {
   flex: none;
   padding: 0 12px;
-  border-bottom: none;
-  border-radius: ${T.radius}px ${T.radius}px 0 0;
-  background: transparent;
+  border: none;
+  border-radius: 13px 10px 0 0 / 11px 14px 0 0;
+  background: ${T.field};
   color: ${T.muted};
+  box-shadow: inset 0 -4px 4px -3px ${T.fieldShade};
 }
 .hud .hud-sheet-tab[aria-selected='true'] {
-  background: ${T.field};
-  color: ${T.accent};
-  border-color: ${T.accent};
+  background: ${T.glow};
+  color: ${T.text};
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.7);
 }
 .hud-sheet-tab:active { transform: none !important; }
 .hud-sheet-panel[hidden] { display: none; }
@@ -183,23 +183,24 @@ const CSS = `
   gap: 10px;
   padding-top: 10px;
   padding-bottom: calc(env(safe-area-inset-bottom) + 14px);
-  border-top: 2px solid ${T.field};
+  border-top: 2px dashed ${T.panelEdge};
 }
 .hud-sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
 .hud-sheet-actions:empty { display: none; }
 .hud-sheet-head .hud-sheet-line { margin: 4px 0 0; }
 .hud-sheet-line[hidden] { display: none; }
-.hud-sheet h2 { margin: 0; font-size: 25px; line-height: 1.2; }
-.hud-sheet h3 { margin: 18px 0 6px; font-size: 19px; color: ${T.accent}; }
+.hud-sheet h2 { margin: 0; font: 900 30px/1.1 ${T.display}; letter-spacing: 0.3px; }
+.hud-sheet h3 { margin: 18px 0 6px; font: 400 23px/1.2 ${T.display}; color: ${T.accent}; }
 .hud-sheet p { margin: 0 0 10px; font-size: 16px; line-height: 1.4; color: ${T.muted}; }
 .hud-sheet textarea {
   width: 100%;
   box-sizing: border-box;
   min-height: 72px;
   padding: 10px;
-  border: 2px solid ${T.panelEdge};
+  border: none;
   border-radius: ${T.radius}px;
   background: ${T.field};
+  box-shadow: ${HOLE};
   color: ${T.text};
   font: 13px ${T.mono};
   word-break: break-all;
@@ -213,10 +214,9 @@ const CSS = `
   right: calc(env(safe-area-inset-right) + 12px);
   bottom: calc(env(safe-area-inset-bottom) + 12px);
   padding: 14px 16px;
-  background: ${T.panel};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
-  box-shadow: 0 3px 0 ${T.shadow};
+  background: ${GRAINED}, ${T.panel};
+  border-radius: ${cut(T.radius * 1.3)};
+  box-shadow: ${laid(3)};
   font-size: 15px;
   line-height: 1.4;
 }
@@ -229,35 +229,30 @@ const CSS = `
   gap: 6px;
   margin: 4px 0 6px;
 }
-/* 32×48 drawn at 1× and scaled by a whole number here, so each of her pixels is a whole block of
-   device pixels at a devicePixelRatio of 1, 2 or 3. */
+/* Her, before the evening, in an arch cut from the page. */
 .hud-doll {
   width: ${32 * T.dollScale}px;
   /* Her height follows her picture's, which a tall hat makes taller. */
   height: auto;
-  image-rendering: pixelated;
-  /* Not ink: her outline is ink, and she'd lose her edges against it. */
-  background: ${T.stage};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
-  padding: 8px ${T.dollScale * 4}px;
+  background: radial-gradient(circle at 50% 38%, ${T.stageLit}, ${T.stage} 68%);
+  border-radius: 64px 60px 14px 12px;
+  box-shadow: ${HOLE};
+  padding: 14px ${T.dollScale * 5}px 8px;
 }
 .hud-turn { font-size: 14px !important; min-height: 36px !important; }
 .hud-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .hud-chip[aria-pressed='true'] {
-  background: ${T.accent};
-  color: ${T.field};
-  border-color: ${T.accent};
+  background: ${T.glow};
 }
 .hud-swatch {
   width: ${T.touchMin}px;
   padding: 0 !important;
   border-radius: 50% !important;
-  border-width: 3px !important;
+  border: 3px solid ${T.card} !important;
 }
 .hud-swatch[aria-pressed='true'] {
-  border-color: ${T.accent} !important;
-  box-shadow: 0 0 0 3px ${T.panel}, 0 0 0 5px ${T.accent};
+  border-color: ${T.card} !important;
+  box-shadow: 0 0 0 3px ${T.accentButton}, 0 3px 6px ${T.shadow};
 }
 .hud-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 4px -4px 4px; padding: 0 4px 4px; }
 .hud-tabs .hud-chip { flex: none; }
@@ -267,14 +262,19 @@ const CSS = `
   box-sizing: border-box;
   min-height: ${T.touchMin}px;
   padding: 8px 12px;
-  border: 2px solid ${T.panelEdge};
+  border: none;
   border-radius: ${T.radius}px;
   background: ${T.field};
+  box-shadow: ${HOLE};
   color: ${T.text};
   /* 16px or larger, or iOS zooms the page in when the field is focused. */
   font: 600 18px ${T.font};
 }
-.hud-primary { background: ${T.accentButton} !important; color: ${T.field} !important; }
+.hud .hud-primary {
+  background: ${T.accentButton};
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), 0 3px 0 ${T.accentShade}, 0 5px 8px ${T.shadow};
+}
+.hud .hud-primary:active { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), 0 1px 0 ${T.accentShade}; }
 .hud-round[data-new]::after {
   content: '';
   position: absolute;
@@ -283,8 +283,8 @@ const CSS = `
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: ${T.accent};
-  border: 2px solid ${T.panel};
+  background: ${T.accentButton};
+  border: 2px solid ${T.card};
 }
 .hud-round { position: relative; }
 .hud-bag {
@@ -305,18 +305,17 @@ const CSS = `
   align-items: center;
   justify-content: center;
   background: ${T.field} !important;
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${HOLE} !important;
   box-sizing: border-box;
 }
-.hud-slot-empty { opacity: 0.45; }
+.hud-slot-empty { opacity: 0.55; }
 /* A squishy or doll she hasn't had yet: its shadow (0.2's F2). */
 .hud-unhad .hud-icon { filter: brightness(0); opacity: 0.35; }
-.hud-slot[aria-pressed='true'] { border-color: ${T.accent} !important; }
-/* Drawn at 1× and sized by \`fitIcon\` to a whole scale, so each pixel is a whole block. */
+.hud-slot[aria-pressed='true'] { background: ${T.card} !important; border-color: ${T.accentButton} !important; }
+/* Sized by \`fitIcon\` to its box. */
 .hud-icon {
   flex: none;
-  image-rendering: pixelated;
   pointer-events: none;
 }
 .hud-icon-box {
@@ -330,15 +329,16 @@ const CSS = `
 .hud-new {
   display: inline-block;
   padding: 0 5px;
-  border-radius: 8px;
+  border-radius: 7px 5px 8px 6px;
   background: ${T.accent};
-  color: ${T.field};
-  font: 700 11px ${T.font};
+  color: ${T.card};
+  font: 400 12px ${T.display};
+  letter-spacing: 0.4px;
   line-height: 16px;
   vertical-align: middle;
 }
 .hud-slot .hud-new { position: absolute; top: -6px; left: -4px; }
-.hud-tag { background: ${T.text}; }
+.hud-tag { background: ${T.stage}; }
 .hud-collection-tools { margin: 0 0 4px; }
 .hud-find { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
 .hud-collection-tools[hidden], .hud-find[hidden], .hud-filters[hidden], .hud-sort[hidden] { display: none; }
@@ -348,18 +348,19 @@ const CSS = `
   min-height: ${T.touchMin}px;
   box-sizing: border-box;
   padding: 6px 12px;
-  border: 2px solid ${T.panelEdge};
+  border: none;
   border-radius: ${T.touchMin / 2}px;
   background: ${T.field};
+  box-shadow: ${HOLE};
   color: ${T.text};
   /* 16px or larger, or iOS zooms the page in when the field is focused. */
   font: 16px ${T.font};
   -webkit-appearance: none;
   appearance: none;
 }
-.hud .hud-sort { flex: none; font-size: 14px; padding: 0 12px; }
+.hud .hud-sort { flex: none; font-size: 16px; padding: 0 12px; }
 .hud-filters { margin: 4px -4px 2px; }
-.hud-filters .hud-chip { font-size: 14px; }
+.hud-filters .hud-chip { font-size: 16px; }
 .hud-filters .hud-chip[hidden] { display: none; }
 .hud-collection > .hud-empty { grid-column: 1 / -1; margin: 12px 0; text-align: center; }
 .hud-detail { flex: 1; min-width: 0; }
@@ -377,9 +378,11 @@ const CSS = `
   width: ${CARD_ICON}px;
   height: ${CARD_ICON}px;
   align-items: center;
+  box-sizing: content-box;
+  padding: 4px;
   background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${HOLE};
 }
 .hud-item-card .hud-icon-box[hidden] { display: none; }
 .hud-item-card .hud-icon-box[hidden] + .hud-item-text { grid-column: 1 / -1; }
@@ -393,7 +396,7 @@ const CSS = `
 .hud-item-card .hud-row[hidden] { display: none; }
 .hud-how-many { display: flex; align-items: center; gap: 4px; }
 .hud-how-many .hud-chip { width: ${T.touchMin}px; padding: 0; font-size: 20px; }
-.hud-how-many-n { min-width: 2ch; text-align: center; font: 700 17px ${T.font}; color: ${T.text}; }
+.hud-how-many-n { min-width: 2ch; text-align: center; font: 400 21px ${T.display}; color: ${T.text}; }
 .hud-colours { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .hud-colours small { color: ${T.muted}; font-size: 13px; }
 .hud-colours p { margin: 2px 0 0 !important; font-size: 14px !important; }
@@ -403,9 +406,9 @@ const CSS = `
   position: absolute;
   right: 3px;
   bottom: 1px;
-  font: 700 13px ${T.font};
+  font: 400 16px ${T.display};
   color: ${T.text};
-  text-shadow: 0 1px 0 ${T.field}, 0 0 3px ${T.field};
+  text-shadow: 0 0 2px ${T.card}, 0 0 2px ${T.card}, 0 0 3px ${T.card};
 }
 .hud-seeds { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 4px; }
 .hud-seed {
@@ -428,11 +431,10 @@ const CSS = `
   text-overflow: ellipsis;
   padding: 0 10px !important;
   border-radius: ${T.touchMin / 2}px !important;
-  font-size: 14px !important;
-  box-shadow: 0 2px 0 ${T.shadow};
+  font-size: 18px !important;
 }
 .hud-today-on { font-size: 16px; }
-.hud-today-left { font-size: 13px; font-weight: 600; color: ${T.accent}; }
+.hud-today-left { font-size: 16px; color: ${T.accent}; }
 /*
  * What her meals are doing (0.3's A4): a dish's picture a chip, and under the last "till evening",
  * small, so a chip is hardly wider than a thumb and the day beside it keeps its date.
@@ -446,14 +448,11 @@ const CSS = `
   justify-content: center;
   height: ${T.touchMin}px;
   padding: 0 4px !important;
-  border-radius: 14px !important;
-  box-shadow: 0 2px 0 ${T.shadow};
 }
-.hud-meal canvas { display: block; image-rendering: pixelated; }
+.hud-meal canvas { display: block; }
 .hud-meal-till {
   margin-top: -3px;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 12px;
   line-height: 1;
   white-space: nowrap;
 }
@@ -461,9 +460,9 @@ const CSS = `
 .hud-notice-wanted {
   margin: 0 0 12px;
   padding: 10px;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: ${T.card};
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(1)};
 }
 .hud-notice-done { opacity: 0.6; }
 .hud-notice-top { display: flex; gap: 10px; align-items: flex-start; }
@@ -500,13 +499,13 @@ const CSS = `
   align-items: center;
   justify-content: center;
   gap: 1px;
-  font-size: 14px;
-  font-weight: 400;
-  border-radius: 8px;
-  background: ${T.field};
+  font-size: 17px;
+  border-radius: 8px 6px 9px 7px;
+  box-shadow: none;
+  background: ${T.card};
 }
-.hud .hud-cal-day.hud-cal-now { border-color: ${T.accent}; color: ${T.accent}; font-weight: 700; }
-.hud .hud-cal-day.hud-cal-picked { background: ${T.button}; }
+.hud .hud-cal-day.hud-cal-now { background: ${T.glow}; }
+.hud .hud-cal-day.hud-cal-picked { border-color: ${T.accentButton}; }
 .hud .hud-cal-day { position: relative; }
 /* A festival is one band along the foot of its days, carried across the gaps between them. */
 .hud .hud-cal-day.hud-cal-span::after {
@@ -531,7 +530,7 @@ const CSS = `
   border-radius: 3px;
   background: ${T.festival};
 }
-.hud-cal-mark { display: block; margin: 1px auto 0; image-rendering: pixelated; }
+.hud-cal-mark { display: block; margin: 1px auto 0; }
 .hud-cal-countdown { color: ${T.accent}; font-weight: 600; }
 .hud-cal-detail h4 { margin: 8px 0 4px; }
 .hud-candy {
@@ -540,17 +539,14 @@ const CSS = `
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  padding: 0 10px;
-  background: ${T.panel};
-  border: 2px solid ${T.panelEdge};
+  padding: 0 12px 0 10px;
   border-radius: ${T.touchMin / 2}px;
-  box-shadow: 0 2px 0 ${T.shadow};
-  font: 700 17px ${T.font};
-  color: ${T.accent};
+  font: 400 21px ${T.display};
+  color: ${T.onDark};
 }
 .hud-shop-head { padding: 2px 0; }
 .hud-shop-head[hidden] { display: none; }
-.hud-sheet .hud-purse { margin: 0; font: 700 18px ${T.font}; color: ${T.accent}; }
+.hud-sheet .hud-purse { margin: 0; font: 400 22px ${T.display}; color: ${T.accent}; }
 .hud-shop-head .hud-message { margin-top: 2px !important; }
 .hud-wares { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
 .hud-ware {
@@ -558,9 +554,9 @@ const CSS = `
   align-items: center;
   gap: 12px;
   padding: 6px 8px 6px 10px;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: ${T.card};
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(1)};
 }
 .hud-ware-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .hud-ware small { font-size: 14px; line-height: 1.35; color: ${T.muted}; }
@@ -572,13 +568,10 @@ const CSS = `
   min-width: 52px;
   min-height: 60px;
   font-size: 28px;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
 }
 .hud-fair-glint {
-  border-color: ${T.accent};
-  box-shadow: 0 0 0 2px ${T.accent}, 0 0 14px ${T.accent};
+  background: ${T.glow} !important;
+  box-shadow: 0 0 0 2px ${T.accentButton}, 0 0 14px ${T.glow} !important;
 }
 .hud-fair-tally { text-align: center; font-size: 20px; letter-spacing: 4px; margin: 6px 0; }
 .hud-fair-go { display: block; margin: 10px auto 4px; }
@@ -596,13 +589,13 @@ const CSS = `
   gap: 4px;
   padding: 6px 4px;
   text-align: center;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: ${T.card};
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(1)};
 }
 .hud-love small { font-size: 13px; line-height: 1.25; }
-.hud-band { flex: none; font-weight: 700; color: ${T.accent}; white-space: nowrap; }
-.hud-ware[data-sent] { border-color: ${T.accent}; }
+.hud-band { flex: none; font: 400 18px ${T.display}; color: ${T.accent}; white-space: nowrap; }
+.hud-ware[data-sent] { background: ${T.glow}; }
 /* At the top of the world, under the bar. */
 .hud-toast {
   position: absolute;
@@ -613,10 +606,9 @@ const CSS = `
   max-width: min(340px, calc(100% - 32px));
   box-sizing: border-box;
   padding: 10px 16px;
-  background: ${T.panel};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
-  box-shadow: 0 3px 0 ${T.shadow};
+  background: ${GRAINED}, ${T.panel};
+  border-radius: ${cut(T.radius * 1.2)};
+  box-shadow: ${laid(2)};
   font-size: 15px;
   line-height: 1.35;
   text-align: center;
@@ -628,7 +620,7 @@ const CSS = `
 .hud-needs { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 2px; }
 .hud-need { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: ${T.text}; }
 .hud-need[data-short] { color: ${T.muted}; }
-.hud-need-icon { width: 32px; height: 32px; image-rendering: pixelated; }
+.hud-need-icon { width: 32px; height: 32px; }
 .hud-decor-bar { position: relative; flex: 1 1 auto; min-width: 0; pointer-events: auto; }
 .hud-menu[hidden] { display: none; }
 .hud-decor-bar[hidden] { display: none; }
@@ -672,11 +664,10 @@ const CSS = `
   display: flex;
   align-items: center;
   justify-content: center;
-  background: ${T.field};
 }
-.hud-quick-slot[aria-pressed='true'] {
-  border-color: ${T.accent};
-  box-shadow: 0 0 0 2px ${T.accent};
+.hud .hud-quick-slot[aria-pressed='true'] {
+  background: ${T.glow};
+  box-shadow: inset 0 0 0 2px ${T.accentButton}, 0 0 12px ${T.glow};
 }
 .hud-quick-say {
   /* Over the world just above the bar, so saying it never moves the bar. */
@@ -690,9 +681,9 @@ const CSS = `
   padding: 6px 12px;
   max-width: min(300px, 100%);
   box-sizing: border-box;
-  background: ${T.panel};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: ${GRAINED}, ${T.panel};
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(2)};
   font-size: 14px;
   line-height: 1.3;
   text-align: center;
@@ -714,7 +705,7 @@ const CSS = `
 }
 .hud-bed[hidden] { display: none; }
 .hud-bed-head { display: flex; align-items: center; gap: 8px; }
-.hud-bed-head strong { flex: 1; font-size: 16px; }
+.hud-bed-head strong { flex: 1; font: 400 20px ${T.display}; }
 .hud-bed-head .hud-icon { width: 32px; height: 32px; }
 .hud-bed-head .hud-bed-picture { align-self: flex-end; }
 .hud .hud-bed-close {
@@ -724,10 +715,11 @@ const CSS = `
   margin: -8px -8px -6px 0;
   border: none;
   background: transparent;
+  box-shadow: none;
 }
 .hud-bed p { margin: 4px 0 0; }
 .hud-bed .hud-row { margin-top: 8px; gap: 8px; }
-.hud-bed .hud-row button { flex: 1 1 auto; padding: 0 12px; font-size: 15px; }
+.hud-bed .hud-row button { flex: 1 1 auto; padding: 0 12px; font-size: 18px; }
 
 /* What a tap will do, over the world just above the bar, like the quick bar's line. */
 .hud-decor-bar p {
@@ -739,31 +731,30 @@ const CSS = `
   max-width: 300px;
   margin: 0;
   padding: 6px 12px;
-  background: ${T.panel};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: ${GRAINED}, ${T.panel};
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(2)};
   font-size: 14px;
   line-height: 1.3;
   text-align: center;
 }
 .hud-decor-bar .hud-row { justify-content: center; flex-wrap: nowrap; gap: 8px; margin-top: 0; }
-.hud-decor-bar .hud-row button { padding: 0 12px; font-size: 15px; white-space: nowrap; }
+.hud-decor-bar .hud-row button { padding: 0 12px; font-size: 18px; white-space: nowrap; }
 .hud-round[hidden] { display: none; }
 /* Shown, it takes a tap (to send it off) rather than letting it through to the world. */
 .hud-toast-shown { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; cursor: pointer; }
 /* Clear of the line the quick bar says over itself. */
 .hud-toast-low { top: auto; bottom: 64px; }
 .hud-view .hud-install { bottom: 12px; }
-.hud-toast-special { border-color: ${T.accent}; color: ${T.accent}; }
-/* A 32-pixel square of them, scaled by a whole number. */
+.hud-toast-special { background: ${GRAINED}, ${T.glow}; }
+/* A square of them, before the evening. */
 .hud-portrait {
   flex: none;
   width: 64px;
   height: 64px;
-  image-rendering: pixelated;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: radial-gradient(circle at 50% 40%, ${T.stageLit}, ${T.stage} 72%);
+  border-radius: 32px 30px 12px 10px;
+  box-shadow: ${HOLE};
 }
 .hud-sheet .hud-hearts { margin: 4px 0 8px; font-size: 18px; letter-spacing: 2px; color: ${T.accent}; }
 .hud-sheet .hud-gift { margin: 8px 2px 0; font-size: 15px; color: ${T.accent}; }
@@ -784,33 +775,31 @@ ${CAMERA_CSS}
   left: 0;
   width: 96px;
   height: 36px;
-  image-rendering: pixelated;
   animation: hud-drive 2.6s linear 0.3s both;
 }
 @keyframes hud-drive { from { transform: translateX(-110px); } to { transform: translateX(calc(100cqw + 10px)); } }
 .hud-sheet .hud-speech {
-  padding: 10px 12px;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
-  font-size: 16px;
+  padding: 12px 14px;
+  background: ${T.card};
+  border-radius: 6px 20px 18px 16px / 5px 18px 20px 15px;
+  box-shadow: ${laid(2)};
+  font-size: 17px;
   color: ${T.text};
 }
 /* Her voice (V1's P2): what she can say back, a speech bubble of her own. */
 .hud-talk-sheet .hud-reply {
   padding: 6px 14px;
-  background: ${T.field};
+  background: ${T.glow};
   color: ${T.text};
-  border-color: ${T.accentButton};
-  border-radius: 18px 18px 4px 18px;
+  border-radius: 18px 16px 4px 17px;
   text-align: left;
 }
 .hud-bag[hidden] { display: none; }
 .hud-clue {
   box-sizing: border-box;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: ${T.card};
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(1)};
   color: ${T.text};
 }
 .hud-clue small { line-height: 1.35; }
@@ -824,19 +813,22 @@ ${CAMERA_CSS}
   min-width: 112px;
   min-height: 112px;
   padding: 8px;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: ${T.card};
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(1)};
 }
 .hud-letter {
   padding: 14px 16px;
   margin-bottom: 8px;
-  background: ${T.field};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  /* Ruled notepaper, a line of writing to each rule. */
+  background:
+    repeating-linear-gradient(transparent 0 23px, ${T.field} 23px 24px) 0 14px,
+    ${T.card};
+  border-radius: 3px 5px 4px 6px;
+  box-shadow: ${laid(2)};
   white-space: pre-line;
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 24px;
   color: ${T.text};
 }
 .hud-notes {
@@ -860,7 +852,7 @@ ${CAMERA_CSS}
 .hud-notes-handed {
   margin: 14px 0 0;
   padding-top: 10px;
-  border-top: 1px dashed ${T.panelEdge};
+  border-top: 2px dashed ${T.panelEdge};
   font-size: 15px;
   color: ${T.text};
 }
@@ -871,9 +863,9 @@ ${CAMERA_CSS}
   aspect-ratio: 4 / 3;
   max-height: 52vh;
   margin: 0 auto 12px;
-  background: ${T.stage};
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
+  background: ${COUNTRY} center / 100% 100%;
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(2)};
   overflow: hidden;
 }
 .hud-map-paths {
@@ -889,7 +881,7 @@ ${CAMERA_CSS}
   vector-effect: non-scaling-stroke;
   stroke-linecap: round;
 }
-.hud-map-paths line.hud-map-unknown { stroke: ${T.muted}; opacity: 0.5; }
+.hud-map-paths line.hud-map-unknown { stroke: ${T.text}; opacity: 0.4; }
 .hud-map-paths line.hud-map-out { stroke-width: 5px; }
 .hud-map-compass {
   display: grid;
@@ -907,9 +899,9 @@ ${CAMERA_CSS}
   gap: 2px;
   padding: 8px 4px;
   text-align: center;
-  border: 2px solid ${T.accent};
-  border-radius: ${T.radius}px;
-  background: ${T.stage};
+  border-radius: ${cut(T.radius)};
+  background: ${T.glow};
+  box-shadow: ${laid(2)};
 }
 .hud-map-side { display: grid; gap: 6px; }
 .hud-map-side[data-side='north'] { grid-area: north; }
@@ -927,9 +919,9 @@ ${CAMERA_CSS}
   padding: 6px 4px;
   text-align: center;
   font-size: 15px;
-  border: 1px solid ${T.panelEdge};
-  border-radius: 8px;
-  background: ${T.stage};
+  border-radius: ${cut(10)};
+  background: ${T.card};
+  box-shadow: ${laid(1)};
   overflow-wrap: anywhere;
 }
 .hud-map-way small { font-size: 13px; color: ${T.muted}; }
@@ -948,22 +940,25 @@ ${CAMERA_CSS}
   padding: 4px 8px;
   border: none;
   background: none;
-  font-size: 13px;
+  box-shadow: none !important;
+  font-size: 16px;
 }
 .hud-map-mark { font-size: 28px; line-height: 1; }
 .hud-map-name {
   padding: 1px 6px;
-  border-radius: 8px;
-  background: ${T.panel};
+  border-radius: 8px 6px 9px 7px;
+  background: ${T.card};
+  box-shadow: 0 1px 2px ${T.shadow};
   white-space: nowrap;
 }
-.hud-map-here .hud-map-name { color: ${T.accent}; }
+.hud-map-here .hud-map-name { background: ${T.glow}; }
 .hud-map-unfound { opacity: 0.75; }
-.hud-map-pin { font-size: 11px; color: ${T.accent}; }
+.hud-map-pin { font-size: 13px; color: ${T.accent}; }
+.hud-map .hud-map-pin { padding: 0 4px; border-radius: 5px; background: ${T.card}; }
 .hud-fade {
   position: absolute;
   inset: 0;
-  background: ${T.field};
+  background: ${T.dark};
   opacity: 0;
   pointer-events: none;
 }
@@ -982,10 +977,10 @@ ${CAMERA_CSS}
   padding: 10px 10px 6px;
   background: ${T.polaroid};
   border-radius: 4px;
-  box-shadow: 0 4px 12px ${T.shadow};
+  box-shadow: 0 5px 14px ${T.dim};
   transform: rotate(-2deg);
 }
-.hud-photo-picture { display: block; image-rendering: pixelated; }
+.hud-photo-picture { display: block; }
 .hud-polaroid figcaption {
   margin-top: 8px;
   text-align: center;
@@ -1022,7 +1017,7 @@ ${CAMERA_CSS}
 .hud-backdrop-leaving {
   position: absolute;
   inset: 0;
-  background: ${T.shadow};
+  background: ${T.dim};
   pointer-events: none;
   animation: hud-backdrop-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
 }
@@ -1048,42 +1043,47 @@ ${CAMERA_CSS}
   padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
   box-sizing: border-box;
   text-align: center;
-  background: radial-gradient(circle at 50% 38%, ${T.button} 0%, ${T.panel} 55%, ${T.field} 100%);
+  color: ${T.onDark};
+  background: linear-gradient(${T.dark}, ${T.stage});
 }
+/* The title is the whole screen: a pop-up book open at her house, its words on the sky and the grass. */
+.hud-title { isolation: isolate; justify-content: flex-start; gap: 8px; padding-top: calc(env(safe-area-inset-top) + 40px); }
 .hud-title h1 {
+  display: flex;
   margin: 0;
-  font-size: 40px;
-  letter-spacing: 1px;
-  color: ${T.accent};
-  text-shadow: 0 3px 0 ${T.field};
+  font: 900 min(17.5vw, 76px)/1 ${T.display};
+  color: ${T.glow};
 }
-.hud-title-line { margin: -8px 0 0; color: ${T.muted}; font-size: 16px; }
-.hud-title-art {
-  image-rendering: pixelated;
-  border: 2px solid ${T.panelEdge};
-  border-radius: ${T.radius}px;
-  max-width: 100%;
+/* Each letter snipped and laid down by hand, on a sheet of its own shade. */
+.hud-title h1 span {
+  display: inline-block;
+  rotate: calc(var(--tilt) * 1deg);
+  translate: 0 calc(var(--drop) * 1px);
+  text-shadow: 0 2px 0 ${T.accentButton}, 0 4px 0 ${T.accentShade}, 0 7px 8px ${T.dim};
 }
+.hud-title-line { margin: 0; font: 400 21px ${T.display}; letter-spacing: 0.6px; text-shadow: 0 1px 3px ${T.dark}; }
 .hud-title-dedication {
   margin: 0;
-  max-width: 30ch;
+  max-width: 32ch;
   font-size: 16px;
-  font-style: italic;
-  color: ${T.text};
+  line-height: 1.35;
+  color: ${T.onDark};
+  text-shadow: 0 1px 4px ${T.dark};
 }
-.hud-title-festival { margin: 0; font-size: 17px; font-weight: 600; color: ${T.accent}; }
-.hud-title-festival small { display: block; font-size: 15px; font-weight: 400; color: ${T.text}; }
-.hud-title-begin { min-width: 200px; font-size: 18px; }
+.hud-title-art + * { margin-top: auto; }
+.hud-title-festival { margin: 0; font: 400 22px/1.2 ${T.display}; color: ${T.glow}; text-shadow: 0 1px 4px ${T.dark}; }
+.hud-title-festival small { display: block; font: 400 15px ${T.font}; color: ${T.onDark}; }
+.hud .hud-title-begin { min-width: 220px; min-height: 54px; font-size: 24px; }
 .hud-dedication { gap: 20px; }
 .hud-dedication-line {
   margin: 0;
   max-width: 18ch;
   font-size: 28px;
   line-height: 1.35;
-  color: ${T.text};
+  color: ${T.onDark};
   text-wrap: balance;
 }
-.hud-dedication-signed { margin: 0; font-size: 20px; color: ${T.accent}; }
+.hud-dedication-signed { margin: 0; font: 400 26px ${T.display}; color: ${T.glow}; }
 .hud-dedication-reply { min-width: 96px; font-size: 26px; }
 
 /*
@@ -1104,9 +1104,10 @@ ${CAMERA_CSS}
     padding-top: 6px;
     padding-bottom: calc(env(safe-area-inset-bottom) + 6px);
     padding-right: 4px;
-    border-bottom: none;
-    border-top: 2px solid ${T.panelEdge};
+    background: ${T.barShade};
+    filter: none;
   }
+  .hud-top::after { display: none; }
   .hud-top .hud-trim { display: none; }
   .hud-bottom { grid-row: 2; grid-column: 2; padding-left: 4px; }
   /*
@@ -1130,56 +1131,58 @@ ${CAMERA_CSS}
     padding-top: 18px;
     padding-left: 10px;
     padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
-    border-left: 2px solid ${T.field};
+    border-left: 2px dashed ${T.panelEdge};
   }
-  .hud-sheet-foot { grid-column: 1; grid-row: 2; border-top: 2px solid ${T.field}; }
+  .hud-sheet-foot { grid-column: 1; grid-row: 2; }
   .hud-sheet h2 { margin-bottom: 8px; }
   .hud-title {
     display: grid;
-    grid-template-columns: auto minmax(0, 360px);
-    justify-content: center;
-    align-content: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
     justify-items: center;
-    column-gap: 36px;
-    row-gap: 10px;
-    padding-top: calc(env(safe-area-inset-top) + 12px);
-    padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+    column-gap: 24px;
+    row-gap: 4px;
+    padding: calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 24px)
+      calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 24px);
   }
-  .hud-title > * { grid-column: 2; }
-  .hud-title > .hud-title-art { grid-column: 1; grid-row: 1 / span 6; align-self: center; }
+  .hud-title > :not(.hud-title-art) { grid-column: 1; margin-top: 0; }
+  .hud-title h1 { grid-row: 1; grid-column: 1 / -1 !important; font-size: 52px; }
+  .hud-title-line { grid-row: 2; grid-column: 1 / -1 !important; }
+  .hud-title-festival { grid-row: 4; }
+  .hud-title-dedication { grid-row: 5; max-width: none; }
+  .hud .hud-title-begin { grid-column: 2; grid-row: 4 / span 2; align-self: center; }
 }
 
 /*
- * V1's L5 (decision 295): the game's own 16-pixel pictures wherever an emoji sat, at 16 CSS pixels
- * in a line or 32 on a button, so each of their pixels is a whole block; and the rounded style made
- * a little more alive. Buttons are lit from the top left as the art is, a lit edge over a lip, and
- * sink as they're pressed; her purse, which is only to read, sits in a well instead, so the day's
- * chip beside it reads as the button it is.
+ * V1's L5 (decision 295): the game's own pictures wherever an emoji sat, at 16 CSS pixels in a line
+ * or 32 on a button, now cut from paper (decision 392). A button is a tag laid on the bar, which
+ * sinks as it's pressed; her purse, which is only to read, is a slot cut in it instead, so the
+ * day's chip beside it reads as the button it is.
  */
-.hud-glyph { display: inline-block; flex: none; vertical-align: -3px; image-rendering: pixelated; pointer-events: none; }
+.hud-glyph { display: inline-block; flex: none; vertical-align: -3px; pointer-events: none; }
 .hud-round .hud-glyph { display: block; margin: auto; }
 .hud-price-tag { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
 .hud-round,
 .hud .hud-today {
-  box-shadow: inset 0 2px 0 ${T.lift}, 0 3px 0 ${T.shadow};
+  box-shadow: ${laid(2)};
   transition: transform 90ms ease-out, box-shadow 90ms ease-out;
 }
 .hud-round:active,
 .hud .hud-today:active {
   transform: translateY(2px);
-  box-shadow: inset 0 2px 0 ${T.lift}, 0 1px 0 ${T.shadow};
+  box-shadow: ${laid(0)};
 }
 .hud .hud-today .hud-glyph { vertical-align: -3px; }
 .hud-today-on, .hud-today-left { margin-left: 4px; }
 .hud-today-window { margin-right: 5px; }
 .hud-candy {
   gap: 6px;
-  background: ${T.field};
-  box-shadow: inset 0 2px 0 ${T.shadow};
+  background: ${T.barShade};
+  box-shadow: inset 0 2px 3px ${T.dark}, 0 1px 0 ${T.barLit};
 }
 /* Her Candy counts to what she has (\`countUp.ts\`), its figures one width so it doesn't jitter. */
 .hud-candy-n { font-variant-numeric: tabular-nums; }
-.hud-candy-n.hud-counting { color: ${T.text}; text-shadow: 0 0 8px ${T.accent}; }
+.hud-candy-n.hud-counting { color: ${T.glow}; text-shadow: 0 0 8px ${T.glow}; }
 .hud-toast-pictured { display: flex; align-items: center; gap: 10px; text-align: left; }
 .hud-hearts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 .hud-neighbour .hud-hearts { margin: 2px 0; }
@@ -1190,9 +1193,9 @@ ${CAMERA_CSS}
 .hud-sky-stage {
   display: block;
   margin: 4px auto 8px;
-  image-rendering: pixelated;
   touch-action: none;
-  border-radius: 6px;
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(2)};
 }
 .hud-sky-view { width: 100%; }
 /* Room kept for its longest words, so the stage never shifts under her finger as they change. */
@@ -1206,14 +1209,14 @@ ${CAMERA_CSS}
   padding: 6px 12px;
   border-radius: 18px;
 }
-.hud-sky-chip[aria-pressed='true'] { border-color: ${T.accent}; color: ${T.text}; }
+.hud .hud-sky-chip[aria-pressed='true'] { background: ${T.glow}; }
 .hud-sky-chart {
   display: block;
   width: 100%;
   max-width: 480px;
   margin: 4px auto 8px;
-  image-rendering: pixelated;
-  border-radius: 6px;
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(2)};
 }
 .hud-cal-icon .hud-glyph, .hud-map-mark .hud-glyph { display: block; }
 .hud-seed > .hud-glyph { align-self: center; }
@@ -1243,8 +1246,8 @@ ${CAMERA_CSS}
 /* The title (V1's L5): it fades up out of the dark, and bats cross the sky over her house. */
 .hud-title { animation: hud-title-in 700ms ease-out both; }
 @keyframes hud-title-in { from { opacity: 0; } to { opacity: 1; } }
-.hud-title-art { position: relative; overflow: hidden; line-height: 0; }
-.hud-title-picture { display: block; max-width: 100%; image-rendering: pixelated; }
+.hud-title-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; line-height: 0; }
+.hud-title-picture { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 100%; }
 .hud-title-bat {
   position: absolute;
   top: calc(var(--y) * 1%);
@@ -1253,7 +1256,7 @@ ${CAMERA_CSS}
   height: calc(11px * var(--scale));
   animation: hud-bat-cross var(--seconds) linear var(--after) infinite both;
 }
-.hud-title-bat img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.hud-title-bat img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hud-title-bat img:first-child { animation: hud-bat-flap 360ms steps(1) infinite; }
 .hud-title-bat img + img { animation: hud-bat-flap 360ms steps(1) -180ms infinite; }
 @keyframes hud-bat-cross {

@@ -1,4 +1,5 @@
 import { PALETTE } from '../sprites/palette';
+import { stageOf } from './stage';
 
 /*
  * A rainbow after the rain (1.6's X4, decision 383): soft bands in an arc across the top of the
@@ -33,12 +34,12 @@ export function rainbowStrength(t: number): number {
   return STRENGTH * Math.min(coming, going);
 }
 
-/** The arc for a view `width` by `height`, in whole pixels, its feet thinning to nothing. */
+/** The arc for a view `width` by `height`, its feet thinning to nothing. */
 function arcOf(width: number, height: number): HTMLCanvasElement {
   const key = `${width}x${height}`;
   const done = baked.get(key);
   if (done) return done;
-  const canvas = document.createElement('canvas');
+  const canvas = stageOf(document.createElement('canvas'), 2);
   canvas.width = width;
   canvas.height = height;
   const g = canvas.getContext('2d');
@@ -47,17 +48,22 @@ function arcOf(width: number, height: number): HTMLCanvasElement {
     const outer = Math.round(width * 0.62);
     const cy = outer + Math.round(height * 0.06);
     const fadeTo = height * 0.7;
-    const inner = outer - BANDS.length * BAND;
-    for (let y = 0; y < height; y++) {
-      g.globalAlpha = Math.max(0, 1 - y / fadeTo);
-      if (g.globalAlpha === 0) break;
-      for (let x = 0; x < width; x++) {
-        const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
-        if (d > outer || d <= inner) continue;
-        g.fillStyle = BANDS[Math.min(BANDS.length - 1, Math.floor((outer - d) / BAND))]!;
-        g.fillRect(x, y, 1, 1);
-      }
-    }
+    // Strips of tissue, the outermost laid down first and each lapping a little over the last.
+    BANDS.forEach((colour, i) => {
+      g.strokeStyle = colour;
+      g.lineWidth = BAND + 0.8;
+      g.beginPath();
+      g.arc(cx, cy, outer - BAND * (i + 0.5), Math.PI, Math.PI * 2);
+      g.stroke();
+    });
+    // Their feet thin to nothing.
+    const fade = g.createLinearGradient(0, 0, 0, fadeTo);
+    fade.addColorStop(0, 'rgba(0,0,0,1)');
+    fade.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-in';
+    g.fillStyle = fade;
+    g.fillRect(0, 0, width, height);
+    g.globalCompositeOperation = 'source-over';
   }
   baked.set(key, canvas);
   return canvas;

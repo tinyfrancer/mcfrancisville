@@ -9,6 +9,7 @@ import type { World } from '../world/World';
 import type { MapZone } from '../world/zones/MapZone';
 import type { Pass } from './passes/pass';
 import type { Drawable } from './scene';
+import { paintSprite } from './stage';
 
 /*
  * The hens at Boo Acres (1.6's X3), drawn where the world says each is in the run: sorted just in
@@ -56,12 +57,7 @@ export function bakeHen(id: HenId, frame: HenFrame, left: boolean): HTMLCanvasEl
 /** One of them standing, facing right, at 1×, for the coop's card. */
 export function drawHen(canvas: HTMLCanvasElement, id: HenId): void {
   const sprite = bakeHen(id, 'walk0', false);
-  canvas.width = sprite.width;
-  canvas.height = sprite.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(sprite, 0, 0);
+  paintSprite(canvas, sprite);
 }
 
 /** The hens in the run where she is, and the run's front fence over them. */

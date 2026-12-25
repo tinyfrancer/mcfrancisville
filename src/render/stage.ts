@@ -1,5 +1,6 @@
-import { cutOf, isBaked, paperOf, spend } from '../sprites/bake';
+import { cutOf, inFull, isBaked, paperOf, spend } from '../sprites/bake';
 import { PAPER_PAD } from '../sprites/paper';
+import { snip } from './snips';
 
 /*
  * The stage the paper town stands on (docs/art_style.md, "Cut paper"). The game still lays itself
@@ -20,6 +21,8 @@ interface Behind {
 }
 
 const stages = new WeakMap<object, Behind>();
+/** Each canvas's stage, so one that's drawn on again and again is only dressed once. */
+const fronts = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
 
 /** How fine the stage is for a screen that shows `scale` device pixels to a world pixel. */
 export function resFor(scale: number): number {
@@ -45,6 +48,11 @@ type Draw = CanvasRenderingContext2D['drawImage'];
  * belongs to this canvas and not the finer one. Setting its size sizes and clears the real one.
  */
 export function stageOf(canvas: HTMLCanvasElement, res = 1): HTMLCanvasElement {
+  const known = fronts.get(canvas);
+  if (known) {
+    refine(known, res);
+    return known;
+  }
   const behind: Behind = { canvas, res };
   let width = 0;
   let height = 0;
@@ -92,8 +100,10 @@ export function stageOf(canvas: HTMLCanvasElement, res = 1): HTMLCanvasElement {
       return paper;
     },
   };
-  stages.set(stage, behind);
-  return stage as unknown as HTMLCanvasElement;
+  const front = stage as unknown as HTMLCanvasElement;
+  stages.set(front, behind);
+  fronts.set(canvas, front);
+  return front;
 }
 
 /** How fine a stage is drawn from now on; the next size it's given is drawn that fine. */
@@ -164,6 +174,12 @@ function dress(ctx: CanvasRenderingContext2D, stage: HTMLCanvasElement, behind: 
     plain(cut, (sx + P) * k, (sy + P) * k, sw * k, sh * k, dx, dy, dw, dh);
   };
   Object.defineProperty(ctx, 'drawImage', { value: draw, configurable: true });
+  // The effects still place their bits as little boxes; each lies there as a snip of paper.
+  const sheet = ctx.fillRect.bind(ctx);
+  const lay = (x: number, y: number, w: number, h: number) => {
+    if (!snip(ctx, x, y, w, h)) sheet(x, y, w, h);
+  };
+  Object.defineProperty(ctx, 'fillRect', { value: lay, configurable: true });
   Object.defineProperty(ctx, 'canvas', { value: stage, configurable: true });
   // Paper has no pixels to keep square: whatever asks for them is still drawn smooth.
   Object.defineProperty(ctx, 'imageSmoothingEnabled', {
@@ -171,4 +187,38 @@ function dress(ctx: CanvasRenderingContext2D, stage: HTMLCanvasElement, behind: 
     set: () => {},
     configurable: true,
   });
+}
+
+/** About how many of its own pixels the HUD's pictures are across, so a small icon's as crisp. */
+const PICTURE_ACROSS = 110;
+
+/**
+ * Readies one of the HUD's own canvases for a picture `width` × `height` of the art's pixels, and
+ * hands `paint` a context that draws it in cut paper, whole, however long that takes. The canvas
+ * is finer than the picture, so it says how big the picture is (`--w`, `--h` and `data-art`), and
+ * the HUD shows it at that size or a size of its own, never the canvas's.
+ */
+export function paintPicture(
+  canvas: HTMLCanvasElement,
+  width: number,
+  height: number,
+  paint: (ctx: CanvasRenderingContext2D) => void,
+  res = Math.min(6, Math.max(3, Math.round(PICTURE_ACROSS / Math.max(width, height, 1)))),
+): void {
+  const stage = stageOf(canvas, res);
+  // Setting a size clears it, and a picture that moves (a game's stage) needn't make it afresh.
+  if (stage.width !== width || canvas.width !== width * res) stage.width = width;
+  if (stage.height !== height || canvas.height !== height * res) stage.height = height;
+  canvas.dataset.art = `${width}x${height}`;
+  canvas.style.setProperty('--w', String(width));
+  canvas.style.setProperty('--h', String(height));
+  const ctx = stage.getContext('2d');
+  if (!ctx) return;
+  ctx.clearRect(0, 0, width, height);
+  inFull(() => paint(ctx));
+}
+
+/** One sprite, whole, as one of the HUD's pictures. */
+export function paintSprite(canvas: HTMLCanvasElement, sprite: HTMLCanvasElement): void {
+  paintPicture(canvas, sprite.width, sprite.height, (ctx) => ctx.drawImage(sprite, 0, 0));
 }

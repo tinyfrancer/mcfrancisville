@@ -34,6 +34,8 @@ import { bakeDoll } from './doll';
 import { gradeOf, SEASON_LIGHT } from './grade';
 import { bakePet } from './pets';
 import { drawMoon } from './title';
+import { layerLike, paintPicture, stageOf } from './stage';
+import { skySheets } from './snips';
 import { bakeFigure } from './villagers';
 
 /*
@@ -89,28 +91,20 @@ const plot = (ctx: CanvasRenderingContext2D, x: number, y: number, colour: strin
   ctx.fillRect(x, y, 1, 1);
 };
 
-/** A sky's bands dithered into each other, cached a sky (and a night's moon) at a time. */
+/** A sky's torn sheets, cached a sky (and a night's moon) at a time. */
 const skies = new Map<string, HTMLCanvasElement>();
 function skyOf(sky: Sky, day: string): HTMLCanvasElement {
   const night = NIGHTS.includes(sky) && sky !== 'dusk';
   const key = night ? `${sky}:${day}` : sky;
   const known = skies.get(key);
   if (known) return known;
-  const canvas = document.createElement('canvas');
+  const canvas = stageOf(document.createElement('canvas'), 4);
   canvas.width = RIDE_W;
   canvas.height = RIDE_H;
   const ctx = canvas.getContext('2d')!;
   const bands = SKY_BANDS[sky];
   // The bands go down to where the horizon is at its lowest, and the last carries on below.
-  const step = 64 / bands.length;
-  for (let y = 0; y < RIDE_H; y++) {
-    const at = y / step;
-    const band = Math.min(bands.length - 1, Math.floor(at));
-    const near = at - band > 0.75 && band < bands.length - 1;
-    for (let x = 0; x < RIDE_W; x++) {
-      plot(ctx, x, y, bands[near && (x + y) % 2 === 0 ? band + 1 : band]!);
-    }
-  }
+  skySheets(ctx, RIDE_W, RIDE_H, bands, 64);
   if (night) drawMoon(ctx, moonAge(day), { x: 80, y: 13, r: 6 });
   if (skies.size > 8) skies.clear();
   skies.set(key, canvas);
@@ -128,19 +122,30 @@ const STARS = (() => {
   }));
 })();
 
-/** Two clouds drifting by in the day, a pixel at a time. */
+/** Two paper clouds drifting by in the day, each on its own scrap of shade. */
 function drawClouds(ctx: CanvasRenderingContext2D, nowMs: number): void {
   for (const [y, w, speed, from] of [
     [10, 14, 260, 0],
     [24, 10, 380, 60],
   ] as const) {
-    const x = Math.floor((nowMs / speed + from) % (RIDE_W + w * 2)) - w;
-    ctx.fillStyle = C.white;
-    ctx.fillRect(x + 2, y, w - 4, 1);
-    ctx.fillRect(x, y + 1, w, 2);
-    ctx.fillRect(x + 3, y - 1, w / 2, 1);
-    ctx.fillStyle = C.ghost;
-    ctx.fillRect(x + 1, y + 3, w - 2, 1);
+    const x = ((nowMs / speed + from) % (RIDE_W + w * 2)) - w;
+    for (const [colour, dy] of [
+      [C.ghost, 1],
+      [C.white, 0],
+    ] as const) {
+      ctx.fillStyle = colour;
+      ctx.beginPath();
+      for (const [at, r] of [
+        [0.18, 0.13],
+        [0.42, 0.22],
+        [0.68, 0.17],
+        [0.86, 0.1],
+      ] as const) {
+        ctx.moveTo(x + w * (at + r), y + 2 + dy);
+        ctx.arc(x + w * at, y + 2 + dy, w * r, 0, Math.PI, true);
+      }
+      ctx.fill();
+    }
   }
 }
 
@@ -155,10 +160,10 @@ function chased(palette: Palette, by: number): Palette {
 
 /** Scratch canvases for lighting what's drawn, as the world's light map does, a pass at a time. */
 let scratch: { art: HTMLCanvasElement; mask: HTMLCanvasElement } | null = null;
-function scratchOf(): { art: HTMLCanvasElement; mask: HTMLCanvasElement } {
+function scratchOf(like: HTMLCanvasElement): { art: HTMLCanvasElement; mask: HTMLCanvasElement } {
   if (!scratch) {
     const make = () => {
-      const c = document.createElement('canvas');
+      const c = layerLike(like);
       c.width = RIDE_W;
       c.height = RIDE_H;
       return c;
@@ -177,10 +182,9 @@ function lit(
   light: string,
   paint: (c: CanvasRenderingContext2D) => void,
 ): void {
-  const { art, mask } = scratchOf();
+  const { art, mask } = scratchOf(ctx.canvas);
   const a = art.getContext('2d')!;
   const m = mask.getContext('2d')!;
-  a.imageSmoothingEnabled = false;
   a.globalCompositeOperation = 'source-over';
   a.clearRect(0, 0, RIDE_W, RIDE_H);
   paint(a);
@@ -206,28 +210,25 @@ function drawRim(
   turned: number,
   bulbs: ((x: number, y: number, k: number) => void) | null,
 ): void {
-  const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < RIDE_W && y < RIDE_H;
-  ctx.fillStyle = C.silver;
+  ctx.strokeStyle = C.silver;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
   for (let k = 0; k < 16; k++) {
     const a = turned + (k / 16) * Math.PI * 2;
-    for (let d = 8; d < RIM_R - 4; d++) {
-      const x = Math.round(hub.x + Math.cos(a) * d);
-      const y = Math.round(hub.y + Math.sin(a) * d);
-      if (inside(x, y)) ctx.fillRect(x, y, 1, 1);
-    }
+    ctx.moveTo(hub.x + Math.cos(a) * 8, hub.y + Math.sin(a) * 8);
+    ctx.lineTo(hub.x + Math.cos(a) * (RIM_R - 4), hub.y + Math.sin(a) * (RIM_R - 4));
   }
-  const steps = Math.ceil(RIM_R * Math.PI * 2);
-  for (let t = 0; t < steps; t++) {
-    const a = (t / steps) * Math.PI * 2;
-    for (const [r, colour] of [
-      [RIM_R, C.cream],
-      [RIM_R - 1, C.creamShade],
-      [RIM_R - 5, C.cream],
-    ] as const) {
-      const x = Math.round(hub.x + Math.cos(a) * r);
-      const y = Math.round(hub.y + Math.sin(a) * r);
-      if (inside(x, y)) plot(ctx, x, y, colour);
-    }
+  ctx.stroke();
+  for (const [r, colour, wide] of [
+    [RIM_R - 1, C.creamShade, 2],
+    [RIM_R, C.cream, 1.4],
+    [RIM_R - 5, C.cream, 1.2],
+  ] as const) {
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = wide;
+    ctx.beginPath();
+    ctx.arc(hub.x, hub.y, r, 0, Math.PI * 2);
+    ctx.stroke();
   }
   const count = 64;
   for (let k = 0; k < count; k++) {
@@ -249,13 +250,12 @@ function seated(sprite: HTMLCanvasElement, cx: number): { x: number; y: number }
   return { x: Math.round(cx - sprite.width / 2), y: TUB.y + 6 - hips };
 }
 
-/** Draws the ride as it is now into a canvas of the sheet's, at the art's own pixels. */
+/** Draws the ride as it is now into a canvas of the sheet's. */
 export function drawRide(canvas: HTMLCanvasElement, view: RideView): void {
-  if (canvas.width !== RIDE_W) canvas.width = RIDE_W;
-  if (canvas.height !== RIDE_H) canvas.height = RIDE_H;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.imageSmoothingEnabled = false;
+  paintPicture(canvas, RIDE_W, RIDE_H, (ctx) => paintRide(ctx, view));
+}
+
+function paintRide(ctx: CanvasRenderingContext2D, view: RideView): void {
   const at = view.at;
   const turn = at?.turn ?? 0;
   const lift = at?.lift ?? 0;

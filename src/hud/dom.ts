@@ -10,6 +10,15 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/**
+ * How big a canvas's picture is, in the art's pixels: what it says (`render/stage.ts` draws it
+ * finer than that), or its own size where it says nothing.
+ */
+export function artSize(canvas: HTMLCanvasElement): { width: number; height: number } {
+  const [width, height] = (canvas.dataset.art ?? '').split('x').map(Number);
+  return width && height ? { width, height } : { width: canvas.width, height: canvas.height };
+}
+
 /** One of a sheet's sections, a tab along its head. */
 export interface SheetTab {
   id: string;

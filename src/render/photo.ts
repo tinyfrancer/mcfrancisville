@@ -2,6 +2,7 @@ import type { Tile } from '../systems/pathfinding';
 import type { SceneView } from './scene';
 import { TILE_SIZE } from '../config/world';
 import { PALETTE } from '../sprites/palette';
+import { resOf, stageOf } from './stage';
 
 /** Whether the frame being drawn is one a photo will be cut from (1.7's Y1). */
 let candid = false;
@@ -64,36 +65,26 @@ export function photoOf(
   // The canvas is at a whole number of device pixels to each of hers: back to hers.
   const k = Math.max(1, Math.round(tile / TILE_SIZE));
   const picture = document.createElement('canvas');
-  picture.width = Math.floor(w / k);
-  picture.height = Math.floor(h / k);
-  const ctx = picture.getContext('2d');
+  const stage = stageOf(picture, resOf(canvas));
+  stage.width = Math.floor(w / k);
+  stage.height = Math.floor(h / k);
+  const ctx = stage.getContext('2d');
   if (!ctx) return null;
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(
-    canvas,
-    x,
-    y,
-    picture.width * k,
-    picture.height * k,
-    0,
-    0,
-    picture.width,
-    picture.height,
-  );
+  const { width, height } = stage;
+  ctx.drawImage(canvas, x, y, width * k, height * k, 0, 0, width, height);
   return picture;
 }
 
-/** About how wide a saved print is, in pixels: her pixels are scaled up whole to fill it. */
+/** How wide a saved print's picture is, in pixels, or wider where it already was. */
 const PRINT_WIDTH = 1080;
 
 /**
- * The photo as a print to keep (V1's S3): the picture at a whole scale, so it stays crisp in her
- * camera roll, on a polaroid's card with the caption written under it. Null if no canvas.
+ * The photo as a print to keep (V1's S3): the picture filled out to a camera roll's width, on a polaroid's card with the caption written under it. Null if no canvas.
  */
 export function printOf(picture: HTMLCanvasElement, caption: string): HTMLCanvasElement | null {
-  const scale = Math.max(1, Math.floor(PRINT_WIDTH / Math.max(1, picture.width)));
-  const width = picture.width * scale;
-  const height = picture.height * scale;
+  const scale = Math.max(1, PRINT_WIDTH / Math.max(1, picture.width));
+  const width = Math.round(picture.width * scale);
+  const height = Math.round(picture.height * scale);
   const edge = Math.round(width * 0.05);
   const foot = Math.round(width * 0.2);
   const print = document.createElement('canvas');
@@ -103,7 +94,6 @@ export function printOf(picture: HTMLCanvasElement, caption: string): HTMLCanvas
   if (!ctx) return null;
   ctx.fillStyle = PALETTE.white;
   ctx.fillRect(0, 0, print.width, print.height);
-  ctx.imageSmoothingEnabled = false;
   ctx.drawImage(picture, edge, edge, width, height);
   ctx.fillStyle = PALETTE.ink;
   ctx.textAlign = 'center';

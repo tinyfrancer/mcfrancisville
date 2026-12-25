@@ -12,9 +12,11 @@ import {
   type GamePiece,
 } from '../sprites/fairGames';
 import { PALETTE } from '../sprites/palette';
-import { spriteSize } from '../sprites/sprite';
+import { spriteSize, type Palette } from '../sprites/sprite';
 import { ducksAt, ghostsAt, patternOf, puckAt, ringAt, type Pattern } from '../systems/activities';
 import type { Round, Thrown } from '../world/services/Activities';
+import { thread } from './snips';
+import { paintPicture } from './stage';
 
 /** How long the burst where a throw lands shows, ms: big, then fading. */
 const HIT_MS = 520;
@@ -34,22 +36,22 @@ const gameOf = (id: ActivityId): Game['game'] => {
 };
 
 /**
- * Draws a fairground game's stage into a canvas of the HUD's (V1's R6b), at the art's own pixels
- * for CSS to scale by a whole number: its stall's inside, and the moving thing where the rules say
+ * Draws a fairground game's stage into a canvas of the HUD's (V1's R6b): its stall's inside, and the moving thing where the rules say
  * it is now (`systems/activities.ts`, the same reads that score her tap), or where the last throw
  * went, with a burst where it landed. Between goes, a go's worth of it idles so the stall looks open.
  */
 export function drawFairGame(canvas: HTMLCanvasElement, stage: FairStage): void {
   const game = gameOf(stage.activity);
   const palette = GAME_PALETTES[stage.activity]!;
-  if (canvas.width !== STAGE_W || canvas.height !== STAGE_H) {
-    canvas.width = STAGE_W;
-    canvas.height = STAGE_H;
-  }
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.imageSmoothingEnabled = false;
-  ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+  paintPicture(canvas, STAGE_W, STAGE_H, (ctx) => paintGame(ctx, stage, game, palette));
+}
+
+function paintGame(
+  ctx: CanvasRenderingContext2D,
+  stage: FairStage,
+  game: Game['game'],
+  palette: Palette,
+): void {
   ctx.drawImage(bake(`fairStage:${stage.activity}`, GAME_BACKDROPS[game.motion], palette), 0, 0);
   const put = (piece: GamePiece, x: number, y: number) => {
     const source = GAME_PIECES[piece];
@@ -156,8 +158,16 @@ function wrap(x: number, draw: (px: number) => void): void {
 
 /** A cord or a line, a pixel wide, from (x, y0) down `length`. */
 function line(ctx: CanvasRenderingContext2D, x: number, y0: number, length: number): void {
-  ctx.fillStyle = PALETTE.ink;
-  ctx.fillRect(Math.round(x), y0, 1, length);
+  const at = Math.round(x) + 0.5;
+  thread(
+    ctx,
+    [
+      { x: at, y: y0 },
+      { x: at, y: y0 + length },
+    ],
+    PALETTE.ink,
+    0.9,
+  );
 }
 
 /** The burst where a throw went: for a good or better one, while it's fresh. */

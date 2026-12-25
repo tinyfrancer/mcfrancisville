@@ -8,7 +8,6 @@ export const CLEAR = '.';
  */
 const LIGHT = normalise([-0.55, -0.7, 0.9]);
 
-
 function normalise(v: readonly [number, number, number]): [number, number, number] {
   const length = Math.hypot(...v);
   return [v[0] / length, v[1] / length, v[2] / length];

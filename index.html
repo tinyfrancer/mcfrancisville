@@ -6,7 +6,7 @@
          furniture clear of them with env(safe-area-inset-*). No user-scalable=no: iOS ignores it,
          and touch-action on the canvas is what actually stops accidental zoom. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#2a1f3d" />
+    <meta name="theme-color" content="#4d3266" />
     <!-- An installed home-screen app keeps its own storage and is exempt from Safari's seven-day
          wipe of script-written data, which is what protects her save (decisions.md 5). -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -67,6 +67,28 @@
       media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
       href="/splash/750x1334.png"
     />
+    <!-- The lettering, fetched with the page so its first words are already in it (decision 392). -->
+    <link
+      rel="preload"
+      href="/fonts/londrina-solid-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/londrina-solid-latin-900-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/andika-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>McFrancisVille</title>
     <style>
       html,
@@ -77,9 +99,9 @@
         height: 100%;
         overflow: hidden;
         overscroll-behavior: none;
-        background: #2a1f3d;
-        color: #f3e9ff;
-        font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+        background: #28163a;
+        color: #fff9ec;
+        font-family: 'Andika', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
       }
       #app {
         position: relative;
@@ -94,7 +116,6 @@
         position: absolute;
         left: 0;
         top: 0;
-        image-rendering: pixelated;
         touch-action: none;
       }
     </style>
