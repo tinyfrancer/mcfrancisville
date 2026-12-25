@@ -1,4 +1,4 @@
-/** Her neighbours: talking and giving, the neighbours sheet, the mayor's mystery and Wes, faces and lives, everyone in town, Scarah, jobs, Rob Boo and Cody. */
+/** Her neighbours: talking and giving, the neighbours sheet, the mayor's mystery, faces and lives, everyone in town, Scarah, jobs, Rob Boo and Cody. */
 import {
   PHONE,
   PLAIN_DAY,
@@ -379,13 +379,16 @@ async function mystery() {
   if (sheet) {
     await framed('.hud-corkboard-sheet');
     const text = (await page.locator('.hud-corkboard-sheet').textContent()) ?? '';
-    // At least the letter and a friend's rumour; Wes may have been spotted too, by the real clock.
+    // At least the letter and a friend's rumour, with Cornelius up among the suspects (1.8).
     const pinned = await page.evaluate(
       () => Object.keys(window.world.casebook.snapshot().clues).length,
     );
     check(
       'the corkboard shows the clues found and the suspects so far',
-      pinned >= 2 && new RegExp(`${pinned} of 14 clues`).test(text) && /Wes/.test(text),
+      pinned >= 2 &&
+        new RegExp(`${pinned} of 14 clues`).test(text) &&
+        /Cornelius/.test(text) &&
+        !/\bWes\b/.test(text),
       text.slice(0, 60),
     );
     // V1's P3a: the board fills to one empty pin, the mayor's.
@@ -404,81 +407,6 @@ async function mystery() {
   const mat = await page.evaluate(() => window.world.home.rooms.room.mat);
   await page.evaluate((m) => window.world.tapTile(m.tx, m.ty), mat);
   await stepUntil(() => window.world.scene === 'town', 'she goes back out');
-  await wesChat();
-}
-
-/**
- * Wes, after she has seen him run off three times (V1's P3a), stays behind his tree for a chat:
- * tapping him walks her up, and he owns up on a sheet of his own, upright and on its side.
- */
-async function wesChat() {
-  // He's put by the nearest tree, this minute, as though he'd come out there.
-  const placed = await page.evaluate(() => {
-    const m = window.world.mystery;
-    window.world.casebook.glimpses = 3;
-    window.world.casebook.chats = 0;
-    const her = {
-      tx: Math.floor(window.world.player.x / 32),
-      ty: Math.floor(window.world.player.y / 32),
-    };
-    /** @param {{ tx: number, ty: number }} l */
-    const far = (l) => Math.max(Math.abs(l.tx - her.tx), Math.abs(l.ty - her.ty));
-    /** @param {{ tx: number, ty: number }} l */
-    const free = (l) =>
-      [l.ty, l.ty - 1].every((ty) => !window.world.neighbourhood.villagerAt(l.tx, ty));
-    const near = [...m.lurks]
-      .filter((l) => far(l) >= 2 && free(l))
-      .sort((a, b) => far(a) - far(b))[0];
-    if (!near) return null;
-    m.wesSlot = Math.floor(window.world.clock.now() / 60_000);
-    m.wesHere = near;
-    return near;
-  });
-  check('Wes can be put by a tree near her', placed !== null);
-  if (!placed) return;
-  await tapTile(placed.tx, placed.ty - 1);
-  const open = await stepUntil(
-    () => document.querySelector('.hud-wes-sheet') !== null,
-    'walking up to Wes opens a chat with him',
-  );
-  if (!open) return;
-  await framed('.hud-wes-sheet', { picture: true });
-  const first = (await page.locator('.hud-wes-sheet .hud-speech').textContent()) ?? '';
-  // From the real day the October story's last chapter is due (about 24 October) he leads with
-  // delivering it instead of a hello (`WES_DELIVERS`), so either opens the chat.
-  check(
-    'Wes says hello, and stays',
-    /Hello/.test(first) || /last chapter of the mayor's story/.test(first),
-    first.slice(0, 40),
-  );
-  await page.screenshot({ path: '.smoke/wes.png' });
-  await page.setViewportSize({ width: PHONE.height, height: PHONE.width });
-  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
-  const sideways = await page.evaluate(() =>
-    [...document.querySelectorAll('.hud-wes-sheet .hud-speech, .hud-wes-sheet button')].every(
-      (e) => {
-        const r = e.getBoundingClientRect();
-        return r.right <= window.innerWidth && r.bottom <= window.innerHeight && r.width > 0;
-      },
-    ),
-  );
-  check("on its side, Wes's chat is all on screen", sideways);
-  await page.screenshot({ path: '.smoke/wes-sideways.png' });
-  await page.setViewportSize(PHONE);
-  const goOn = '.hud-wes-sheet button:text-is("Go on…")';
-  let said = '';
-  for (let i = 0; i < 8 && (await page.locator(goOn).count()); i++) {
-    await tapElement(goOn);
-    said = (await page.locator('.hud-wes-sheet .hud-speech').textContent()) ?? '';
-    if (/assistant/.test(said)) break;
-  }
-  check("Wes owns up: he's the mayor's assistant", /assistant/.test(said), said.slice(0, 60));
-  while (await page.locator(goOn).count()) await tapElement(goOn);
-  await tapElement('.hud-wes-sheet button:text-is("Bye")');
-  check(
-    'a chat with Wes is kept: one day of chats',
-    await page.evaluate(() => window.world.casebook.chats === 1),
-  );
 }
 
 /**

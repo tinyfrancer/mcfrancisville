@@ -41,7 +41,6 @@ describe('the passes outdoors', () => {
         'passers',
         'stray',
         'neighbours',
-        'wes',
         'critters',
         'pets',
         // The hens in their run at Boo Acres (1.6's X3), the one part added since to `stand`.
@@ -49,7 +48,6 @@ describe('the passes outdoors', () => {
         'bone',
         'her',
       ],
-      // Wes is meant to be half hidden, so he isn't wanted.
       // Autumn's heaped leaf piles (1.7's Y2), last.
       wanted: [
         'givers',

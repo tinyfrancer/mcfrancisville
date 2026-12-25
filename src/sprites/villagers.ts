@@ -58,8 +58,8 @@ import { carvePumpkin, maudeEye, maudeMouth, shadesMouth, skullFace } from './mo
  * top. Maude is a ghost, so she is a sheet, and drawn by hand.
  */
 
-/** Everyone drawn like a villager: the neighbours, the Moon Pie Man, Wes, and passers-by (V1's R3). */
-export type Figure = VillagerId | 'moonPieMan' | 'wes' | PasserId;
+/** Everyone drawn like a villager: the neighbours, the Moon Pie Man, and passers-by (V1's R3). */
+export type Figure = VillagerId | 'moonPieMan' | PasserId;
 export type { Costume };
 
 /** A piece of clothing a figure wears, in a colour of its own where no fabric fits. */
@@ -564,68 +564,6 @@ function brimmedHat(low: number) {
 
 const FEDORA = drawn(brimmedHat(0), C.wood, { x: C.scarlet });
 
-// ---- Wes: always lurking, and very bad at it (personal_touches.md, "The finishing touches") ----
-
-/** A hat pulled down low, to just above his eyes. */
-const LOW_HAT = drawn(brimmedHat(3), C.stoneDark, { x: C.inkFabric });
-
-/** A big bushy moustache, combed and a shade lighter on top: the whole of his disguise. */
-const MOUSTACHE = face(
-  (view) =>
-    view === 'front'
-      ? sketch()
-          .rect(12, 19, 8, 2, 'M')
-          .rect(13, 19, 2, 1, 'L')
-          .rect(17, 19, 2, 1, 'L')
-          .set(11, 20, 'M')
-          .set(20, 20, 'M')
-          .set(10, 21, 'M')
-          .set(21, 21, 'M')
-      : sketch().rect(19, 19, 4, 2, 'M').rect(20, 19, 2, 1, 'L').set(23, 20, 'M'),
-  { '.': null, M: C.hairBrownShade, L: C.hairBrown },
-);
-
-/**
- * His trench coat, belted and buckled at the waist, double-breasted, with its collar turned up
- * either side of his neck.
- */
-const TRENCH: Touch = (view, body) => {
-  const s = sketch();
-  const { left, right, back, front } = measureOf(body);
-  if (view === 'side') {
-    s.rect(back, 32, front - back + 2, 2, 'b').set(front + 1, 32, 'g');
-    s.rect(front - 3, 22, 3, 4, 'c').rect(front - 3, 22, 1, 4, 'C');
-  } else {
-    s.rect(left, 32, right - left + 1, 2, 'b');
-    if (view === 'front') {
-      s.rect(15, 32, 2, 2, 'g').set(15, 32, 'b');
-      for (const [x, y] of [
-        [left + 3, 27],
-        [right - 3, 27],
-        [left + 3, 30],
-        [right - 3, 30],
-      ] as const) {
-        s.set(x, y, 'k');
-      }
-      s.rect(left, 22, 3, 4, 'c')
-        .rect(right - 2, 22, 3, 4, 'c')
-        .rect(left + 2, 23, 1, 3, 'C')
-        .rect(right - 2, 23, 1, 3, 'C');
-    } else s.rect(left - 1, 22, right - left + 3, 3, 'c');
-  }
-  return {
-    rows: s.rows,
-    palette: {
-      '.': null,
-      b: C.stoneDark,
-      g: C.silver,
-      k: C.inkFabric,
-      c: C.stoneLight,
-      C: C.stone,
-    },
-  };
-};
-
 // ---- Ollie: the postie, in his cap, with his satchel across him ----
 
 /** A postie's flat cap, peaked at the front, with a band round it and a gold badge. */
@@ -1106,18 +1044,6 @@ const FIGURES: Record<Exclude<Figure, 'maude'>, FigureArt> = {
     under: [SHADES, BOW_TIE],
     over: [FEDORA, MOON_PIN],
   },
-  wes: {
-    skin: tone(C.skinPorcelain, C.skinPorcelainShade),
-    eyes: C.eyeGrey,
-    hair: { style: HAIR.pixie, tones: solidHair(tone(C.hairBrown, C.hairBrownShade)) },
-    clothes: [
-      worn('jeans', 'ink'),
-      worn('wednesdayDress', 'cream', tone(C.stoneLight, C.stone)),
-      worn('stompyBoots', 'ink'),
-    ],
-    under: [TRENCH, MOUSTACHE],
-    over: [LOW_HAT],
-  },
   // Passing through (V1's R3): the wayfarer, long silver hair under a bobble hat and a long moss
   // coat for the road; and Moira, Nessa's aunt, a lighthouse keeper in stripes and a sun hat.
   wayfarer: {
@@ -1148,10 +1074,7 @@ const FIGURES: Record<Exclude<Figure, 'maude'>, FigureArt> = {
  * What each neighbour wears in costume (`NEIGHBOUR_COSTUMES` in `src/data/costumes.ts` says when),
  * in place of their own clothes, touches or hats where it says. Maude's is her hat alone.
  */
-const COSTUMES: Record<
-  Exclude<Figure, 'maude' | 'moonPieMan' | 'wes' | PasserId>,
-  Partial<FigureArt>
-> = {
+const COSTUMES: Record<Exclude<Figure, 'maude' | 'moonPieMan' | PasserId>, Partial<FigureArt>> = {
   cody: {
     over: [worn('lionMane', 'gold'), worn('roundGlasses', 'ink', tone(C.bark, C.barkDark))],
   },
@@ -1432,12 +1355,10 @@ export function stanceFolded(layers: Layer[], stance: Stance): Layer[] {
 
 /**
  * The builds of those drawn here with no villager row (1.1's A5b): the Moon Pie Man sturdy from
- * pushing his cart, and Wes a slip of an assistant behind his thin tree. Those passing through
- * are hers.
+ * pushing his cart. Those passing through are hers.
  */
 const UNROWED_BUILDS: Partial<Record<Exclude<Figure, VillagerId>, Build>> = {
   moonPieMan: 'stout',
-  wes: 'slight',
 };
 
 /**

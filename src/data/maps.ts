@@ -225,6 +225,8 @@ export const PROP_FOOTPRINT: Record<PropId, { w: number; h: number; door?: numbe
   pumpkinTower: { w: 1, h: 1 },
   harvestTable: { w: 3, h: 1 },
   glitterBall: { w: 1, h: 1 },
+  // The presents beside its tree (1.8), where `data/presents.ts` says.
+  presentHeap: { w: 1, h: 1 },
   // What's set out for a happening, all its day (0.2's J3): film night's screen and popcorn.
   filmScreen: { w: 4, h: 1 },
   popcornTable: { w: 2, h: 1 },

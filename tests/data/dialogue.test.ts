@@ -24,16 +24,8 @@ import {
   MUSEUM_LETTERS,
   MUSEUM_SPECIAL,
 } from '../../src/data/museum';
-import { CLUES, MAYOR_LETTERS, WES_GONE } from '../../src/data/mystery';
+import { CLUES, MAYOR_LETTERS } from '../../src/data/mystery';
 import { LAST_PIN } from '../../src/data/mysteryChain';
-import {
-  WES_DELIVERS,
-  WES_FIRST,
-  WES_MET,
-  WES_READY,
-  WES_STAYS,
-  WES_TALK,
-} from '../../src/data/wes';
 import { REVEAL_LINES } from '../../src/data/robBoo';
 import { OUTFITS } from '../../src/data/outfits';
 import { NOTES, NOTES_HEAD } from '../../src/data/patchNotes';
@@ -84,17 +76,15 @@ const LINES = [
   ...sentences([HAPPENINGS, NEWS, LOST, SMALL_TALK]),
   ...sentences([WELCOMES, HOLIDAY_GREETINGS, RED_ONE, POKEMON, CHICKEN_BUTT]),
   ...sentences([MUSEUM_GREETING, MUSEUM_LABELS, MUSEUM_LETTERS, MUSEUM_SPECIAL]),
-  ...sentences([CLUES, MAYOR_LETTERS, WES_GONE, NOTES, NOTES_HEAD]),
+  ...sentences([CLUES, MAYOR_LETTERS, NOTES, NOTES_HEAD]),
   ...sentences(ZONES),
   ...sentences([FIXTURES, INTERIORS]),
   ...sentences([DELIVERY_LETTERS, CATALOGUE_GREETING]),
   ...Object.values(FURNITURE).flatMap((row) => sentences(row.says ?? [])),
   // V1's P2: their stories, questions and answers, what she says back, and best friends'.
   ...sentences([HEART_MOMENTS, QUESTIONS, REPLIES, BEST_CALLS, BEST_LETTERS]),
-  // V1's P3a: Wes, once he stays for a chat, and the last pin on her corkboard.
-  ...sentences([WES_FIRST, WES_TALK, WES_READY, WES_STAYS, WES_DELIVERS, LAST_PIN]),
-  // V1's P3b: meeting the mayor, and Wes after.
-  ...sentences([REVEAL_LINES, WES_MET]),
+  // V1's P3a: the last pin on her corkboard; and P3b's, meeting the mayor.
+  ...sentences([LAST_PIN, REVEAL_LINES]),
   // V1's R3: rare events, those passing through, strays, festival weeks.
   ...sentences([RARE_EVENTS, PASSERS, STRAYS, FESTIVAL_LINES, RHYTHM_GREETINGS]),
 ];
@@ -290,11 +280,6 @@ describe("what the neighbours say (0.2's D1)", () => {
       const share = CODY_SAYS.filter((l) => l.toLowerCase().includes(name)).length;
       expect(share, name).toBeGreaterThanOrEqual(5);
     }
-  });
-
-  it('calls Wes the creeper, fondly', () => {
-    const creeper = sentences(VILLAGERS).filter((l) => /\bthe creeper\b/.test(l));
-    expect(creeper.length).toBeGreaterThanOrEqual(2);
   });
 });
 

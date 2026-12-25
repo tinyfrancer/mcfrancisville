@@ -60,7 +60,6 @@ import {
   petsPass,
   strayPass,
   targetPass,
-  wesPass,
 } from './passes/folk';
 import { giversPass } from './passes/givers';
 import { lifePass } from './passes/life';
@@ -117,7 +116,6 @@ export const OUTDOOR_LAYERS: Readonly<Record<Layer, readonly string[]>> = {
     'passers',
     'stray',
     'neighbours',
-    'wes',
     'critters',
     'pets',
     // The hens at Boo Acres and their run's front fence (1.6's X3).
@@ -276,7 +274,6 @@ export class OutdoorView implements SceneView {
         passersPass(world, zone),
         strayPass(world, zone),
         neighboursPass(world, zone),
-        wesPass(world),
         crittersPass(world, zone),
         petsPass(world),
         hensPass(world, zone),

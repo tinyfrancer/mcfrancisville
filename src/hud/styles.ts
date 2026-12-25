@@ -814,6 +814,20 @@ ${CAMERA_CSS}
   color: ${T.text};
 }
 .hud-clue small { line-height: 1.35; }
+.hud-present { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.hud-present p { margin: 0; }
+.hud-present .hud-letter { align-self: stretch; text-align: left; }
+.hud-present-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  min-height: 112px;
+  padding: 8px;
+  background: ${T.field};
+  border: 2px solid ${T.panelEdge};
+  border-radius: ${T.radius}px;
+}
 .hud-letter {
   padding: 14px 16px;
   margin-bottom: 8px;

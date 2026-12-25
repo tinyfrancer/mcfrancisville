@@ -107,6 +107,8 @@ export type PropId =
   | 'pumpkinTower'
   | 'harvestTable'
   | 'glitterBall'
+  // The presents beside its tree, till she's opened them all (1.8's Christmas).
+  | 'presentHeap'
   // The Hollow Fairground's (0.2's M1): its stage, its ring of stalls, the fortune teller's tent,
   // the big wheel and the poles its string lights hang between.
   | 'fairStage'
@@ -310,6 +312,7 @@ export type ItemId =
   | 'shamrock'
   | 'icePop'
   | 'gingerbreadBat'
+  | 'peppermintCocoa'
   | 'hallKey'
   // October's sweets (0.2's J2), handed out at the neighbours' doors.
   | 'gummyCluster'
@@ -659,6 +662,8 @@ export type CutId =
   | 'scarf'
   | 'mittens'
   | 'earflapHat'
+  // Rufus's present (1.8's Christmas).
+  | 'santaHat'
   | 'earmuffs'
   | 'knitTights'
   | 'snowBoots'
@@ -768,6 +773,8 @@ export type OutfitId =
   | 'scarahHat'
   // Rob Boo's top hat, the twin of his (V1's P3b).
   | 'mayorHat'
+  // A Santa hat like Skelly's, from Rufus (1.8's Christmas).
+  | 'santaHat'
   // The winter wardrobe (1.4's G2).
   | 'duffelCoat'
   | 'pufferJacket'
@@ -943,6 +950,11 @@ export type FurnitureId =
   | MilestonePiece
   // The town's Christmas present to her (phase U).
   | 'holidayTree'
+  // Her neighbours' presents under the square's tree (1.8's Christmas).
+  | 'nutcracker'
+  | 'christmasStockings'
+  | 'gingerbreadManor'
+  | 'batSleigh'
   // Keepsakes from her neighbours' houses (phase H), hers once a friendship is close enough.
   | 'floatingCandles'
   | 'wingbackChair'
@@ -1351,6 +1363,7 @@ export type HappeningId =
   | 'halloweenParty'
   | 'thanksgivingDinner'
   | 'carols'
+  | 'cocoaByTheTree'
   | 'countdown'
   // The mayor says hello at the castle (V1's P3b), once, from the day of the promise.
   | 'unmasking'

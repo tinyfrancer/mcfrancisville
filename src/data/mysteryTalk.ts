@@ -11,12 +11,12 @@ export const MYSTERY_TALK: Record<VillagerId, readonly string[]> = {
   cody: [
     "A new clue, babe? Love that for you. The mayor can be whoever they want. I'm just here for the snacks at the reveal.",
     "Honey bunny, I don't need to know who the mayor is. I know who you are. That's the only mystery I ever solved.",
-    "Mi amor, the creeper's harmless. The mayor's harmless. I'm harmless. Mostly. Go get 'em, detective.",
+    "Mi amor, the crow's harmless. The mayor's harmless. I'm harmless. Mostly. Go get 'em, detective.",
   ],
   agatha: [
     "{name}, a new clue! I've moved three strings on my corkboard and added a fourth. It's red. They're all red.",
     "My corkboard says it's someone we've never met. My cauldron says it's someone shy. They're both rarely wrong.",
-    "I've crossed the creeper off my board and written him back on twice. I'm keeping the pin warm.",
+    "I've crossed the crow off my board and drawn him back on twice. I'm keeping the pin warm.",
   ],
   maude: [
     "Have you noticed, {name}? The mayor writes like someone who reads a lot of letters and sends very few. I'd know.",

@@ -293,6 +293,14 @@ export const MIGRATIONS: Record<number, MigrationStep> = {
   // saved before, so a town has seen no rainbow today (it comes as before) and has no snowball
   // (the yard's `ball` is simply absent).
   59: (state) => ({ ...state, rainbow: null }),
+  // 1.8: the presents under the tree, and Wes gone from town (decision 391). There was no heap
+  // before, so none has come and none is open; the first Christmas she's about brings it. What the
+  // mystery kept of Wes (how often he ran, their chats) goes with him; every clue she pinned stays.
+  60: (state) => {
+    const mystery = { ...(state.mystery as Record<string, unknown>) };
+    delete mystery.wes;
+    return { ...state, mystery, presents: { year: null, opened: 0 } };
+  },
 };
 
 /**

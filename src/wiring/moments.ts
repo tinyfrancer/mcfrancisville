@@ -100,6 +100,8 @@ export function playMoments(events: readonly WorldEvent[], stage: Stage): void {
     if (event.kind === 'arrived' && event.at === 'coop') hud.openCoop();
     // The wishing well (1.7's Y2).
     if (event.kind === 'arrived' && event.at === 'well') hud.openWell();
+    // The presents under the square's tree (1.8's Christmas).
+    if (event.kind === 'arrived' && event.at === 'presentHeap') hud.openPresents();
     // Market day's stall by the fairground's stage (0.2's M3): its table, or when it's out.
     if (event.kind === 'arrived' && event.at === 'marketStall') {
       if (world.shops.isOpen('market')) hud.openShop('market');
@@ -120,7 +122,6 @@ export function playMoments(events: readonly WorldEvent[], stage: Stage): void {
     if (event.kind === 'arrived' && event.piece === 'stove') hud.openStove();
     if (event.kind === 'arrived' && event.piece === 'broomStand') hud.openBroom();
     if (event.kind === 'arrived' && event.piece === 'mysteryCorkboard') hud.openCorkboard();
-    if (event.kind === 'wesChat') hud.openWes(event.lines);
     // A telescope on a clear night (1.5's G4); on any other its toast says why not.
     if (event.kind === 'stargaze' && event.sky === 'open') hud.openSky();
     if (event.kind === 'unmasked') hud.openReveal(event.lines);

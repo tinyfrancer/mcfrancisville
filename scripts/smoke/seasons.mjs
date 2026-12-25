@@ -537,6 +537,71 @@ async function finale() {
   await closeSheets();
 }
 
+/**
+ * 1.8's Christmas (decision 391): the heap beside the square's tree on Christmas Day, walked up to
+ * by a tap, and unwrapped a present at a time, upright and on its side, till it's gone.
+ */
+async function presents() {
+  await openOn('2026-12-25', 17);
+  await page.evaluate(() => window.view.step(40, 5));
+  const heap = await page.evaluate(() => window.world.townZone.propAt(25, 21)?.id ?? null);
+  check(
+    'a heap of presents is beside the tree on Christmas Day',
+    heap === 'presentHeap',
+    `${heap}`,
+  );
+  await page.evaluate(() => window.world.tapTile(22, 19));
+  await stepUntil(() => !window.world.player.moving, 'she walks to the square');
+  await closeSheets();
+  await page.screenshot({ path: '.smoke/presents-heap.png' });
+  await page.evaluate(() => window.world.tapTile(25, 21));
+  const open = await stepUntil(
+    () => document.querySelector('.hud-presents-sheet') !== null,
+    'walking up to the heap opens the first present',
+  );
+  if (!open) return;
+  await framed('.hud-presents-sheet', { picture: true });
+  await page.screenshot({ path: '.smoke/presents-wrapped.png' });
+  const unwrap = '.hud-presents-sheet button:text-is("Unwrap it")';
+  const next = '.hud-presents-sheet button:text-is("Open the next")';
+  await tapElement(unwrap);
+  const tag = (await page.locator('.hud-presents-sheet .hud-letter').textContent()) ?? '';
+  check("Rufus's is first, and his tag gives it away", /HAT/.test(tag), tag.slice(0, 40));
+  check(
+    'the hat goes in her closet',
+    await page.evaluate(() => window.world.wardrobe.owned.includes('santaHat')),
+  );
+  await page.screenshot({ path: '.smoke/presents-open.png' });
+  await page.setViewportSize({ width: PHONE.height, height: PHONE.width });
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+  check(
+    'on its side, the button for the next is on screen',
+    await page.evaluate(() =>
+      [...document.querySelectorAll('.hud-presents-sheet button')].every((e) => {
+        const r = e.getBoundingClientRect();
+        return r.right <= window.innerWidth && r.bottom <= window.innerHeight && r.width > 0;
+      }),
+    ),
+  );
+  await page.screenshot({ path: '.smoke/presents-sideways.png' });
+  await page.setViewportSize(PHONE);
+  let opened = 1;
+  while (opened < 20 && (await page.locator(next).count()) > 0) {
+    await tapElement(next);
+    await tapElement(unwrap);
+    opened++;
+  }
+  const last = (await page.locator('.hud-presents-sheet .hud-letter').textContent()) ?? '';
+  check("thirteen in all, and Cody's is the last", opened === 13 && /Cody/.test(last), `${opened}`);
+  await page.screenshot({ path: '.smoke/presents-last.png' });
+  await closeSheets();
+  await page.evaluate(() => window.view.step(40, 5));
+  check(
+    'the heap has gone once the lot are open',
+    (await page.evaluate(() => window.world.townZone.propAt(25, 21)?.id ?? null)) !== 'presentHeap',
+  );
+}
+
 /** The holidays in town (phase U): decorations, the sky, Easter's eggs and the castle's hall. */
 async function holidays() {
   await openOn('2026-12-24', 21);
@@ -666,6 +731,7 @@ async function holidays() {
 /** @type {import('./lib.mjs').Section[]} */
 export const sections = [
   ['holidays', holidays],
+  ['presents', presents],
   ['seasons', seasons],
   ['snowDay', snowDay],
   ['rare', rare],

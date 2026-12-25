@@ -250,7 +250,7 @@ export const MEMORY_TALK: Record<MemoryTopic, Record<VillagerId, readonly string
     ],
     robBoo: [
       "{name}, the {gift} you gave me {ago}! It's on my desk, by the stamp. Pride of place.",
-      "I'm still pink about the {gift} you gave me {ago}. Wes says I've been humming. I deny it. I've been humming.",
+      "I'm still pink about the {gift} you gave me {ago}. Maude says I've been humming. I deny it. I've been humming.",
       "{name}, thank you again for the {gift} {ago}. I've typed a proper thank-you. It's in the post. The Ws are dark.",
     ],
   },

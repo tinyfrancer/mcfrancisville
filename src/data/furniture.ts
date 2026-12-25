@@ -28,7 +28,11 @@ type Gifted =
   | 'lunaMothLamp'
   | 'curiosityCabinet'
   | 'foreverOrbs'
-  | 'holidayTree';
+  | 'holidayTree'
+  | 'nutcracker'
+  | 'christmasStockings'
+  | 'gingerbreadManor'
+  | 'batSleigh';
 
 type Keepsake =
   | 'floatingCandles'
@@ -203,6 +207,44 @@ const GIFTED: Record<Gifted, FurnitureRow> = {
     layer: 'floor',
     size: { w: 1, h: 1 },
     says: 'The lights twinkle. The little skull on top looks very pleased to be here.',
+  },
+  // Her neighbours' presents under the square's tree (1.8's Christmas, decision 391).
+  nutcracker: {
+    name: 'Skeleton nutcracker',
+    description:
+      'A wooden skeleton in a scarlet soldier coat and a tall black hat, carved by Gourdon. ' +
+      'He cracks nuts. Mostly he grins.',
+    layer: 'floor',
+    size: { w: 1, h: 1 },
+    says: 'You work the lever. Clack! He looks very proud of himself.',
+  },
+  christmasStockings: {
+    name: 'Christmas stockings',
+    description:
+      'Three knitted stockings on a string: one with a bat, one with a heart and one with a ' +
+      'paw print, for whichever pet gets there first.',
+    layer: 'wall',
+    size: { w: 2, h: 1 },
+    says: 'The stocking with the paw print is wriggling a little. You pretend not to notice.',
+  },
+  gingerbreadManor: {
+    name: 'Gingerbread haunted house',
+    description:
+      "A crooked little haunted house in Wrapunzel's best gingerbread, with icing on the roof " +
+      'and a light in every window.',
+    layer: 'floor',
+    size: { w: 1, h: 1 },
+    says: 'It smells of ginger and cloves. Something very small waves from the top window.',
+  },
+  batSleigh: {
+    name: 'Little bat sleigh',
+    description:
+      'A toy sleigh piled with tiny parcels, with a very determined bat out in front on a ' +
+      'golden rein.',
+    layer: 'floor',
+    size: { w: 1, h: 1 },
+    turns: 'mirror',
+    says: 'You give it a push. The bells jingle, and the bat looks straight ahead. Professional.',
   },
 };
 

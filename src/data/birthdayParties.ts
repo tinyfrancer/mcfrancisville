@@ -33,7 +33,7 @@ export const BIRTHDAY_LINES: Record<Celebrant, string> = {
   scarah:
     "{name}, it's my birthday! The day I woke up in the far field. Cornelius has made a cake. It's mostly corn. Come to the farmhouse at five!",
   robBoo:
-    "Ahem. {name}. It's, um, my birthday. Groundhog Day. I peek out once a year. Wes says there's cake in my office at five. Will you come?",
+    "Ahem. {name}. It's, um, my birthday. Groundhog Day. I peek out once a year. There's cake in my office at five. Will you come?",
 };
 
 /** How many times a gift on their birthday counts, against any other day's. */

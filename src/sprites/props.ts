@@ -1,5 +1,6 @@
 import { PROJECT_ART } from './projects';
 import { HOLIDAY_PROP_ART } from './holidays';
+import { PRESENT_PROP_ART } from './presents';
 import type { MapZoneId, PropId } from '../types/ids';
 import { formOf, tileHash, variantOf } from './terrain';
 import type { Grove } from '../data/maps';
@@ -256,6 +257,7 @@ const STORAGE_CHEST = (() => {
 
 export const PROP_ART: Record<PropId, PropArt> = {
   ...HOLIDAY_PROP_ART,
+  ...PRESENT_PROP_ART,
   ...FARM_PROP_ART,
   // A pile of autumn leaves to jump in (1.7's Y2), drawn by its own pass.
   leafPile: LEAF_PILE_ART,

@@ -26,6 +26,7 @@ import { yardOf } from '../../systems/yard';
 import { TOWN } from '../../data/maps';
 import { PROJECT_IDS, PROJECTS } from '../../data/projects';
 import { Works } from '../Works';
+import { Presents } from '../Presents';
 import { siteOf } from '../../systems/projects';
 
 /** What a service reads of her and her neighbours, the same for each that asks. */
@@ -60,6 +61,8 @@ export interface Keepers {
   lately: Lately;
   /** The town's projects: the one she's funding, what's in each, those built (V1's R4). */
   works: Works;
+  /** The heap of presents beside the square's tree (1.8's Christmas). */
+  presents: Presents;
 }
 
 /** A place beyond the town with a map of its own, parsed once. */
@@ -149,6 +152,7 @@ export function keepersOf(
     yard: new Yard(yardOf(map), home, options.yard, real ? keptFor(works) : undefined),
     lately: new Lately(options.lately),
     works,
+    presents: new Presents(ctx.clock, options.presents),
   };
 }
 

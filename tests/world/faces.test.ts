@@ -74,7 +74,7 @@ describe("faces that feel (V1's L7)", () => {
     expect(feelOf({ kind: 'gave', villager: 'maude', item: 'moonflower', reaction: 'loved' })).toBe(
       'laugh',
     );
-    expect(feelOf({ kind: 'wesGone', line: 0 })).toBe('surprised');
+    expect(feelOf({ kind: 'clue', clue: 'button' })).toBe('surprised');
     expect(feelOf({ kind: 'shelved', shelf: 'mothFamily' as never })).toBe('laugh');
     expect(feelOf({ kind: 'tilled', tx: 0, ty: 0 })).toBeNull();
 

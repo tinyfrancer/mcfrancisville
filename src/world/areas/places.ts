@@ -2,6 +2,7 @@ import { INTERIOR_IDS } from '../../data/interiors';
 import { TOWN } from '../../data/maps';
 import type { FurnitureId, MapZoneId, ZoneId } from '../../types/ids';
 import { Decorations } from '../zones/Decorations';
+import { Heap } from '../zones/Heap';
 import { HomeZone } from '../zones/HomeZone';
 import { Lots } from '../zones/Lots';
 import { MapZone } from '../zones/MapZone';
@@ -46,6 +47,7 @@ export function places(s: Shared, isOpen: (zone: ZoneId) => boolean): Places {
     new Mounds('town', s.map.digSpots, ctx.clock),
     real ? new Sites(s.works, 'town') : null,
     new Piles('town', s.map, ctx.clock),
+    real ? new Heap(s.presents) : null,
   );
   const homeZone = new HomeZone(home);
   const zones = new Zones(

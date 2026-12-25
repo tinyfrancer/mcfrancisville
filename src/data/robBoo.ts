@@ -8,7 +8,7 @@ import type { VillagerRow } from './villagers';
  * time he meant to say hello his knees went wobbly. He wears a sash that says MAYOR and a top hat
  * a size too big, goes faintly pink when he's pleased (which is often), clears his throat before
  * he says anything important, stamps APPROVED on whatever he likes, and types on a typewriter
- * whose W sticks. Wes is his assistant. He is met at the castle at the mystery's end, and is a
+ * whose W sticks. He is met at the castle at the mystery's end, and is a
  * neighbour like the rest from then on (decision 211: the neighbour who comes with this release).
  */
 
@@ -50,7 +50,7 @@ export const ROB_BOO: VillagerRow = {
       'This is my sash. It says MAYOR, in case anyone forgets. Mostly in case I forget. I get very nervous.',
       "My hat's a size too big. It was the only one in the shop that didn't go straight through me.",
       `I've stamped "${STAMP}" on the fountain, the well and three benches. They were all excellent. I stand by it.`,
-      "Wes says I should make more eye contact. I'm trying, {name}. You'll have to forgive me if I look at your left ear.",
+      "My book on being less shy says I should make more eye contact. I'm trying, {name}. You'll have to forgive me if I look at your left ear.",
       "I've been mayor for a hundred and twelve years. Unopposed! Nobody could see me to vote against.",
       "Please don't mind if I go a bit pink. It happens when I'm pleased. I'm pleased quite a lot just now.",
     ],
@@ -61,7 +61,7 @@ export const ROB_BOO: VillagerRow = {
       `Gourdon built me a new bench for the square. I stamped "${STAMP}" on it twice. He said "Good stamp." I nearly cried.`,
       "I used to watch the town from the top window of the town hall and wave. Nobody waved back. Now everybody does. It's a lot. It's wonderful.",
       'Boothoven and I are both ghosts, so we have a lot to talk about. Mostly doors. Walking through them is rude. We agree on that.',
-      "Wes still hides behind trees, even from me. I've told him he can stop now. He says it helps him think.",
+      "I still duck behind the fountain if too many people wave at once. I'm told I can stop now. It helps me think.",
       '{name}, I wrote a speech about you. It\'s very short. It goes: "Hooray." I\'m working on the middle bit.',
       'I still have the first letter I ever wrote to you. Well, the four drafts. The bin and I go back a long way.',
     ],
@@ -83,7 +83,7 @@ export const ROB_BOO: VillagerRow = {
       'Once, very late, I signed my name on the moon. Not really. On a postcard of the moon. It felt official.',
       "{name}, look how quiet the square is. Every window lit, everyone safe in. That's all a mayor really wants.",
       "Off home? I'll float along behind you as far as the corner. Not in a spooky way. In a mayoral way.",
-      "Wes is asleep under his tree by now. I put a blanket over him. He'll say he wasn't there.",
+      "The bats are up and out of the clock tower by now. I've left them a light on. They'll say they didn't need it.",
     ],
     windows: {
       morning:
@@ -225,12 +225,12 @@ export const ROB_BOO_FURNITURE: Record<RobBooPiece, FurnitureRow> = {
  */
 export const REVEAL_LINES: readonly string[] = [
   'The whole town is here, packed into the great hall, whispering. At the front, by the cake, stands something under a big white dust sheet. It is trembling.',
-  'Wes clears his throat from behind a pillar. "Ladies, gentlemen, ghouls and Cornelius. Please welcome… the mayor!" Nobody moves. The sheet trembles harder.',
+  'Scarah clears her throat, and a little straw. "Ladies, gentlemen, ghouls and Cornelius. Please welcome… the mayor!" Nobody moves. The sheet trembles harder.',
   '"Go on," says Agatha, very gently. Rufus wags. Cody whistles. Somewhere a Cornelius says "Pumpkin." And then, very slowly, the sheet slides off.',
   'Underneath is a ghost. A small, pale, round-faced ghost in a top hat a size too big, with a gold sash across his chest that says MAYOR. He has gone very pink.',
   '"Ahem," says the ghost. "Hello. I\'m Rob Boo. I\'m the mayor. I\'ve been the mayor for a hundred and twelve years, and I\'ve been too shy to say hello for all of them."',
   '"I wrote you letters instead, {name}. And you read every single one. And you came to find me." He takes off his hat, and holds it over his heart. "So: hello. Properly. At last."',
-  'The hall erupts. Barty claps so hard a finger flies off. Boothoven plays a fanfare. Hazel throws stardust. Wes, behind his pillar, is crying into his moustache. The mayor waves, and this time, everyone waves back.',
+  'The hall erupts. Barty claps so hard a finger flies off. Boothoven plays a fanfare. Hazel throws stardust. Wrapunzel is crying into her own bandages, and has plenty to spare. The mayor waves, and this time, everyone waves back.',
 ];
 
 /** The line on which the dust sheet comes off and the mayor is seen at last. */

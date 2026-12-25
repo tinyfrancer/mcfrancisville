@@ -70,8 +70,8 @@ const ADDED: Record<string, readonly string[]> = {
   candyTree: ['saplings'],
   stall: ['shelves'],
   home: ['items'],
-  // V1's P3a: the day the chain began, and Wes.
-  mystery: ['began', 'wes'],
+  // V1's P3a: the day the chain began.
+  mystery: ['began'],
   // V1's R6a: the biggest of each fish she has landed; 1.4's G1: her shinies, and those on show;
   // 1.5's G4: her star chart.
   cabinet: ['best', 'shinies', 'shinyShown', 'stars'],
@@ -100,6 +100,16 @@ const RESHAPED: Record<
     },
   },
 };
+
+/** What a later version let go from inside a part on purpose: what was kept of Wes (1.8). */
+const LET_GO: Record<string, readonly string[]> = { mystery: ['wes'] };
+
+/** The old value without what a later version let go of. */
+function withoutLetGo(key: string, old: unknown): unknown {
+  const gone = LET_GO[key];
+  if (!gone || typeof old !== 'object' || old === null) return old;
+  return Object.fromEntries(Object.entries(old).filter(([k]) => !gone.includes(k)));
+}
 
 /** The saved value without what a later version added that the old one lacked. */
 function withoutAdded(key: string, value: unknown, old: unknown): unknown {
@@ -152,7 +162,7 @@ describe('a lived-in save from her phone', () => {
           reshape && reshape.was(old[key])
             ? reshape.back(saved[key] as Record<string, unknown>)
             : saved[key];
-        expect(withoutAdded(key, value, old[key]), key).toEqual(old[key]);
+        expect(withoutAdded(key, value, old[key]), key).toEqual(withoutLetGo(key, old[key]));
       }
     });
   }

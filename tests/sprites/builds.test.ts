@@ -133,11 +133,11 @@ describe("the builds (1.1's A5a)", () => {
 
   it('cast the town (A5b): each neighbour on their row, the unrowed by name, hers for the rest', () => {
     const cast = (build: string) =>
-      [...VILLAGER_IDS, 'moonPieMan', 'wes', 'wayfarer', 'moira']
+      [...VILLAGER_IDS, 'moonPieMan', 'wayfarer', 'moira']
         .filter((id) => buildOf(id as Parameters<typeof buildOf>[0]) === build)
         .sort();
     expect(cast('stout')).toEqual(['gourdon', 'moonPieMan', 'rufus']);
-    expect(cast('slight')).toEqual(['barty', 'robBoo', 'scarah', 'wes']);
+    expect(cast('slight')).toEqual(['barty', 'robBoo', 'scarah']);
     for (const id of VILLAGER_IDS) expect(buildOf(id)).toBe(VILLAGERS[id].build);
     expect(buildOf('cody'), 'Cody is drawn as she is').toBe('regular');
     for (const id of ['wayfarer', 'moira'] as const) expect(buildOf(id)).toBe('regular');
@@ -158,7 +158,6 @@ describe("the builds (1.1's A5a)", () => {
       ['barty', -1],
       ['scarah', -1],
       ['robBoo', -1],
-      ['wes', -1],
     ] as const;
     for (const [id, way] of cast) {
       for (const facing of ['down', 'up', 'left', 'right'] as const) {

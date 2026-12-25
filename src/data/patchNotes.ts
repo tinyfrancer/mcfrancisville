@@ -36,7 +36,7 @@ export const NOTES: readonly PatchNotes[] = [
       'The critters have gone shy, the rarest keeping to their season, weather or moon. ' +
         'Everyone else has had a touch-up, and has a great deal more to say.',
       "The frozen creek now needs skates, messages wait until you've read them, and a certain " +
-        'man behind a certain tree has been reworded. He knows what he did.',
+        'crow on a certain fence has been spoken to. He knows what he did.',
     ],
     ps: 'P.S. Still terribly busy. We will meet soon. Probably.',
   },
@@ -298,6 +298,21 @@ export const NOTES: readonly PatchNotes[] = [
       words: 'You are my everything, and I want nothing more than to see you smile everyday.',
       by: 'Cody',
     },
+  },
+  {
+    version: '1.8',
+    lines: [
+      // 1.8's Christmas (decision 391).
+      'I know. I put the typewriter away for a while. But it is Christmas, and somebody left the ' +
+        'cover off, so here we are.',
+      'There is a heap of presents by the tree in the square, one from every neighbour, and all ' +
+        'for you. It waits till you have opened the lot, so take your time.',
+      'Christmas evening means cocoa by the tree, from four till midnight. Wrapunzel has ' +
+        "borrowed Agatha's cauldron for it. There is a mug with your name on.",
+      'Cornelius has taken an interest in the clues on your corkboard. If it reads a little ' +
+        'differently, that is why. He only knows the one word.',
+    ],
+    ps: 'P.S. Rufus has told the whole town what he got you. Do act surprised.',
   },
 ];
 

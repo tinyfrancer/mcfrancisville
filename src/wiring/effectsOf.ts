@@ -182,7 +182,6 @@ export function effectsOf(event: WorldEvent, at: Placing): Effect[] {
     case 'carved':
       return event.first ? [burst('confetti', head), emote('!')] : [burst('sparkle', head, 5, 16)];
     case 'delivered':
-    case 'wesDropped':
       return [emote('!')];
     case 'mail':
       return [emote('!')];
@@ -452,13 +451,9 @@ export function effectsOf(event: WorldEvent, at: Placing): Effect[] {
       return [burst('sparkle', there, 6, 14), emote('♥')];
     case 'clue':
       return [burst('sparkle', head, 4, 14), emote('?')];
-    case 'wesGone':
-      return [emote('?')];
-    // V1's P3a: he'll stay next time; and his chat is the sheet's.
-    case 'wesStays':
-      return [emote('!')];
-    case 'wesChat':
-      return [];
+    // A present open (1.8): paper everywhere, behind the sheet that shows it.
+    case 'unwrapped':
+      return [burst('confetti', head)];
     // V1's P3b: meeting the mayor is the sheet's.
     case 'unmasked':
       return [];

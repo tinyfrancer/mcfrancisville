@@ -8,13 +8,14 @@ import { stallLights, standing } from './standing';
 
 /**
  * The houses on the place's lots (phase T), in the square a holiday's piece while its decorations
- * are up (phase U) and film night's screen, and the town's projects as they stand (V1's R4), each
+ * are up (phase U), Christmas's presents (1.8) and film night's screen, and the town's projects as they stand (V1's R4), each
  * with its lamplight.
  */
 export function sitesPass(world: World, zone: MapZone): Pass {
   const props = () => [
     ...(zone.lots?.props() ?? []),
     ...(zone.decorations?.props() ?? []),
+    ...(zone.heap?.prop ? [zone.heap.prop] : []),
     ...(zone.sites?.props() ?? []),
   ];
   return {

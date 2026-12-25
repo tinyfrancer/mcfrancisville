@@ -154,8 +154,8 @@ describe("the villagers alive (V1's E3)", () => {
   });
 
   it('feel every feeling facing her and side on, in costume too, each a face of its own', () => {
-    for (const id of [...FIGURES, 'wes'] as const) {
-      const costumes = id === 'moonPieMan' || id === 'wes' ? [null] : [null, 'own' as const];
+    for (const id of FIGURES) {
+      const costumes = id === 'moonPieMan' ? [null] : [null, 'own' as const];
       for (const costume of costumes) {
         for (const facing of ['down', 'right', 'left'] as const) {
           const face = (stance: Stance) =>

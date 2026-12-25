@@ -108,8 +108,7 @@ export type GatherSource = PropId | 'flowers' | 'snack' | 'bone';
  * the sheet it opens (a shop, the salon, the museum); `keepsake` is a piece a neighbour let her
  * have one like.
  *
- * In the mayor's mystery, `clue` is one pinned to her corkboard, and `wesGone` is Wes, gone from
- * where he was lurking by the time she got near, once his button is already on the board.
+ * In the mayor's mystery, `clue` is one pinned to her corkboard.
  */
 export type WorldEvent =
   | {
@@ -137,12 +136,8 @@ export type WorldEvent =
   | { kind: 'keepsake'; piece: FurnitureId; from: VillagerId }
   | { kind: 'mail'; from: Sender }
   | { kind: 'clue'; clue: ClueId }
-  | { kind: 'wesGone'; line: number }
-  | { kind: 'wesDropped' }
-  /** Wes ran off the third time, and will stay for a chat from now on (V1's P3a). */
-  | { kind: 'wesStays' }
-  /** She stopped to chat with Wes, and what he said, one line after another (V1's P3a). */
-  | { kind: 'wesChat'; lines: string[] }
+  /** She unwrapped a present under the square's tree (1.8's Christmas); the sheet tells it. */
+  | { kind: 'unwrapped'; from: VillagerId; gift: Ware; left: number }
   /** She met the mayor at the castle (V1's P3b): the scene, one line after another. */
   | { kind: 'unmasked'; lines: string[] }
   | { kind: 'crowned'; villager: VillagerId }

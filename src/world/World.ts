@@ -59,7 +59,6 @@ type Visit =
   | { kind: 'pet'; pet: PetId }
   | { kind: 'thing'; thing: RoomThing }
   | { kind: 'ice'; toward: Tile }
-  | { kind: 'wes'; at: Tile }
   /** Someone passing through (V1's R3): the wayfarer, or a visitor staying the week. */
   | { kind: 'passer'; who: PasserId; at: Tile }
   /** The snowball she's rolling in her yard (1.6's X4). */
@@ -225,7 +224,6 @@ export class World extends WorldParts {
       }
       case 'ice':
         return null;
-      case 'wes':
       case 'passer':
       case 'snowball':
       case 'kite':
@@ -257,11 +255,6 @@ export class World extends WorldParts {
     this.petCare.endPet();
     const neighbour = this.neighbourhood.villagerAt(tx, ty);
     if (neighbour) return this.follow(neighbour, 0);
-    // She sets off after Wes; he'll be gone by the time she's near, unless he stays to chat.
-    const wes = this.mystery.wesAt(tx, ty);
-    const staying = wes ? this.mystery.approach() : null;
-    if (staying) return this.walkTo(this.around(staying), { kind: 'wes', at: staying });
-    if (wes) return this.walkTo([wes], undefined);
     const passer = this.rareEvents.passerAt(this.scene, tx, ty);
     if (passer) {
       const at = { tx: passer.tx, ty: passer.ty };
@@ -424,6 +417,7 @@ export class World extends WorldParts {
     this.snow.check();
     this.kite.check();
     this.holidays.check();
+    this.unwrapping.check();
     this.calendar.check();
     this.visits.check();
     this.broom.check();
@@ -434,10 +428,6 @@ export class World extends WorldParts {
     this.decorating.check();
     // Last, and only on a step with nothing else to say, so a letter's toast doesn't take its line.
     this.rareEvents.check();
-    this.mystery.step(
-      this.movement.tile,
-      this.neighbourhood.neighboursIn('town').map((n) => n.tile),
-    );
     const heading = this.visiting?.kind === 'villager' ? this.visiting.villager : null;
     this.neighbourhood.step(deltaMs, this.player, heading, this.posing);
     this.postRound.step(deltaMs);
@@ -582,12 +572,6 @@ export class World extends WorldParts {
       // They'd moved on by the time she got there: after them, a few times, then let them go.
       if (visit.tries + 1 < FOLLOW_TRIES && this.follow(n, visit.tries + 1)) return [];
       return [arrived];
-    },
-    wes: ({ at }, here, arrived) => {
-      arrived.toward = { tx: at.tx, ty: at.ty, w: 1, h: 1 };
-      this.face(here, arrived.toward);
-      const chat = this.mystery.chat(here);
-      return chat ? [arrived, chat] : [arrived];
     },
     passer: ({ who, at }, here, arrived) => {
       arrived.toward = { tx: at.tx, ty: at.ty, w: 1, h: 1 };

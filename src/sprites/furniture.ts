@@ -1,5 +1,6 @@
 import { HALLOWEEN_PHOTO_ART } from './finale';
 import { HOLIDAY_FURNITURE_ART } from './holidays';
+import { PRESENT_FURNITURE_ART } from './presents';
 import { FIRST_BROOM } from '../data/broom';
 import { broomStandArt } from './broom';
 import { FURNITURE } from '../data/furniture';
@@ -76,6 +77,7 @@ export const FURNITURE_ART: Record<FurnitureId, FurnitureArt> = {
   ...SHINY_PIECES_ART,
   ...STAR_PIECES_ART,
   ...HOLIDAY_FURNITURE_ART,
+  ...PRESENT_FURNITURE_ART,
   broomStand: broomStandArt(FIRST_BROOM),
   halloweenPhoto: HALLOWEEN_PHOTO_ART,
   piano: PIANO_ART,

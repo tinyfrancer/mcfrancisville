@@ -1,4 +1,5 @@
 import { SNOWMAN_IDS } from '../../src/data/snow';
+import { PRESENTS } from '../../src/data/presents';
 import { FIRST_DAY } from '../../src/data/firstDay';
 import { EVERY_FIGURINE } from '../../src/data/figurines';
 import { FINALE_LETTER } from '../../src/data/finale';
@@ -265,6 +266,10 @@ describe('the day’s stock', () => {
         ...(FINALE_LETTER.gift ? [FINALE_LETTER.gift] : []),
         // Cody's keepsake for her first day (V1's R1).
         { furniture: FIRST_DAY.keepsake },
+        // Made for under the tree (1.8's Christmas): the rest of the heap came off a shelf.
+        ...PRESENTS.map((p) => p.gift).filter(
+          (w) => 'furniture' in w && FURNITURE[w.furniture].price === undefined,
+        ),
       ].flatMap((w) => ('furniture' in w ? [w.furniture] : [])),
     );
     for (const id of Object.keys(FURNITURE) as FurnitureId[]) {

@@ -190,7 +190,7 @@ export const BEST_LETTERS: Partial<Record<VillagerId, readonly string[]>> = {
   ],
   agatha: [
     "{name},\n\nThis is a letter. It says I'm glad you're about. That's all it says. Don't read anything into it.\n\nAgatha",
-    "{name},\n\nThe creeper was behind the willow again. I thought you'd want to know. I also wanted to write to you.\n\nAgatha",
+    "{name},\n\nMy broom was behind the willow again. I thought you'd want to know. I also wanted to write to you.\n\nAgatha",
     "{name},\n\nI flew past your house last night. Not in a straight line. I waved. You'll have been asleep.\n\nAgatha",
   ],
   barty: [
@@ -231,6 +231,6 @@ export const BEST_LETTERS: Partial<Record<VillagerId, readonly string[]>> = {
   robBoo: [
     'Dear {name},\n\nNothing official to report. I simply wanted to type your name. I typed it very carefully. No sticky Ws in it at all.\n\nWarmly, as ever,\nRob Boo\nMayor',
     "Dear {name},\n\nI've had a little brass plaque made for the bench in the square: FOR SITTING WITH FRIENDS. I sat on it and thought of you.\n\nWarmly, as ever,\nRob Boo\nMayor",
-    "Dear {name},\n\nWes says I hum when your name comes up. I have checked, and he is right. I hope you don't mind a humming mayor.\n\nWarmly, as ever,\nRob Boo\nMayor",
+    "Dear {name},\n\nMaude says I hum when your name comes up. I have checked, and she is right. I hope you don't mind a humming mayor.\n\nWarmly, as ever,\nRob Boo\nMayor",
   ],
 };

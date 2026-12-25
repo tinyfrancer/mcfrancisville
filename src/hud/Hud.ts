@@ -30,13 +30,13 @@ import { openCatalogue, type CatalogueApi } from './CatalogueSheet';
 import { openPet, type PetApi } from './PetSheet';
 import { quickBar, type QuickApi } from './QuickBar';
 import { openCorkboard, type MysteryApi } from './CorkboardSheet';
-import { openWes } from './WesSheet';
 import { openReveal } from './RevealSheet';
 import { openNotices, type NoticeApi } from './NoticeSheet';
 import { openStall, type StallApi } from './StallSheet';
 import { openBarn, type BarnApi } from './BarnSheet';
 import { openCoop, type CoopApi } from './CoopCard';
 import { openWell, type WellApi } from './WellCard';
+import { openPresents, type PresentsApi } from './PresentsSheet';
 import { openFair, type FairApi } from './FairSheet';
 import { openSky, type SkyApi } from './SkySheet';
 import type { ActivityId } from '../data/activities';
@@ -87,6 +87,8 @@ export interface HudOptions {
   coop: CoopApi;
   /** The wishing well on the square (1.7's Y2). */
   well: WellApi;
+  /** The presents under the square's tree (1.8's Christmas). */
+  presents: PresentsApi;
   fair: FairApi;
   /** The night sky through a telescope (1.5's G4). */
   sky: SkyApi;
@@ -138,8 +140,6 @@ export interface Hud {
   openMuseum(): void;
   /** Opens her mystery corkboard, unless a sheet is already up. */
   openCorkboard(): void;
-  /** A chat with Wes behind his tree, unless a sheet is already up (V1's P3a). */
-  openWes(lines: readonly string[]): void;
   /** Meeting the mayor at the castle (V1's P3b): over whatever was up, as it happens once. */
   openReveal(lines: readonly string[]): void;
   /** Opens the noticeboard by the square, unless a sheet is already up. */
@@ -152,6 +152,8 @@ export interface Hud {
   openCoop(): void;
   /** Opens the wishing well's card, unless a sheet is already up (1.7's Y2). */
   openWell(): void;
+  /** Unwrapping what's under the square's tree, unless a sheet is already up (1.8). */
+  openPresents(): void;
   /** Opens a stall at the fairground, or the fortune table, unless a sheet is already up (0.2's M2). */
   openFair(id: ActivityId): void;
   /** Opens the night sky through a telescope, unless a sheet is already up (1.5's G4). */
@@ -468,9 +470,6 @@ export function mountHud(root: HTMLElement, options: HudOptions): Hud {
     openCorkboard() {
       if (!sheetOpen(hud)) openCorkboard(hud, options.mystery);
     },
-    openWes(lines) {
-      if (!sheetOpen(hud)) openWes(hud, options.mystery, lines);
-    },
     openReveal(lines) {
       openReveal(hud, options.mystery, lines);
     },
@@ -488,6 +487,9 @@ export function mountHud(root: HTMLElement, options: HudOptions): Hud {
     },
     openWell() {
       if (!sheetOpen(hud)) openWell(hud, options.well);
+    },
+    openPresents() {
+      if (!sheetOpen(hud)) openPresents(hud, options.presents);
     },
     openFair(id) {
       if (!sheetOpen(hud)) openFair(hud, options.fair, id);

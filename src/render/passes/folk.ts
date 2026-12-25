@@ -96,26 +96,6 @@ export function lostPass(world: World, zone: MapZone): Pass {
   };
 }
 
-/**
- * Wes, when he's lurking: half behind a tree, peering out the side he's on. The tree is drawn
- * over him, so only the half of him that's very bad at hiding shows; he's meant to be half hidden,
- * so no crown goes see-through for him.
- */
-export function wesPass(world: World): Pass {
-  return {
-    name: 'wes',
-    stand() {
-      const wes = world.mystery.wes();
-      if (!wes) return [];
-      const sprite = bakeFigure('wes', wes.side, 0);
-      const lean = wes.side === 'right' ? -12 : 12;
-      const { x } = tileCentre(wes);
-      const footY = wes.ty * TILE_SIZE + 28;
-      return [{ footY, sprite, x: x - sprite.width / 2 + lean, y: footY - sprite.height }];
-    },
-  };
-}
-
 /** The critters out here now, the glowing ones' light, and her net's swing over everything. */
 export function crittersPass(world: World, zone: MapZone): Pass {
   const critters = () => world.collecting.critters(zone.id);

@@ -39,6 +39,9 @@ export const SURFACES: Partial<Record<FurnitureId, number>> = {
 export const SMALL: ReadonlySet<FurnitureId> = new Set<FurnitureId>([
   // The winter sets (1.4's G2): a mug tree, a little moon and three candles.
   'mugTree',
+  // Christmas presents (1.8).
+  'gingerbreadManor',
+  'batSleigh',
   'lunarGlobe',
   'candleCluster',
   // Lamps and lanterns.
