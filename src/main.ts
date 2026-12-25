@@ -18,6 +18,7 @@ import { runningStandalone } from './persistence/persist';
 import { registerServiceWorker } from './pwa';
 import { SoundBoard } from './audio/SoundBoard';
 import { showGallery } from './render/gallery';
+import { beginFrame, canvasBehind, refine, resFor, stageOf } from './render/stage';
 import { fitPixelScale, fitRoom, placeBetweenBars, TILES_ACROSS } from './render/pixelScale';
 import { readCloseness, writeCloseness } from './settings';
 import { HomeView } from './render/HomeView';
@@ -56,7 +57,8 @@ const MAX_FRAME_MS = 100;
 const HER_FEET = 14;
 
 const root = document.getElementById('app') as HTMLElement;
-const canvas = document.getElementById('game') as HTMLCanvasElement;
+// The canvas as the game reads it, in world pixels, over the finer one it's drawn on.
+const canvas = stageOf(document.getElementById('game') as HTMLCanvasElement);
 
 // Whatever goes wrong uncaught is noted for Settings to mention, and the game carries on (V1's S3).
 catchErrors(window);
@@ -106,6 +108,7 @@ function startGame(): void {
   // A frame: the view, then over it any transition under way (only then), and where it drew her.
   // A frame drawn after she has gone somewhere, before its moment plays, keeps the one she left.
   const drawFrame = (now: number) => {
+    beginFrame();
     leaving();
     view().draw(now);
     const cam = view().cameraOrigin();
@@ -233,6 +236,7 @@ function startGame(): void {
       ? fitRoom(room.width, room.height, dpr, inside, tiles)
       : fitPixelScale(room.width, room.height, dpr, tiles);
     fitted = fitFor();
+    refine(canvas, resFor(fit.scale));
     canvas.width = fit.width;
     canvas.height = fit.height;
     canvas.style.left = `${room.left}px`;
@@ -249,7 +253,7 @@ function startGame(): void {
   resize();
 
   listenForTaps(
-    canvas,
+    canvasBehind(canvas),
     (x, y) => feelTap(view().tap(x, y), { world, effects, sound }),
     () => perf?.start(),
   );

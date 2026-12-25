@@ -8,8 +8,6 @@ export const CLEAR = '.';
  */
 const LIGHT = normalise([-0.55, -0.7, 0.9]);
 
-/** A 4×4 ordered-dither threshold, for a ramp that steps through its tones without banding. */
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16);
 
 function normalise(v: readonly [number, number, number]): [number, number, number] {
   const length = Math.hypot(...v);
@@ -101,8 +99,8 @@ export class Sketch {
 
   /**
    * A round thing lit from the top left: an ellipse filled from `ramp`, a string of keys from the
-   * darkest tone to the lightest. `dither` blends each step into the next with an ordered
-   * pattern instead of a hard band, which suits big soft shapes (a canopy, a pumpkin).
+   * darkest tone to the lightest, each step a clean band: a sheet of paper laid on the last. (Art
+   * from before the paper asked some to be dithered between; paper has no in-between.)
    */
   sphere(
     cx: number,
@@ -110,7 +108,7 @@ export class Sketch {
     rx: number,
     ry: number,
     ramp: string,
-    options: { dither?: boolean } = {},
+    _options: { dither?: boolean } = {},
   ): this {
     this.eachInEllipse(cx, cy, rx, ry, (x, y) => {
       const nx = (x + 0.5 - cx) / rx;
@@ -118,9 +116,7 @@ export class Sketch {
       const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
       const lit = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
       const at = lit * (ramp.length - 1);
-      const step = options.dither
-        ? Math.floor(at) + (at % 1 > BAYER[(y % 4) * 4 + (x % 4)]! ? 1 : 0)
-        : Math.round(at);
+      const step = Math.round(at);
       this.set(x, y, ramp[Math.min(ramp.length - 1, step)]!);
     });
     return this;

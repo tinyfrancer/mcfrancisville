@@ -2,7 +2,6 @@ import { PALETTE } from '../sprites/palette';
 import type { Daylight } from '../systems/clock';
 import type { Point } from './camera';
 import { CLOUD_DRIFT, CLOUD_TILE, cloudTile } from './clouds';
-import { dithered } from './dither';
 import { gradeOf, passOf, vignetteShade, type Grade, type Rgb } from './grade';
 
 /** A light on screen, in game pixels, and how bright it is (0 to 1). */
@@ -13,29 +12,32 @@ export interface ScreenLight {
   strength: number;
 }
 
-/** How bright a pool of light is at its middle, and how many steps it falls off in. */
+/** How bright a pool of light is at its middle, and how many rounds of tissue it's laid in. */
 const POOL_PEAK = 1;
-const POOL_LEVELS = 8;
+const POOL_ROUNDS = 4;
 
 /**
  * How bright a pool of lamplight is this far from its middle (0 to 1 of its radius): a soft
- * falloff, bright in the middle and gone at the edge, before it's stepped and dithered.
+ * falloff, bright in the middle and gone at the edge, before it's laid in rounds.
  */
 export function poolFalloff(d: number): number {
   if (d >= 1) return 0;
-  return POOL_PEAK * (1 - d * d);
+  return POOL_PEAK * (1 - d * d) ** 1.4;
 }
 
 /**
  * How bright a pool of lamplight of `radius` is at (dx, dy) from its middle, 0 to 1: its falloff
- * stepped into a few levels with an ordered dither between them (V1's L3), where before it was
- * five hard rings. The dither is the pool's own, and a lamp stands on a whole pixel of the world,
- * so the pattern stays put as the camera moves.
+ * half a smooth glow and half a few rounds of tissue paper laid one on another, each with a soft
+ * edge, as a paper lantern throws it (docs/art_style.md, "Lantern light").
  */
 export function poolAlpha(dx: number, dy: number, radius: number): number {
   const f = poolFalloff(Math.hypot(dx, dy) / radius);
   if (f <= 0) return 0;
-  return dithered(f / POOL_PEAK, POOL_LEVELS, dx, dy) * POOL_PEAK;
+  const round = (f / POOL_PEAK) * POOL_ROUNDS;
+  const whole = Math.floor(round);
+  const edge = Math.min(1, (round - whole) * 7);
+  const laid = Math.min(POOL_ROUNDS, whole + edge * edge * (3 - 2 * edge)) / POOL_ROUNDS;
+  return (f / POOL_PEAK) * 0.55 * POOL_PEAK + laid * 0.45 * POOL_PEAK;
 }
 
 const pools = new Map<number, HTMLCanvasElement>();
@@ -73,12 +75,9 @@ function rgb(hex: string): Rgb {
   return [(n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff];
 }
 
-/** How many steps the vignette darkens in, dithered between. */
-const VIGNETTE_LEVELS = 16;
-
 /**
  * The vignette as a light map of its own, `width` × `height` game pixels, RGBA: white in the
- * middle, darkening toward `PALETTE.vignette` by `strength` at the edges, in dithered steps
+ * middle, darkening toward `PALETTE.vignette` by `strength` at the edges, smoothly,
  * measured in world pixels from the middle of the frame (`vignetteShade`).
  */
 export function vignetteMask(width: number, height: number, strength: number): Uint8ClampedArray {
@@ -88,12 +87,7 @@ export function vignetteMask(width: number, height: number, strength: number): U
   const cy = height / 2;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      const shade = dithered(
-        vignetteShade(Math.hypot(x + 0.5 - cx, y + 0.5 - cy)) * strength,
-        VIGNETTE_LEVELS,
-        x,
-        y,
-      );
+      const shade = vignetteShade(Math.hypot(x + 0.5 - cx, y + 0.5 - cy)) * strength;
       const at = (y * width + x) * 4;
       for (let i = 0; i < 3; i++) data[at + i] = Math.round(255 + (edge[i]! - 255) * shade);
       data[at + 3] = 255;
@@ -194,7 +188,8 @@ export class Lighting {
       const { cam, nowMs } = outside;
       cover(m, cloudTile(), cam.x - nowMs * CLOUD_DRIFT[0], cam.y - nowMs * CLOUD_DRIFT[1]);
     }
-    m.globalCompositeOperation = 'lighter';
+    // Laid over the dark rather than added to it, so a pool is as warm on snow as on grass.
+    m.globalCompositeOperation = 'source-over';
     for (const l of shining) {
       m.globalAlpha = Math.min(1, l.strength);
       m.drawImage(pool(l.radius), Math.round(l.x - l.radius), Math.round(l.y - l.radius));

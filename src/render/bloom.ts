@@ -1,6 +1,5 @@
 import { PALETTE } from '../sprites/palette';
 import type { Point } from './camera';
-import { bayer } from './dither';
 
 /**
  * Bloom (V1's L3, decision 291): a small halo round whatever glows after dark (bulbs, lit
@@ -11,17 +10,16 @@ import { bayer } from './dither';
  */
 
 /** How far a halo reaches past what glows, in world pixels. */
-export const BLOOM_REACH = 5;
-/** How strong a halo is at its fullest, and how many dithered steps it falls off in. */
-const BLOOM_PEAK = 0.42;
-const BLOOM_LEVELS = 4;
+export const BLOOM_REACH = 9;
+/** How strong a halo is at its fullest. */
+const BLOOM_PEAK = 0.46;
 /** How much each lit pixel adds to the halo around it, before the halo is capped at its peak. */
-const BLOOM_GAIN = 0.22;
+const BLOOM_GAIN = 0.075;
 
 /**
  * The halo round a glow `width` × `height` (RGBA, a pixel lit where its alpha is over half),
  * `BLOOM_REACH` bigger each way: each pixel the colour of the lit pixels near it, as strong as
- * there are many of them close by, stepped and dithered in its own pixels.
+ * there are many of them close by.
  */
 export function haloPixels(
   glow: Uint8ClampedArray,
@@ -63,12 +61,10 @@ export function haloPixels(
       const total = weight[i]!;
       if (total <= 0) continue;
       const strength = Math.min(1, total * BLOOM_GAIN);
-      const v = Math.min(BLOOM_LEVELS, Math.floor(strength * BLOOM_LEVELS + bayer(x, y)));
-      if (v <= 0) continue;
       out[i * 4] = sum[i * 3]! / total;
       out[i * 4 + 1] = sum[i * 3 + 1]! / total;
       out[i * 4 + 2] = sum[i * 3 + 2]! / total;
-      out[i * 4 + 3] = Math.round((v / BLOOM_LEVELS) * BLOOM_PEAK * 255);
+      out[i * 4 + 3] = Math.round(strength * BLOOM_PEAK * 255);
     }
   }
   return out;
@@ -116,12 +112,11 @@ export function drawBloom(
 const GLINT_REACH = 6;
 const GLINT_PEAK = 0.55;
 
-/** How strong a sparkle's halo is at (dx, dy) from it, 0 to 1: dithered, like a lamp's pool. */
+/** How strong a sparkle's halo is at (dx, dy) from it, 0 to 1. */
 export function glintAlpha(dx: number, dy: number): number {
   const d = Math.hypot(dx, dy) / (GLINT_REACH + 1);
   if (d >= 1) return 0;
-  const v = Math.floor((1 - d) * (1 - d) * BLOOM_LEVELS + bayer(dx, dy));
-  return (Math.min(BLOOM_LEVELS, Math.max(0, v)) / BLOOM_LEVELS) * GLINT_PEAK;
+  return (1 - d) * (1 - d) * GLINT_PEAK;
 }
 
 let glint: HTMLCanvasElement | null = null;

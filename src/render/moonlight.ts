@@ -1,3 +1,4 @@
+import { asPaper, paperOf } from '../sprites/bake';
 import { PALETTE } from '../sprites/palette';
 import type { Daylight } from '../systems/clock';
 import type { Drawable } from './scene';
@@ -71,6 +72,7 @@ export function rimmedOf(sprite: HTMLCanvasElement): HTMLCanvasElement {
       const image = g.createImageData(sprite.width, sprite.height);
       image.data.set(rimPixels(data, sprite.width, sprite.height));
       g.putImageData(image, 0, 0);
+      asPaper(made, paperOf(sprite));
     }
   }
   rimmed.set(sprite, made);

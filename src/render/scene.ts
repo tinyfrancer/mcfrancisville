@@ -16,7 +16,7 @@ import {
   viewOf,
 } from '../sprites/doll';
 import { TIPPED_CAN } from '../sprites/actions';
-import { fillPixelEllipse, SHADOW_ALPHA } from './ground';
+import { softShadow } from './ground';
 import type { Lighting, ScreenLight } from './lighting';
 import { drawBloom } from './bloom';
 import type { Daylight } from '../systems/clock';
@@ -127,7 +127,7 @@ export function glowOf(
   options: RasterOptions = {},
 ): HTMLCanvasElement {
   const unlit = Object.fromEntries(Object.keys(palette).map((k) => [k, null]));
-  return bake(key, source, { ...unlit, ...lit }, options);
+  return bake(key, source, { ...unlit, ...lit }, { ...options, shadow: false, ink: true });
 }
 
 /** Her, where she stands or mid-step, with her shadow under her. */
@@ -308,11 +308,8 @@ export function drawDrawables(
 ): void {
   for (const d of drawables) {
     if (d.shadow) {
-      ctx.globalAlpha = SHADOW_ALPHA;
-      ctx.fillStyle = PALETTE.ink;
       const { cx, cy, w, h } = d.shadow;
-      fillPixelEllipse(ctx, cx - cam.x, cy - cam.y, w, h);
-      ctx.globalAlpha = 1;
+      softShadow(ctx, cx - cam.x + 2, cy - cam.y + 1, w * 1.3, h * 1.5);
     }
     if (d.held?.behind) ctx.drawImage(d.held.sprite, d.held.x - cam.x, d.held.y - cam.y);
     if (d.alpha !== undefined) ctx.globalAlpha = d.alpha;

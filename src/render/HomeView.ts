@@ -38,6 +38,7 @@ import {
   type SceneView,
   type Tapped,
 } from './scene';
+import { layerLike } from './stage';
 
 /** A piece she has picked up while decorating floats this far above where it stands. */
 const LIFT = 4;
@@ -62,7 +63,7 @@ export class HomeView implements SceneView {
   private readonly hour: number | null;
   private readonly weatherShown: Weather | null;
   private readonly lighting = new Lighting();
-  private readonly glowLayer = document.createElement('canvas');
+  private readonly glowLayer: HTMLCanvasElement;
   private camera: Point = { x: 0, y: 0 };
   private readonly follower = new FollowCamera();
   private readonly effects: Effects | null;
@@ -71,6 +72,7 @@ export class HomeView implements SceneView {
     this.world = world;
     this.effects = options.effects ?? null;
     this.canvas = canvas;
+    this.glowLayer = layerLike(canvas);
     this.hour = options.hour ?? null;
     this.weatherShown = options.weather ?? null;
     const ctx = canvas.getContext('2d');

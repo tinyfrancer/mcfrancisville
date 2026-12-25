@@ -34,6 +34,7 @@ import {
   type SceneView,
   type Tapped,
 } from './scene';
+import { layerLike } from './stage';
 import {
   butterfliesPass,
   flyersPass,
@@ -198,7 +199,7 @@ export class OutdoorView implements SceneView {
   private groundShown = 'false:0:0';
   private readonly lighting = new Lighting();
   /** The lit parts of the frame, drawn over the night once they've been covered by what's in front. */
-  private readonly glowLayer = document.createElement('canvas');
+  private readonly glowLayer: HTMLCanvasElement;
   private readonly hour: number | null;
   private readonly weatherShown: Weather | null;
   private camera: Point = { x: 0, y: 0 };
@@ -226,6 +227,7 @@ export class OutdoorView implements SceneView {
     this.zone = zone;
     this.town = zone.id === 'town';
     this.canvas = canvas;
+    this.glowLayer = layerLike(canvas);
     this.hour = options.hour ?? null;
     this.weatherShown = options.weather ?? null;
     const ctx = canvas.getContext('2d');

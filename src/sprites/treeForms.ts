@@ -29,31 +29,39 @@ function trunk(s: Sketch, top: number, base: number, key = 'w', lean = 0): void 
 }
 
 /**
- * A conifer: tiers of boughs, each a row of leafy clumps wider than the one above, lit as one mass
- * from the top left with the shade of each tier tucked under the next, on a short trunk.
+ * A conifer as it's cut from paper: a stack of skirts, each wider than the one above and snipped
+ * along its hem, the left of each lit and its hem a tone lighter, on a short trunk.
  */
 function drawConifer(): SpriteSource {
   const s = new Sketch(W, H);
   trunk(s, 84, 10);
   s.bevel('w', 'W', 'v');
-  const crown: Crown = { x: 48, y: 52, rx: 34, ry: 46 };
-  const rand = seeded(83);
-  const clumps = [{ x: 48, y: 9, r: 5 }];
-  const tiers = 6;
-  for (let i = 0; i < tiers; i++) {
-    const y = 18 + i * 12;
-    const half = 7 + i * 5.2;
-    const count = 2 + i;
-    for (let k = 0; k < count; k++) {
-      const x = 48 - half + (half * 2 * (k + 0.5)) / count + (rand() - 0.5) * 3;
-      clumps.push({ x, y: y + (rand() - 0.5) * 2, r: 6.5 + i * 0.6 + rand() * 1.5 });
+  const skirts = 6;
+  const owned = new Set<number>();
+  // From the foot up, so each skirt hangs over the one below it.
+  for (let i = skirts - 1; i >= 0; i--) {
+    const top = i === 0 ? 3 : 5 + i * 12;
+    const hem = 25 + i * 14.4;
+    const half = 11 + i * 5.4;
+    const snips = 3 + i;
+    for (let y = top; y < hem + 5; y++) {
+      const down = (y - top) / (hem - top);
+      // The sides curve out toward the hem, as a boughed skirt hangs.
+      const wide = half * Math.min(1, down) ** 1.25 + 1;
+      for (let x = Math.floor(FOOT.x - wide); x < FOOT.x + wide; x++) {
+        const across = (x + 0.5 - FOOT.x) / half;
+        const snip = Math.abs((((across + 1) * snips) % 2) - 1);
+        // The hem lifts at its ends and falls in points between the snips.
+        const low = hem - Math.abs(across) ** 2 * 5 + snip * 4;
+        if (y > low) continue;
+        const light = 2.3 - across * 1.1 - i * 0.12;
+        const tone = y > low - 4 ? light + 0.9 : y > low - 7.5 ? light : light - 0.9;
+        s.set(x, y, String(Math.max(0, Math.min(4, Math.round(tone)))));
+        owned.add(y * W + x);
+      }
     }
-    // The tier's middle, so it reads solid down the tree.
-    clumps.push({ x: 48 + (rand() - 0.5) * 4, y: y - 4, r: 6 + i * 0.8 });
   }
-  clumps.sort((a, b) => a.y - b.y);
-  const ownerAt = paintCrown(s, crown, clumps, 29, 40);
-  shadeUnder(s, ownerAt, 6);
+  shadeUnder(s, (x, y) => (owned.has(y * W + x) ? 0 : undefined), 6);
   s.outline({ ...LEAF_OUTLINE, w: 'u', W: 'u', v: 'u' });
   return s.toSource();
 }

@@ -219,21 +219,20 @@ export const PALETTE = {
   // A flash of lightning on a stormy day (0.2's K1): white with a touch of lavender.
   lightning: '#f1ecff',
   fog: '#eee8f6',
-  // Added to the night rather than multiplied, so it has almost no blue: the night's own blue
-  // stays, and a pool of lamplight reads warm rather than white.
-  lampLight: '#ffa030',
+  // What a lamp makes of the night in the middle of its pool: paper by candlelight, never white.
+  lampLight: '#ffdba4',
   // The grade by hour (V1's L3): what the frame is multiplied by under each sky, the colour of its
   // highlights. The sky colours above stay as they were for the art that mixes them. Midday is a
   // touch of warm sun, dusk a rose over the blue its shadows are lifted toward, night the old blue.
-  lightDawn: '#ecc6d0',
+  lightDawn: '#f3cfd2',
   lightDay: '#fff9ee',
-  lightGolden: '#ffd8a6',
-  lightDusk: '#d0a2b8',
-  lightNight: '#8f8bcc',
-  lightMoonlit: '#acb2e2',
+  lightGolden: '#ffdcc4',
+  lightDusk: '#c6a0c0',
+  lightNight: '#7474b8',
+  lightMoonlit: '#969fd8',
   // What the night's vignette darkens the edges toward, a cloud's shadow by day, and the silver a
   // full moon catches on the tops of things.
-  vignette: '#5a4c86',
+  vignette: '#4a4080',
   cloudShade: '#c6cadf',
   moonRim: '#e6eaff',
   // Wet ground in the rain: multiplied over the ground as it's baked, and puddles holding the sky.
@@ -307,3 +306,60 @@ export function ramp(base: string): readonly [string, string, string, string, st
 
 /** How dark a shadow is over whatever it falls on. */
 export const SHADOW_ALPHA = 0.28;
+
+/**
+ * The ground's paper (docs/art_style.md, "The ground is a stack of sheets"): what each kind of
+ * ground is cut from, darkest sheet first, and what a season's lawn is. Autumn is sage and straw
+ * sugar paper under everything; winter is a pad of white with the blue of its own shade.
+ */
+export const PAPER = {
+  lawn: {
+    autumn: ['#647b60', '#748a64', '#849969', '#96a672', '#ab9f75'],
+    spring: ['#62895f', '#74a066', '#88b16e', '#9cbf79', '#b3aa7c'],
+    summer: ['#54805a', '#63945f', '#74a464', '#89b26c', '#aaa572'],
+    winter: ['#c3cbe6', '#d8ddf0', '#e8eaf6', '#f4f4fb', '#d3cbd2'],
+  },
+  blade: { autumn: '#54704f', spring: '#578355', summer: '#487450', winter: '#b9a67e' },
+  bladeLit: { autumn: '#a9bd80', spring: '#b9d58a', summer: '#a4c97c', winter: '#d9c79b' },
+  meadow: {
+    autumn: ['#a19a55', '#b5aa62', '#c9bb74'],
+    spring: ['#86b35c', '#9bc268', '#b4d17c'],
+    summer: ['#93ac54', '#a8bc60', '#c2cc74'],
+    winter: ['#dfe3f2', '#eef0f9', '#fbfaff'],
+  },
+  longGrass: {
+    autumn: ['#4e6d50', '#5f7f58', '#77935f'],
+    spring: ['#4d7f52', '#61955b', '#7cab66'],
+    summer: ['#44734d', '#578856', '#719d60'],
+    winter: ['#aeb5d4', '#c9cee4', '#cdbd94'],
+  },
+  hedge: {
+    autumn: ['#2c4a45', '#38594c', '#476b54', '#5a7d5b'],
+    spring: ['#2f5447', '#3d684e', '#4f7d57', '#66935f'],
+    summer: ['#2a4e44', '#36624b', '#467653', '#5b8b5a'],
+    winter: ['#3b5560', '#8f9fbd', '#d3daee', '#f3f4fb'],
+  },
+  mortar: '#8f7d99',
+  cobble: ['#c4b1bb', '#d3c2c4', '#e0d1ca', '#b7a3b4', '#cbb6b4'],
+  slabGap: '#8f7c98',
+  slab: ['#cfbfc1', '#d8c9c5', '#e0d2ca', '#c8b8be'],
+  sett: ['#a994ad', '#b7a3b6', '#9d88a4', '#c2aebb'],
+  dirt: ['#9c7a68', '#ac8a74', '#bc9a80'],
+  pebble: ['#d5c2ae', '#c0a896', '#e2d2bd'],
+  gravelBed: '#8e8398',
+  gravel: ['#b9aeb9', '#a89cab', '#cbc1c6'],
+  boardGap: '#4f3a3d',
+  board: ['#a57b5b', '#b58a66', '#956c50', '#bf9870'],
+  step: ['#a08e9e', '#b9a8b0', '#d2c3c3'],
+  bank: '#e6d7b6',
+  bankShade: '#c4ae92',
+  water: ['#2c5273', '#38698a', '#4b86a0', '#79b0b8'],
+  ripple: '#a9d3d1',
+  ice: ['#9fc3dd', '#b7d5e8', '#d0e5f1', '#e9f4f9'],
+  iceCrack: '#f7fbfe',
+  bedRim: ['#7d5b46', '#97704f'],
+  soil: ['#5c4037', '#6d4d40', '#7e5b49'],
+  cliff: ['#5d4a5c', '#77606a', '#917777', '#ab8f85', '#c3a896'],
+  bloom: ['#f3e6d0', '#e9b44c', '#d98a9e', '#c7a4dc'],
+  snowDrift: '#eef0fa',
+} as const;

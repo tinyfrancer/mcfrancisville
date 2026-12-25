@@ -36,6 +36,7 @@ import {
   type Tapped,
   type WorldLight,
 } from './scene';
+import { layerLike } from './stage';
 
 export interface RoomViewOptions {
   /** Lights the room as at this hour instead of the clock's (`?hour=`). */
@@ -71,7 +72,7 @@ export class RoomView implements SceneView {
   private readonly ctx: CanvasRenderingContext2D;
   private readonly hour: number | null;
   private readonly lighting = new Lighting();
-  private readonly glowLayer = document.createElement('canvas');
+  private readonly glowLayer: HTMLCanvasElement;
   private readonly sprites: readonly ThingSprite[];
   private camera: Point = { x: 0, y: 0 };
   private readonly follower = new FollowCamera();
@@ -86,6 +87,7 @@ export class RoomView implements SceneView {
     this.world = world;
     this.zone = zone;
     this.canvas = canvas;
+    this.glowLayer = layerLike(canvas);
     this.hour = options.hour ?? null;
     this.effects = options.effects ?? null;
     const ctx = canvas.getContext('2d');

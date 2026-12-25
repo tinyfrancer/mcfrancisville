@@ -26,9 +26,6 @@ function tones(keys: string, base: string): Record<string, string> {
 
 // ---- Trees ------------------------------------------------------------------------------------
 
-/** A 4×4 ordered-dither threshold, as `Sketch.sphere` uses. */
-const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16);
-
 /** One round clump of leaves in a canopy. */
 interface Clump {
   x: number;
@@ -95,14 +92,14 @@ function inClump(c: Clump, x: number, y: number, lobes: number): boolean {
   const dx = x + 0.5 - c.x;
   const dy = y + 0.5 - c.y;
   const angle = Math.atan2(dy, dx);
-  const edge = c.r * (1 + 0.07 * Math.cos(angle * lobes + c.x));
+  const edge = c.r * (0.94 + 0.12 * Math.abs(Math.cos((angle * (lobes + 3)) / 2 + c.x)));
   return dx * dx + dy * dy <= edge * edge;
 }
 
 /**
  * Paints a crown of leafy clumps onto `s` in the leaf tones `0`–`5`: which clump is in front at
- * each pixel, then its light, from the top left across the whole crown and over each clump, with
- * shade tucked under each clump that overlaps another, and `flecks` leaf ticks. Returns which
+ * each pixel, then its light: each clump two or three sheets of leaves glued one on another, the
+ * clumps toward the top left the lightest, and a few leaf ticks for its `flecks`. Returns which
  * clump is at a pixel, if any.
  */
 export function paintCrown(
@@ -128,33 +125,24 @@ export function paintCrown(
     const x = at % s.width;
     const y = Math.floor(at / s.width);
     const c = clumps[k]!;
-    const gx = (x - crown.x) / crown.rx;
-    const gy = (y - crown.y) / crown.ry;
+    // A clump is one sheet of leaves in one tone, lit by where it hangs on the crown, with a
+    // smaller sheet glued on it a tone lighter, and a bud of a third where the light falls full.
+    const gx = (c.x - crown.x) / crown.rx;
+    const gy = (c.y - crown.y) / crown.ry;
+    const hung = 1.75 - 0.75 * gx - 1.35 * gy;
     const lx = (x + 0.5 - c.x) / c.r;
     const ly = (y + 0.5 - c.y) / c.r;
-    let light = 0.62 - 0.24 * gx - 0.36 * gy - 0.22 * (lx * 0.6 + ly * 0.8);
-    // In the shade of a clump hanging over this one from just below-front of it.
-    for (const [dx, dy] of [
-      [0, 1],
-      [0, 2],
-      [1, 2],
-      [0, 3],
-    ] as const) {
-      const other = ownerAt(x + dx, y + dy);
-      if (other !== undefined && other > k) {
-        light -= dy === 1 ? 0.3 : 0.18;
-        break;
-      }
-    }
-    // The top edge of a clump in front catches the light.
-    const above = ownerAt(x, y - 1);
-    if (above !== undefined && above < k && light > 0.35) light += 0.2;
-    // Band edges are dithered a little, so the light doesn't fall in stripes.
-    const step = Math.floor(light * 5 + (BAYER4[(y % 4) * 4 + (x % 4)]! - 0.5) * 0.4);
-    s.set(x, y, String(Math.max(0, Math.min(4, step))));
+    const petal = 1 + 0.1 * Math.cos(Math.atan2(ly + 0.14, lx + 0.12) * (6 + (k % 3)) + k * 2);
+    const from = Math.hypot(lx + 0.12, ly + 0.14) / petal;
+    let tone = Math.max(0, Math.min(2.4, hung));
+    if (from < 0.62) tone += 1;
+    if (from < 0.27 && hung > 1.4) tone += 1;
+    // Its lower edge turns under, away from the light.
+    else if (from > 0.86 && lx * 0.5 + ly * 0.85 > 0.42) tone -= 1;
+    s.set(x, y, String(Math.max(0, Math.min(4, Math.round(tone)))));
   }
   // Leaf flecks: little bright ticks on the lit side, and dark ones in the shade.
-  for (let i = 0; i < flecks; i++) {
+  for (let i = 0; i < flecks / 4; i++) {
     const x = Math.round(crown.x + (rand() * 2 - 1) * crown.rx);
     const y = Math.round(crown.y + (rand() * 2 - 1) * crown.ry);
     const key = s.get(x, y);
