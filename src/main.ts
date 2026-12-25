@@ -238,7 +238,8 @@ function startGame(): void {
       ? fitRoom(room.width, room.height, dpr, inside, tiles)
       : fitPixelScale(room.width, room.height, dpr, tiles);
     fitted = fitFor();
-    refine(canvas, resFor(fit.scale, pace.easing));
+    // The smoke check's browser draws without a graphics chip, so it's eased from the start.
+    refine(canvas, resFor(fit.scale, pace.easing || manual));
     canvas.width = fit.width;
     canvas.height = fit.height;
     canvas.style.left = `${room.left}px`;

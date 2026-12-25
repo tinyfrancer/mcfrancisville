@@ -1015,7 +1015,7 @@ what each owns, and where it hurts. Update it when a seam moves.
   in a dev build, `npm run sprite -- 'stage:*'`. Gathering is capped per place per window
   (`GATHERS_PER_WINDOW` in `src/systems/gathering.ts`).
 - **Dev handles:** under `npm run dev`, `window.world` (the `World`), `window.view` (a
-  `DebugView`) and `window.sound` (the `SoundBoard`). `?loop=manual` stops the loop so smoke can crank `view.step(ms, frames)`, which
+  `DebugView`) and `window.sound` (the `SoundBoard`). `?loop=manual` stops the loop (and draws the stage at two to a world pixel) so smoke can crank `view.step(ms, frames)`, which
   runs through the same fixed 120Hz step (`src/loop.ts`) as the loop. `?day=2026-12-24` opens a dev build on
   another day (at `?hour=`, or noon), to see a holiday.
 - **Kept safe** (V1's S3, decision 322): `public/sw.js` precaches the shell, its list and version

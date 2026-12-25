@@ -505,6 +505,11 @@ async function fishing() {
   let landed = false;
   let taps = 0;
   const me = await playerTile();
+  // Where she'll tap is found before the bite: the finding is a few frames, and a bite is short.
+  const water = await page.evaluate((t) => window.view.tileToClient(t.tx, t.ty), {
+    tx: me.tx,
+    ty: me.ty + 2,
+  });
   for (let tries = 0; tries < 4 && !landed; tries++) {
     const wait = await page.evaluate(
       () =>
@@ -516,7 +521,7 @@ async function fishing() {
       null,
       { timeout: 20_000, polling: 10 },
     );
-    await tapTile(me.tx, me.ty + 2);
+    await page.touchscreen.tap(water.x, water.y);
     taps++;
     await page.evaluate(() => window.view.step(16, 2));
     landed = await page.evaluate((id) => window.world.bag.count(id) > 0, first.critter);
