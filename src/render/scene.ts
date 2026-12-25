@@ -19,7 +19,7 @@ import { TIPPED_CAN } from '../sprites/actions';
 import { softShadow } from './ground';
 import { star } from './snips';
 import type { Lighting, ScreenLight } from './lighting';
-import { drawBloom } from './bloom';
+import { BLOOM_REACH, drawBloom } from './bloom';
 import type { Daylight } from '../systems/clock';
 import { isTool, type Held } from '../data/tools';
 import { ITEM_ART } from '../sprites/items';
@@ -412,7 +412,17 @@ export function drawLight(
   const g = layer.getContext('2d');
   if (!g) return;
   g.clearRect(0, 0, layer.width, layer.height);
+  // Where the glows so far are, for only what stands in front of one to be drawn over them.
+  const lit: Box[] = [];
   for (const d of drawables) {
+    const box = {
+      left: d.x - cam.x - BLOOM_REACH,
+      top: d.y - cam.y - BLOOM_REACH,
+      right: d.x - cam.x + d.sprite.width + BLOOM_REACH,
+      bottom: d.y - cam.y + d.sprite.height + BLOOM_REACH,
+    };
+    if (!d.glow && !lit.some((l) => meet(l, box))) continue;
+    if (d.glow) lit.push(box);
     // Something see-through rubs out only as much of the glow behind it as it covers.
     g.globalAlpha = d.alpha ?? 1;
     g.globalCompositeOperation = 'destination-out';
@@ -426,7 +436,23 @@ export function drawLight(
   }
   g.globalAlpha = 1;
   g.globalCompositeOperation = 'source-over';
+  // Laid over the frame no wider than the glows are: a frame's worth of clear is a frame's work.
+  const x = Math.max(0, Math.floor(Math.min(...lit.map((l) => l.left))));
+  const y = Math.max(0, Math.floor(Math.min(...lit.map((l) => l.top))));
+  const w = Math.min(layer.width, Math.ceil(Math.max(...lit.map((l) => l.right)))) - x;
+  const h = Math.min(layer.height, Math.ceil(Math.max(...lit.map((l) => l.bottom)))) - y;
+  if (w <= 0 || h <= 0) return;
   ctx.globalAlpha = light.lamps;
-  ctx.drawImage(layer, 0, 0);
+  ctx.drawImage(layer, x, y, w, h, x, y, w, h);
   ctx.globalAlpha = 1;
 }
+
+interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+const meet = (a: Box, b: Box) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;

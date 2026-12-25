@@ -13,10 +13,11 @@ describe('the pace', () => {
     expect(pace.easing).toBe(true);
   });
 
-  it('leaves a phone at 60, or saving power at 30, as sharp as it was', () => {
+  it('leaves a phone at 60 as sharp as it was, and eases one at 30', () => {
     const pace = new Pace();
-    expect(run(pace, 1000 / 60, JUDGED * 4) + run(pace, 1000 / 30, JUDGED * 4)).toBe(0);
+    expect(run(pace, 1000 / 60, JUDGED * 4)).toBe(0);
     expect(pace.easing).toBe(false);
+    expect(run(pace, 1000 / 30, JUDGED * 4)).toBe(1);
   });
 
   it('takes no notice of the page put away, or of a stumble', () => {

@@ -1082,7 +1082,7 @@ ${CAMERA_CSS}
   /* On a festival's day it runs down as far as the moon, so it brings its own dark with it. */
   text-shadow: 0 1px 2px ${T.dark}, 0 0 7px ${T.dark}, 0 0 14px ${T.dark};
 }
-.hud-title-festival { margin: 0; font: 400 22px/1.2 ${T.display}; color: ${T.glow}; text-shadow: 0 1px 4px ${T.dark}; }
+.hud-title-festival { margin: 0; font: 400 22px/1.2 ${T.display}; color: ${T.glow}; text-shadow: 0 1px 2px ${T.dark}, 0 0 7px ${T.dark}, 0 0 14px ${T.dark}; }
 .hud-title-festival small { display: block; font: 400 15px ${T.font}; color: ${T.onDark}; }
 /* Down in the grass along the foot, under her thumb; the words keep to the sky. */
 .hud .hud-title-begin { min-width: 220px; min-height: 54px; margin-top: auto; font-size: 24px; }
@@ -1158,6 +1158,7 @@ ${CAMERA_CSS}
       calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 24px);
   }
   .hud-title > :not(.hud-title-art) { grid-column: 1; margin-top: 0; }
+  .hud-title-art::after { display: none; }
   .hud-title h1 { grid-row: 1; grid-column: 1 / -1 !important; font-size: 52px; }
   .hud-title-line { grid-row: 2; grid-column: 1 / -1 !important; }
   .hud-title-festival { grid-row: 4; }
@@ -1259,6 +1260,15 @@ ${CAMERA_CSS}
 .hud-title { animation: hud-title-in 700ms ease-out both; }
 @keyframes hud-title-in { from { opacity: 0; } to { opacity: 1; } }
 .hud-title-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; line-height: 0; }
+/* The night drawn down a little over what's behind the words: on a short phone, or a festival's
+   day, they run on as far as the moon. */
+.hud-title-art::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 290px;
+  background: linear-gradient(rgba(27, 18, 54, 0.55) 62%, rgba(27, 18, 54, 0));
+}
 .hud-title-picture { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 100%; }
 .hud-title-bat {
   position: absolute;

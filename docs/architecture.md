@@ -394,7 +394,7 @@ pixels (decision 85). It cuts rather than eases when she jumps more than three t
 (decision 2) and cut from paper as they're drawn (decision 392): `main.ts`'s canvas is a stage
 (`render/stage.ts`), as wide and high as the fit says in world pixels, over the real canvas, which
 is `resFor(scale)` times finer; its context draws a baked sprite as `cutOf` it, kept per sprite,
-and `beginFrame` gives each frame 14 ms to cut new ones; a phone that keeps falling under 25
+and `beginFrame` gives each frame 14 ms to cut new ones; a phone that keeps falling under 36
 frames a second is eased to two times (`render/pace.ts`). `render/ground.ts` paints the ground in 8×8-tile chunks
 (`render/chunks.ts`, decision 138) with `paintGround` (`sprites/paperGround.ts`): a draft at one
 pixel to a pixel the first time the camera reaches a chunk, then the fine one a few rows a frame, at most forty kept, and

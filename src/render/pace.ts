@@ -5,8 +5,11 @@
  * touch softer and less than half the work. It's asked anew each time the game opens.
  */
 
-/** A frame this long after the last is late: under 25 a second. iOS saving power runs at 30. */
-export const LATE_MS = 40;
+/**
+ * A frame this long after the last is late: under about 36 a second. A phone saving power runs at
+ * 30 however fast it could go, so it's eased off too, which suits it.
+ */
+export const LATE_MS = 28;
 /** How many frames it judges by, and how many of them late are too many. */
 export const JUDGED = 120;
 const TOO_MANY = 0.6;

@@ -57,7 +57,7 @@ const boot = `
     set(SAVE, get(K + 'town:' + scene) ?? SEED);
     set(K + 'for', scene);
   }
-  set('mcfrancisville:notesSeen', get('mcfrancisville:notesSeen') ?? 'zz');
+  set('mcfrancisville:notesSeen', get('mcfrancisville:notesSeen') ?? '1.8');
   set('mcfrancisville:dedicationSeen', '1');
   set('mcfrancisville:installHintDismissedAt', String(Date.now()));
   addEventListener('DOMContentLoaded', () => {

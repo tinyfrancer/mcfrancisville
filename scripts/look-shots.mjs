@@ -39,7 +39,7 @@ async function shot(
     ([text, more]) => {
       localStorage.setItem('mcfrancisville:save', text);
       localStorage.setItem('mcfrancisville:dedicationSeen', '1');
-      localStorage.setItem('mcfrancisville:notesSeen', 'zz');
+      localStorage.setItem('mcfrancisville:notesSeen', '1.8');
       localStorage.setItem('mcfrancisville:installHintDismissedAt', String(Date.now()));
       for (const [k, v] of Object.entries(more))
         v ? localStorage.setItem(k, v) : localStorage.removeItem(k);
