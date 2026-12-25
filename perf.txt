@@ -1,0 +1,117 @@
+{
+  "throttle": 4,
+  "frames": 600,
+  "town": {
+    "update": {
+      "mean": 0.71,
+      "p50": 0.7,
+      "p95": 1.2
+    },
+    "draw": {
+      "mean": 234.41,
+      "p50": 379.5,
+      "p95": 430.7
+    },
+    "heapMb": 33.1,
+    "groundChunks": 19,
+    "groundMb": 19
+  },
+  "home": {
+    "update": {
+      "mean": 0.83,
+      "p50": 0.8,
+      "p95": 1.8
+    },
+    "draw": {
+      "mean": 131.95,
+      "p50": 236.8,
+      "p95": 258.3
+    },
+    "heapMb": 33.3,
+    "groundChunks": 0,
+    "groundMb": 0
+  },
+  "fairground": {
+    "update": {
+      "mean": 0.45,
+      "p50": 0.5,
+      "p95": 0.9
+    },
+    "draw": {
+      "mean": 231.14,
+      "p50": 177.9,
+      "p95": 519.8
+    },
+    "heapMb": 34.3,
+    "groundChunks": 16,
+    "groundMb": 15
+  },
+  "whisperwood": {
+    "update": {
+      "mean": 0.47,
+      "p50": 0.5,
+      "p95": 1
+    },
+    "draw": {
+      "mean": 231.48,
+      "p50": 212.8,
+      "p95": 409.4
+    },
+    "heapMb": 34.6,
+    "fadedAtEnd": 0
+  },
+  "booAcres": {
+    "update": {
+      "mean": 0.45,
+      "p50": 0.4,
+      "p95": 1
+    },
+    "draw": {
+      "mean": 208.82,
+      "p50": 56.3,
+      "p95": 533.9
+    },
+    "heapMb": 34.9
+  },
+  "yard": {
+    "update": {
+      "mean": 0.66,
+      "p50": 0.7,
+      "p95": 1.1
+    },
+    "draw": {
+      "mean": 231.42,
+      "p50": 354.3,
+      "p95": 417.8
+    },
+    "heapMb": 34.9,
+    "piecesOut": 10
+  },
+  "backRoom": {
+    "update": {
+      "mean": 0.99,
+      "p50": 0.8,
+      "p95": 2.9
+    },
+    "draw": {
+      "mean": 119.33,
+      "p50": 80,
+      "p95": 235.6
+    },
+    "heapMb": 35.2,
+    "setPieces": 52
+  },
+  "lanternShore": {
+    "update": {
+      "mean": 0.45,
+      "p50": 0.4,
+      "p95": 1
+    },
+    "draw": {
+      "mean": 215.72,
+      "p50": 74.6,
+      "p95": 388
+    },
+    "heapMb": 35.4
+  }
+}
