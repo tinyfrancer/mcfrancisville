@@ -139,7 +139,7 @@ plays when, so a script can build the same graph on an `OfflineAudioContext` to 
 
 A **keeper** holds state and its snapshot, and checks what it's given: `Bag`, `Wardrobe`, `Farm`,
 `Home`, `Rooms`, `Yard`, `Friends`, `Letters`, `Cabinet`, `Pets`, `Casebook`, `Atlas`, `Porch`, `Keepsakes`,
-`Dug`, `Lately`, `Works` (in `src/world/`; `Lately`, V1's P1, keeps the last piece she placed, crop she picked and thing she gave the museum, for her neighbours to remember, and since P5 her answer to Cody's "how was your day?" and the scenes of their story told; `Works`, V1's R4, the project under way, what she has given each and what's built). V1 also grew keepers' snapshots rather than adding keepers: `Friendship` keeps the moments told and the question answered (P1, P2), the `Casebook` the chain's clues and Wes (P3a), the `Cabinet` each fish's best (R6a), `Pets` each pet's fondness (R6c). Her rooms (0.3's H4) are `Rooms` since 1.1's W2 (decision 341, `src/world/Rooms.ts`): each
+`Dug`, `Lately`, `Works` (in `src/world/`; `Lately`, V1's P1, keeps the last piece she placed, crop she picked and thing she gave the museum, for her neighbours to remember, and since P5 her answer to Cody's "how was your day?" and the scenes of their story told; `Works`, V1's R4, the project under way, what she has given each and what's built). V1 also grew keepers' snapshots rather than adding keepers: `Friendship` keeps the moments told and the question answered (P1, P2), the `Casebook` the chain's clues (P3a), the `Cabinet` each fish's best (R6a), `Pets` each pet's fondness (R6c). Her rooms (0.3's H4) are `Rooms` since 1.1's W2 (decision 341, `src/world/Rooms.ts`): each
 room's pieces, with what a display piece shows (`Placed.shows`, H2) and what stands on a surface
 (`Placed.on`, H3), since both belong to the piece, its paper, floor and size, and `here`, the one
 she's in, which everything that reads "the room" reads; building a room, growing the front one,
@@ -177,7 +177,7 @@ the World.
 | `Catalogue`     | what she can order again, and ordering it; sends `ordered`     | wallet, belongings, deliveries             |
 | `Workshop`      | Gourdon's book: any priced piece made to order (S2)            | wallet, deliveries                         |
 | `Figurines`     | carving three of a kind into a figurine (C3); sends `carved`   | bag, belongings, `hasHad` (milestones)     |
-| `Mystery`       | clues, Wes, the mayor's letters; hears `bought`/`opened`       | casebook, mailbox, friends, cabinet        |
+| `Mystery`       | clues, the mayor's letters; hears `bought`/`opened`            | casebook, mailbox, friends, cabinet        |
 | `Collecting`    | each place's critters this hour (and a lured one), the net     | bag, takings, cabinet, mailbox, `Lurer`    |
 | `Fishing`       | her line in the water: the cast, nibbles, bite, reeling in     | collecting (its fish, `keep`), `eager`     |
 | `Neighbourhood` | where each is, and their walks in every place and room         | friends, `Talk`, `errand`, `pets`          |
@@ -280,7 +280,7 @@ shares the day's weather (decision 107), which the critters' deal and the garden
 key themselves, and the views from `world.weather`; beds
 grow in town, by the creek, by the lake and in her planters (`Farm` keys them by place, decision
 165, and a planter's by its room too, decision 341), each crop a day sooner where it `thrives` and in its `season`, read from the day it was
-planted (`ripeDays`, decision 176); the stalls, the snack, Wes and Fibi's bone are still only ever in town (or at home, for the
+planted (`ripeDays`, decision 176); the stalls, the snack and Fibi's bone are still only ever in town (or at home, for the
 bone).
 
 Her path is A\* over the zone's tiles (`systems/pathfinding.ts`) pulled taut (`stringPull`): she
@@ -313,7 +313,7 @@ mat when they're going somewhere else; anyone elsewhere is simply where they sho
 ### Taps and arrivals
 
 A tap goes to `World.tapTile`: decorating takes it if she's decorating; otherwise a neighbour,
-Wes, a critter, a pet, a prop, a piece or a bed on that tile becomes a **visit**, and she walks to
+a critter, a pet, a prop, a piece or a bed on that tile becomes a **visit**, and she walks to
 the nearest open tile beside it. A visit carries its `kind`, and her arrival looks it up in
 `arrivals`, one handler per kind (phase K): talk, swing the net, pat the pet, tend the bed, use a
 thing in a building (`Interiors`), or a piece at home (its line, and the record player); anything whose row `plays` adds a `tune` from `Instruments`. The table
@@ -459,7 +459,7 @@ decals by its rules in `data/clutter.ts`).
 
 **People are paper dolls.** She is `sprites/doll.ts`: a body in region keys, a stack of layers
 painted onto it (clothes) or drawn over it (hair, hats), each finished with its own light and soft
-outline (decision 88). The neighbours, Wes and the Moon Pie Man (`sprites/villagers.ts`) are the
+outline (decision 88). The neighbours and the Moon Pie Man (`sprites/villagers.ts`) are the
 same parts in their own colours, with touches of their own on top. Poses are bodies of their own,
 chosen by `world.poses`; the view only asks which. Since 1.1's A5a (decision 354) `doll.ts` is
 the putting together (`dollLayers`, `dollKey`, where shoes go) and the public exports, and its

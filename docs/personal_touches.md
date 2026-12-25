@@ -243,7 +243,8 @@ Answered before phase 12, on 2026-09-27. **Landed in phase 12** (decisions 72–
 round the trees and pinned to the corkboard, the music-box waltz, a tune per record, the dance to
 Walk the Tomb with Cody, and the anniversary line with the forever orbs.
 
-- **Wes, the mystery man.** Their real running whodunnit: a mystery man named **Wes** who is
+- **Wes, the mystery man.** _Taken out of the game in 1.8 at Cody's word (2026-12-24, decision 391);
+  what follows is the record. Don't put him back._ Their real running whodunnit: a mystery man named **Wes** who is
   always lurking and sneaking around. He's the mayor mystery's prime suspect alongside the Moon Pie
   Man: the clues point at him, he's pinned to her corkboard, and now and then he's glimpsed
   lurking at the edge of the screen (behind a tree, round a corner, peering over the hedge),
@@ -474,7 +475,7 @@ songs are nodded to in the game's own names and notes, never copied (as with Spi
   "babe" is one in four of his pet names, not every line. _D1._
 - **Greetings (10):** "Guess what?" "Chicken butt." Cody's, now and then, when she opens the game.
   _D1 (with `greetingFor`)._
-- **Wes (40):** "creeper". A neighbour calls Wes the creeper, fondly. _D1._ Landed (decision
+- **Wes (40; taken out in 1.8, decision 391):** "creeper". A neighbour calls Wes the creeper, fondly. _D1._ Landed (decision
   151): Agatha and Cody both call him the creeper. Cody's four names for her go round, "babe" in
   about one line in four, and "Guess what? Chicken butt." is a now-and-then greeting.
 - **Her day (7):** mornings she takes the kids to school, comes home and relaxes before work, and

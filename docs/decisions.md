@@ -10495,3 +10495,33 @@ of it: the checks here are the play-through and the suite); a fifth line on the 
 (the mayor's four and Cody's one is the shape Y1 chose, and his line is what the card is for); a
 perf table for 1.7 (nothing in it runs per frame but the piles' overlay and the well's ripple,
 and 1.6's table stands).
+
+## 391. 1.8's Christmas: presents under the tree, and Wes gone (2026-12-25)
+
+**Context:** the user asked for a Christmas update, and for the character Wes to be removed. 1.0 and
+1.7 had already given December its tree, lights, snow, carols, the frozen pond and Skelly's hat, so
+Christmas had a look and nothing in it that was hers. Wes was the mystery's second suspect: a figure
+behind the trees, a chat after three glimpses, the finder of the October story's last chapter, and a
+name in some forty lines of the town's talk.
+
+**Decision:** Christmas gets one thing to do and one place to be. **Presents:** thirteen, one from
+each neighbour with a tag in their voice, in a heap beside the square's tree from 25 December,
+unwrapped one at a time, Rufus's first (he can't wait) and Cody's last. The heap comes the first day
+she plays from Christmas to 31 January and then waits, for as long as it takes, till the lot are
+open (decision 11), and it comes again each Christmas; a piece she has for good is a gingerbread bat
+instead. Four pieces, a hat and a mug of cocoa are new, and none is sold. **Cocoa by the tree** is a
+happening, four till midnight on Christmas Day, the whole town round the well.
+
+**Wes is taken out whole**: figure, art, chat, sheet, lines, and what the save kept of him (v61 drops
+`mystery.wes`). **Cornelius**, Scarah's crow, is the second suspect: he was already on a fence,
+already watching, and says one word. Clue ids don't change, so a corkboard pinned before keeps every
+pin and reads as his; the button is found at the willow; the October story's last chapter comes by
+post on its day like the others. The `1.8` card says Cornelius has taken an interest, and doesn't
+name who left. Old entries here, the old plans and the handoff's history keep his name as a record.
+
+**Rejected:** a new character behind the trees in his place (the ask was to remove one, and a lurker
+by another name is the same joke); one suspect (the board wants a choice); dropping the clues that
+pointed at him (she'd lose pins, decision 11); an advent calendar (a day missed is a present lost);
+presents under the tree at home (not every town has a tree there, and the square's is always up);
+the heap gone with the
+tree a few days after Christmas (a week away from her phone would lose it).
