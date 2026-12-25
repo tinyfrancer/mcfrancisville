@@ -10,11 +10,17 @@ down is the long history.
 
 ## In progress
 
-**1.8, a small Christmas update, is on `release-1.8`** (decision 391, 2026-12-25), its PR to `main`
-a draft until the user says release it. It's whole: presents under the tree, cocoa on Christmas
-evening, Wes gone and Cornelius the crow in his place, save v60 → v61, the `1.8` card. Merging
-publishes it to her phone and migrates her save, so **the merge is the user's**. Mentions of Wes
-further down this file are the history of how the mystery was built; he isn't in the code.
+**A new look for the whole game, "Paper lantern", is on `claude/paper-lantern`** (decision 392,
+2026-12-25), its PR to `main` a draft. The user asked for a design, for fun, so **whether it ever
+goes to her phone is the user's to say**: merging publishes it. It changes only how things are
+drawn: no rule, no text, no save (still v61). Read `docs/art_style.md` from the top, then
+`sprites/paper.ts`, `sprites/paperGround.ts`, `render/stage.ts` and `hud/paperStyles.ts`. Not yet
+measured on a real phone: `?perf` is the first thing to look at there. It has no `CHANGES` card,
+which a release would need.
+
+**1.8, a small Christmas update, is on her phone** (decision 391, PR #246, merged 2026-12-25, save
+v60 → v61). Mentions of Wes further down this file are the history of how the mystery was built; he
+isn't in the code.
 
 ## If you are starting cold after a long gap
 

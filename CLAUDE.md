@@ -4,7 +4,7 @@ This file gives guidance to Claude Code (claude.ai/code) when working in this re
 
 ## Project
 
-**McFrancisVille** is a cozy, spooky-cute pixel-art life sim for the phone, made as a gift for the
+**McFrancisVille** is a cozy, spooky-cute life sim, cut from paper, for the phone, made as a gift for the
 user's wife. It is Animal Crossing and Stardew Valley by way of The Nightmare Before Christmas: dress
 up, decorate a house, farm, befriend monster neighbours, and collect critters, pets, furniture and
 clothes. **Cozy and relaxing is the brief**: nothing punishes, expires or is lost (decision 11).
@@ -14,9 +14,10 @@ It is a static site (TypeScript + Vite, Canvas 2D, and a backend, a tiny one: `a
 in `localStorage`, and go up sealed to the cloud save beside it (`src/persistence/cloud.ts`; the
 store is the user's to link, README's "Cloud save").
 
-**1.8 is a small Christmas update** (decision 391, branch `release-1.8`, save v60 → v61): presents
-under the square's tree, cocoa on Christmas evening, and Wes gone from the game. It has no plan
-document, and it goes to her phone only when the user merges its PR.
+**1.8 is a small Christmas update** (decision 391, PR #246, save v60 → v61): presents under the
+square's tree, cocoa on Christmas evening, and Wes gone from the game. **1.8 is on her phone**
+(2026-12-25). **A new look for the whole game, "Paper lantern", is a draft PR** (decision 392,
+`claude/paper-lantern`): cut paper lit like a lantern, drawing only, the user's to release or not.
 **There is no plan now: the last was `docs/v1.7_plan.md`** (settled 2026-10-26, decision 387,
 complete with its release, decision 390), the evening of the last day, from `v1.7-dev`: the rough
 edges 1.6's review logged, the wishing well and leaf piles, and the `1.7` card, the last update
@@ -164,8 +165,16 @@ what each owns, and where it hurts. Update it when a seam moves.
   tests fake it. Anything that happens over time is derived from a stored timestamp and the 5am
   day key when it is read, never ticked while the game is closed.
 - **Sprites are pixel grids in TypeScript**, recoloured by palette swap and baked to cached canvases
-  (decision 2). No image files, except the generated icons.
-- **Pixels are whole device pixels.** `src/render/pixelScale.ts` fits the canvas at an integer scale
+  (decision 2), and shown **cut out of paper** (decision 392): `cutPaper` (`src/sprites/paper.ts`)
+  turns a bake into smooth layered sheets the first time it's drawn that fine, within a frame's
+  budget (`beginFrame`). No image files, except the generated icons and two bundled fonts
+  (`public/fonts`).
+- **The canvas is a stage** (`src/render/stage.ts`, decision 392): everything in `render/` reads and
+  draws in world pixels, and `stageOf` lays it on a canvas `resOf` (2 or 3) times finer. Make any
+  canvas that sprites are drawn on with `stageOf` or `layerLike`, a HUD picture with `paintPicture`
+  or `paintSprite`, and read real pixels (`getImageData`) through `resOf` or `canvasBehind`. A small
+  `fillRect` lands as a snip (`snips.ts`). The outdoor ground is painted by `src/sprites/paperGround.ts`.
+- **World pixels are whole device pixels.** `src/render/pixelScale.ts` fits the canvas at an integer scale
   of _device_ pixels, nearest 12 tiles across at Close (the default) or 16 at Far, her choice in
   Settings kept by the phone in `src/settings.ts`; a room indoors is fitted by `fitRoom` and stands
   in a drawn house (decision 290). Don't set a CSS size that isn't `fitPixelScale`'s or `fitRoom`'s.
@@ -199,9 +208,9 @@ what each owns, and where it hurts. Update it when a seam moves.
   sheet is built by `openSheet` (`src/hud/dom.ts`: a head with a `picture` beside the title and
   its `tabs`, a scrolling body with a `panel` per tab, a foot with Done last; 0.2's U2, decision
   179), and every list of her things by `collection()` (`src/hud/collection.ts`: filters, order,
-  search, "new" marks), with icons sized by `fitIcon` to a whole scale (decision 109). Every
+  search, "new" marks), with icons sized by `fitIcon` to fill their box (decision 109). Every
   mark in the chrome is one of the game's own 16-pixel glyphs (`src/sprites/ui.ts`, a `Glyph` in
-  `src/data/glyphs.ts`, shown by `glyph()` in `src/hud/glyph.ts` as an SVG of whole squares),
+  `src/data/glyphs.ts`, shown by `glyph()` in `src/hud/glyph.ts` as an SVG of cut sheets),
   never an emoji (V1's L5, decision 295; `tests/hud/noEmoji.test.ts`). A thing tapped in her bag is told
   by `itemCard` (`src/hud/itemCard.ts`) in the sheet's foot, in the bag and at the shop's Sell tab
   alike (decision 146).

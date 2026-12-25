@@ -18,7 +18,6 @@ import {
   outlineAt,
   popAt,
   ringAt,
-  ringPoints,
   type Resolve,
 } from '../../src/render/effects';
 import { STEP_MS } from '../../src/loop';
@@ -188,17 +187,6 @@ describe('a tap (V1, decision 283)', () => {
     still.step(STEP_MS, resolve);
     expect(still.shown()[0]!.life).toBe(STILL_RING_MS);
     expect(ringAt(0, STILL_RING_MS, true).r).toBe(ringAt(100, STILL_RING_MS, true).r);
-  });
-
-  it('draws its ring of whole pixels, round and closed', () => {
-    const points = ringPoints(8);
-    for (const p of points) {
-      expect(Math.abs(Math.hypot(p.x, p.y) - 8)).toBeLessThan(1);
-      const next = points.some(
-        (q) => q !== p && Math.abs(q.x - p.x) <= 1 && Math.abs(q.y - p.y) <= 1,
-      );
-      expect(next).toBe(true);
-    }
   });
 
   it('brackets what she tapped for a beat, closing in on it, then fading', () => {

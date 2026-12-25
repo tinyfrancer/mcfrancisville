@@ -141,6 +141,7 @@ export class Ground {
   private readonly painted = new Set<number>();
   /** The chunk being painted fine, a few rows a frame. */
   private painting: { index: number; steps: ReturnType<typeof paintSteps> } | null = null;
+  private done = false;
   /** That chunk's paint once it's done, for the chunk to be baked from; null bakes a draft. */
   private fine: PaintedGround | null = null;
   /** The tone at each corner of the lawn (V1's L2), from where the trees, doors and gates stand. */
@@ -182,6 +183,11 @@ export class Ground {
     this.paintOn(cam, view);
   }
 
+  /** Whether everything in and near the last view drawn is painted fine, with nothing left to do. */
+  get settled(): boolean {
+    return this.done;
+  }
+
   /** Spends a little of this frame painting the next chunk that wants it, if any does. */
   private paintOn(cam: Point, view: Size): void {
     const { grid } = this.chunks;
@@ -191,6 +197,7 @@ export class Ground {
       const wanted = (i: number) => !this.painted.has(i);
       const index =
         chunksInView(grid, cam, view).find(wanted) ?? chunksInView(grid, past, wide).find(wanted);
+      this.done = index === undefined;
       if (index === undefined) return;
       this.painting = { index, steps: paintSteps(this.plan(), chunkRect(grid, index), FINE) };
     }

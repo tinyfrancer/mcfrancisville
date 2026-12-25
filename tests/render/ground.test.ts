@@ -72,14 +72,21 @@ describe('the ground through the seasons', () => {
     expect(ground.memory.chunks).toBe(baked);
   });
 
-  it('bakes a chunk once a season, never a frame', () => {
+  it('paints a chunk once a season, a draft and then the fine one, and then never again', () => {
     const ground = new Ground(parseMap(TOWN), CLUTTER.town);
     ground.look('spring');
     const made = vi.mocked(HTMLCanvasElement.prototype.getContext).mock.calls.length;
     ground.draw(stubContext(), { x: 0, y: 0 }, view);
     const afterFirst = vi.mocked(HTMLCanvasElement.prototype.getContext).mock.calls.length;
     expect(afterFirst).toBeGreaterThan(made);
+    // The fine painting is done a little a frame, over the frames that follow.
+    const contexts = () => vi.mocked(HTMLCanvasElement.prototype.getContext).mock.calls.length;
+    for (let i = 0; i < 2000 && !ground.settled; i++)
+      ground.draw(stubContext(), { x: 0, y: 0 }, view);
+    expect(ground.settled).toBe(true);
+    const settled = contexts();
+    expect(settled).toBeGreaterThan(afterFirst);
     for (let i = 0; i < 5; i++) ground.draw(stubContext(), { x: 0, y: 0 }, view);
-    expect(vi.mocked(HTMLCanvasElement.prototype.getContext).mock.calls.length).toBe(afterFirst);
-  });
+    expect(contexts()).toBe(settled);
+  }, 20_000);
 });

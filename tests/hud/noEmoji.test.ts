@@ -81,12 +81,16 @@ describe('the glyphs', () => {
     }
   });
 
-  it('come out as an SVG of whole squares, centred in sixteen', () => {
+  it('come out as an SVG of cut sheets, centred in sixteen', () => {
     const svg = svgOf({ rows: ['ab', 'a.'] }, { a: '#112233', b: '#445566', '.': null }, 4);
     expect(svg).toContain('viewBox="0 0 4 4"');
-    expect(svg).toContain('shape-rendering="crispEdges"');
-    expect(svg).toContain('<path fill="#112233" d="M1 1h1v1h-1zM1 2h1v1h-1z"/>');
-    expect(svg).toContain('<path fill="#445566" d="M2 1h1v1h-1z"/>');
+    // The rim's sheet first, under everything, then what lies on it: one closed curve each.
+    const sheets = [...svg.matchAll(/<path fill="(#\w+)" d="(M[^"]+z)"\/>/g)];
+    expect(sheets.map((m) => m[1])).toEqual(['#112233', '#445566']);
+    expect(sheets[1]![2]!.match(/M/g)).toHaveLength(1);
+    // A hole is a loop of its own, and a line one pixel wide is still there.
+    const ring = svgOf({ rows: ['aaaa', 'a..a', 'a..a', 'aaaa'] }, { a: '#112233', '.': null }, 4);
+    expect(ring.match(/M/g)).toHaveLength(2);
     expect(glyphUrl('heart')).toMatch(/^data:image\/svg\+xml,/);
     expect(glyphUrl({ item: 'pumpkin' })).toBe(glyphUrl({ item: 'pumpkin' }));
   });

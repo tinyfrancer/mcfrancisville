@@ -391,11 +391,14 @@ simulation: an eased focus trailing her, turned into a whole-pixel lead of her d
 camera. The lead changes one pixel at a time, and only on a step where that can't move the ground
 back the way it came, so while the camera keeps pace she and the ground move by exactly the same
 pixels (decision 85). It cuts rather than eases when she jumps more than three tiles (a door). Sprites are pixel grids baked to cached canvases by palette swap
-(decision 2); `render/ground.ts` bakes the ground in 8×8-tile chunks (`render/chunks.ts`, decision
-138), each the first time the camera reaches it, each tile grass with its ground laid over it by
-neighbour mask (`sprites/terrain.ts`, decision 93; the square's paving, laid on the world's grid,
-also by which neighbours are its own kind, `ownMask`, decision 350), and a frame copies only the chunks under the
-view; the day the pond freezes or thaws only the chunks it touches are baked again, and a view
+(decision 2) and cut from paper as they're drawn (decision 392): `main.ts`'s canvas is a stage
+(`render/stage.ts`), as wide and high as the fit says in world pixels, over the real canvas, which
+is `resFor(scale)` times finer; its context draws a baked sprite as `cutOf` it, kept per sprite,
+and `beginFrame` gives each frame 14 ms to cut new ones. `render/ground.ts` paints the ground in 8×8-tile chunks
+(`render/chunks.ts`, decision 138) with `paintGround` (`sprites/paperGround.ts`): a draft at one
+pixel to a pixel the first time the camera reaches a chunk, then the fine one a few rows a frame, at most forty kept, and
+a frame copies only the chunks under the view (the tiles' own grids, `sprites/terrain.ts`, still
+draw the places whole for `npm run sprite`); the day the pond freezes or thaws only the chunks it touches are baked again, and a view
 she has left `rest`s, letting its chunks go until she's back; `render/lighting.ts` multiplies the
 hour's light over each frame. The canvas is fitted at the whole number of device pixels that
 shows nearest `TILES_ACROSS[closeness]` tiles across the short side, 12 at Close (the default) and
