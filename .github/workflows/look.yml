@@ -3,6 +3,7 @@ name: Look (temporary, removed before this is done)
 on:
   push:
     branches: [claude/paper-lantern]
+    paths-ignore: ['.github/**', 'docs/**']
 
 permissions:
   contents: write
