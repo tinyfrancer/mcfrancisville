@@ -563,7 +563,8 @@ async function presents() {
     'walking up to the heap opens the first present',
   );
   if (!open) return;
-  await framed('.hud-presents-sheet', { picture: true });
+  // The present itself is the picture, large in the sheet's body, so the title has none.
+  await framed('.hud-presents-sheet');
   await page.screenshot({ path: '.smoke/presents-wrapped.png' });
   const unwrap = '.hud-presents-sheet button:text-is("Unwrap it")';
   const next = '.hud-presents-sheet button:text-is("Open the next")';

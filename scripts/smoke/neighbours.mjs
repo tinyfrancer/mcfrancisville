@@ -129,11 +129,10 @@ async function neighbours() {
   await reloadGame();
   const kept = await page.evaluate(() => ({
     points: window.world.friends.of('maude').points,
-    // October's story chapters come as the days do, so they're left out of the count, and so
-    // are Cody's letters, all in her mailbox from her first day (V1's P5).
-    mail: window.world.mailbox
-      .view()
-      .filter((l) => !l.id.startsWith('story:') && !l.id.startsWith('cody:')).length,
+    // October's story chapters and the holidays' letters come as the real days do, so they're
+    // left out of the count, and so are Cody's letters, all in her mailbox from her first day
+    // (V1's P5).
+    mail: window.world.mailbox.view().filter((l) => !/^(story|holiday|cody):/.test(l.id)).length,
   }));
   check(
     'friendships and letters are still there after a reload',
