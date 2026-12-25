@@ -1,4 +1,4 @@
-import { PAGE, PAPER } from '../sprites/palette';
+import { PAGE, PAPER, TITLE_PAPER } from '../sprites/palette';
 import { svgUrl } from '../sprites/svg';
 import { THEME as T } from '../ui/theme';
 
@@ -119,6 +119,31 @@ export const COUNTRY = svg(
     '</g>',
 );
 
+/** The night his words are written on: the title's sky in torn sheets, a few stars, and hills. */
+export const NIGHT = (() => {
+  const sheet = (y: number, swell: number, fill: string) =>
+    `<path fill="${PAGE.shade}" fill-opacity=".22" d="M0 ${y - 4}q50 ${-swell} 100 0t100 0t100 0t100 0V844H0z"/>` +
+    `<path fill="${fill}" d="M0 ${y}q50 ${-swell} 100 0t100 0t100 0t100 0V844H0z"/>`;
+  const { sky, hills, moon } = TITLE_PAPER;
+  const stars = Array.from({ length: 34 }, (_, i) => {
+    const x = (i * 137 + 23) % 392;
+    const y = (i * 89 + ((i * i) % 13) * 11) % 560;
+    const r = i % 6 === 0 ? 5 : i % 3 === 0 ? 3 : 1.6;
+    return `M${x} ${y - r}q0 ${r} ${r} ${r}q${-r} 0 ${-r} ${r}q0 ${-r} ${-r} ${-r}q${r} 0 ${r} ${-r}z`;
+  }).join('');
+  return `url("${svgUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 844" preserveAspectRatio="xMidYMax slice">` +
+      `<rect width="400" height="844" fill="${sky[0]}"/>` +
+      sheet(150, 14, sky[1]) +
+      sheet(330, 18, sky[2]) +
+      sheet(560, 22, sky[3]) +
+      `<path fill="${moon}" fill-opacity=".85" d="${stars}"/>` +
+      sheet(700, 26, hills[1]) +
+      sheet(764, 30, hills[2]) +
+      '</svg>',
+  )}")`;
+})();
+
 /** Corners cut by hand: no two quite the same. */
 export const cut = (r: number) =>
   `${r}px ${Math.round(r * 0.8)}px ${Math.round(r * 1.1)}px ${Math.round(r * 0.75)}px / ` +
@@ -171,7 +196,7 @@ ${face('Andika', 'andika-latin-700-normal.woff2', 700, 'size-adjust: 94%;')}
   filter: drop-shadow(0 -2px 2px ${T.shadow});
   pointer-events: none;
 }
-.hud-backdrop, .hud-backdrop-leaving, .hud-sheet, .hud-title, .hud-dedication, .hud-fade, .hud-flash, .hud-card, .hud-camera-layer { z-index: 2; }
+.hud-backdrop, .hud-backdrop-leaving, .hud-sheet, .hud-title, .hud-dedication, .hud-fade, .hud-flash, .hud-card { z-index: 2; }
 .hud-sheet::before {
   content: '';
   position: absolute;

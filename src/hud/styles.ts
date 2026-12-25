@@ -7,7 +7,7 @@ import { TODAY_CSS } from './todayStyles';
 import { FAIR_CSS } from './fairStyles';
 import { CLOUD_CSS } from './cloudStyles';
 import { CAMERA_CSS } from './cameraStyles';
-import { COUNTRY, cut, GRAINED, HOLE, laid, PAPER_CSS } from './paperStyles';
+import { COUNTRY, cut, GRAINED, HOLE, laid, NIGHT, PAPER_CSS } from './paperStyles';
 
 const CSS = `
 ${PAPER_CSS}
@@ -1078,7 +1078,7 @@ ${CAMERA_CSS}
 .hud-title-festival small { display: block; font: 400 15px ${T.font}; color: ${T.onDark}; }
 /* Down in the grass along the foot, under her thumb; the words keep to the sky. */
 .hud .hud-title-begin { min-width: 220px; min-height: 54px; margin-top: auto; font-size: 24px; }
-.hud-dedication { gap: 20px; }
+.hud-dedication { gap: 20px; background: ${NIGHT} 50% 100% / cover; }
 .hud-dedication-line {
   margin: 0;
   max-width: 18ch;

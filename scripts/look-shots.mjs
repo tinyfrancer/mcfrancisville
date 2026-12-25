@@ -83,6 +83,11 @@ async function shot(
 }
 await shot('title', { title: true });
 await shot('title-wide', { title: true, wide: true });
+await shot('dedication', {
+  title: true,
+  store: { 'mcfrancisville:dedicationSeen': '' },
+  act: ['.hud-title-begin'],
+});
 await shot('town');
 await shot('town-night', { hour: 21 });
 await shot('town-snow', { hour: 17, day: '2026-12-27' });

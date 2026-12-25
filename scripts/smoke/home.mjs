@@ -637,8 +637,7 @@ async function windows() {
       // Her arched window's left pane, a little under the top of its arch.
       const x = tx * 32 + 9 - window.view.cameraOrigin().x;
       const y = 20 + 12 - window.view.cameraOrigin().y;
-      const el = /** @type {HTMLCanvasElement} */ (document.getElementById('game'));
-      const data = el.getContext('2d')?.getImageData(x, y, 4, 3).data ?? [];
+      const data = window.view.seen(x, y, 4, 3);
       // The middle pixel by brightness, so a star or the glint doesn't count.
       const px = [];
       for (let i = 0; i < data.length; i += 4) {
@@ -905,8 +904,7 @@ async function attic() {
     // The window's lower-left pane, below the stars and the moon and above the hills.
     const x = Math.floor(at.width / 2) * 32 + 8 - window.view.cameraOrigin().x;
     const y = 84 - 17 - 2 - window.view.cameraOrigin().y;
-    const el = /** @type {HTMLCanvasElement} */ (document.getElementById('game'));
-    const data = el.getContext('2d')?.getImageData(x, y, 4, 3).data ?? [];
+    const data = window.view.seen(x, y, 4, 3);
     const px = [];
     for (let i = 0; i < data.length; i += 4) {
       const [r = 0, g = 0, b = 0] = [data[i], data[i + 1], data[i + 2]];

@@ -350,18 +350,16 @@ async function booAcres() {
 
 /**
  * A strip of a tile as the game's canvas last drew it, `from` to `to` pixels down from its top: the
- * canvas is in world pixels, from the camera's origin.
+ * view's pixels are the world's, from the camera's origin.
  * @param {{ tx: number, ty: number }} tile @param {number} from @param {number} to
  */
 async function tileStrip(tile, from, to) {
   return page.evaluate(
     ({ tile, from, to, T }) => {
       const cam = window.view.cameraOrigin();
-      const canvas = /** @type {HTMLCanvasElement} */ (document.querySelector('#game'));
       const x = tile.tx * T - cam.x;
       const y = tile.ty * T + from - cam.y;
-      const data = canvas.getContext('2d')?.getImageData(x, y, T, to - from).data ?? [];
-      return [...data];
+      return window.view.seen(x, y, T, to - from);
     },
     { tile, from, to, T: TILE },
   );

@@ -41,7 +41,14 @@ jobs:
   shots:
     runs-on: ubuntu-latest
     strategy:
-      matrix: { what: [look, smoke] }
+      fail-fast: false
+      matrix:
+        include:
+          - { what: look }
+          - { what: smoke1, areas: 'town look hud feel sound' }
+          - { what: smoke2, areas: 'cloud projects farm shops' }
+          - { what: smoke3, areas: 'home neighbours critters' }
+          - { what: smoke4, areas: 'firstDay pets fair places seasons gallery' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -54,8 +61,8 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://localhost:5173 >/dev/null && break; sleep 1; done
       - if: matrix.what == 'look'
         run: node scripts/look-shots.mjs > .smoke/shots.txt 2>&1 || true
-      - if: matrix.what == 'smoke'
-        run: npm run smoke > .smoke/smoke.txt 2>&1 || true
+      - if: matrix.what != 'look'
+        run: for a in ${{ matrix.areas }}; do echo "== $a" >> .smoke/smoke.txt; npm run smoke -- $a >> .smoke/smoke.txt 2>&1 || true; done
       - run: |
           sudo apt-get install -y imagemagick > /dev/null 2>&1 || true
           find .smoke -name '*.png' | xargs -P 4 -I{} sh -c 'convert "{}" -resize ${{ matrix.what == 'look' && '100%' || '50%' }} -quality 86 "{}.jpg" && rm "{}"'
