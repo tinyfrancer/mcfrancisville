@@ -10530,8 +10530,8 @@ tree a few days after Christmas (a week away from her phone would lose it).
 
 **Context:** the user asked, for fun, for a complete graphic overhaul, designed from how the game
 plays. What the look got wrong, played on a phone at different hours: the town is charming in the
-middle of a day, but she mostly visits for a few minutes of an evening, and that's where it was
-weakest. Golden hour on snow went brown, night was dark blue on dark blue with dithered rings round the lamps, and
+middle of a day, but it keeps real time, so an evening's visit is a night-time one, and that's
+where it was weakest. Golden hour on snow went brown, night was dark blue on dark blue with dithered rings round the lamps, and
 every sheet was the same near-black panel with a purple edge, so a cosy town had the menus of a
 settings screen. The strongest thing in it was a lit window.
 
@@ -10553,7 +10553,8 @@ from inside like a lantern.** `docs/art_style.md`'s "Cut paper", "The ground is 
 
 **Costs, and how they're held:** cutting takes a few milliseconds a sprite, so a frame spends at most
 14 on it and shows the plain bake until a sprite's turn comes; the fine ground is kept for at most
-forty chunks. The fonts add 100 KB and the launch screens about 1.5 MB to what's kept offline.
+forty chunks. The stage is a lot of pixels for an old phone, so where frame after frame comes late
+(under 25 a second) it's drawn two to a world pixel from then on (`render/pace.ts`). The fonts add 100 KB and the launch screens about 1.5 MB to what's kept offline.
 
 **Rejected:** painting every sprite again by hand at a higher resolution (hundreds of them, and every
 palette swap lost); smoothing the canvas with a filter (blurred pixels, not a look); a dark HUD in

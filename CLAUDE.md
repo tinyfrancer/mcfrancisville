@@ -172,7 +172,8 @@ what each owns, and where it hurts. Update it when a seam moves.
 - **The canvas is a stage** (`src/render/stage.ts`, decision 392): everything in `render/` reads and
   draws in world pixels, and `stageOf` lays it on a canvas `resOf` (2 or 3) times finer. Make any
   canvas that sprites are drawn on with `stageOf` or `layerLike`, a HUD picture with `paintPicture`
-  or `paintSprite`, and read real pixels (`getImageData`) through `resOf` or `canvasBehind`. A small
+  or `paintSprite`, and read real pixels (`getImageData`) through `resOf` or `canvasBehind` (the
+  smoke check through `view.size()` and `view.seen()`). A small
   `fillRect` lands as a snip (`snips.ts`). The outdoor ground is painted by `src/sprites/paperGround.ts`.
 - **World pixels are whole device pixels.** `src/render/pixelScale.ts` fits the canvas at an integer scale
   of _device_ pixels, nearest 12 tiles across at Close (the default) or 16 at Far, her choice in
