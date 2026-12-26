@@ -289,6 +289,14 @@ ${PAPER_CSS}
   box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), 0 3px 0 ${T.accentShade}, 0 5px 8px ${T.shadow};
 }
 .hud .hud-primary:active { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), 0 1px 0 ${T.accentShade}; }
+/* Not yet: a plain tag, dimmed, since dark words on a dimmed pumpkin can't be read. */
+.hud .hud-primary:disabled {
+  background: ${T.button};
+  color: ${T.onDark};
+  opacity: 0.6;
+  box-shadow: ${laid(1)};
+}
+.hud ::placeholder { color: ${T.muted}; opacity: 0.8; }
 .hud-round[data-new]::after {
   content: '';
   position: absolute;
@@ -342,6 +350,8 @@ ${PAPER_CSS}
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  /* A little light behind it: half of what's in town is as dark as the page. */
+  background: radial-gradient(circle at 50% 55%, ${T.nookLit}99, transparent 68%);
 }
 .hud-new {
   display: inline-block;
@@ -416,7 +426,7 @@ ${PAPER_CSS}
 .hud-how-many .hud-chip { width: ${T.touchMin}px; padding: 0; font-size: 20px; }
 .hud-how-many-n { min-width: 2.4em; text-align: center; font: 600 21px ${T.display}; color: ${T.text}; }
 .hud-colours { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.hud-colours small { color: ${T.muted}; font-size: 14px; }
+.hud-colours small { color: ${T.accent}; font: 700 19px/1.25 ${T.display}; }
 .hud-colours p { margin: 2px 0 0 !important; font-size: 15px !important; }
 .hud-colours .hud-choices { margin: 4px 0 0; }
 .hud-badge { position: absolute; top: 1px; right: 1px; line-height: 0; pointer-events: none; }
@@ -484,7 +494,7 @@ ${PAPER_CSS}
   border-radius: ${cut(T.radius)};
   box-shadow: ${laid(1)};
 }
-.hud-notice-done { opacity: 0.6; }
+.hud-notice-done { opacity: 0.75; }
 .hud-notice-top { display: flex; gap: 10px; align-items: flex-start; }
 .hud-notice-top p { margin: 0; display: flex; flex-direction: column; gap: 4px; }
 .hud-notice-top small { color: ${T.muted}; }
@@ -494,7 +504,11 @@ ${PAPER_CSS}
 .hud-notice-wanted .hud-notice-for { color: ${T.accent}; font-weight: 800; }
 .hud-notice-foot { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .hud-notice-foot small { flex: 1; color: ${T.muted}; }
-.hud-notice-icon { width: 32px; height: 32px; }
+.hud-notice-icon {
+  width: 32px;
+  height: 32px;
+  background: radial-gradient(circle, ${T.nookLit}99, transparent 70%);
+}
 .hud-cal-today p, .hud-cal-soon p { margin: 6px 0; }
 .hud-cal-quiet { color: ${T.muted}; }
 .hud-cal-event { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; }
