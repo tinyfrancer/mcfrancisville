@@ -462,8 +462,9 @@ ${PAPER_CSS}
   font-size: 17px !important;
 }
 .hud-today-on { font-size: 16px; }
-/* A bat is as dark as the chip it's on, so what's on is lit from behind. */
-.hud-today-on .hud-glyph { filter: drop-shadow(0 0 1px ${T.glow}) drop-shadow(0 0 2px ${T.glow}); }
+/* A bat is as dark as the page, so what's on the calendar is lit from behind. */
+:is(.hud-today-on, .hud-cal-icon, .hud-cal-key, .hud-cal-day) .hud-glyph {
+  filter: drop-shadow(0 0 1px ${T.glow}) drop-shadow(0 0 2px ${T.glow}); }
 .hud-today-left { font-size: 15px; color: ${T.accent}; }
 /*
  * What her meals are doing (0.3's A4): a dish's picture a chip, and under the last "till evening",
@@ -534,6 +535,7 @@ ${PAPER_CSS}
   justify-content: center;
   gap: 1px;
   font-size: 17px;
+  line-height: 1.05;
   border-radius: 8px 6px 9px 7px;
   box-shadow: none;
   background: ${T.card};
@@ -541,6 +543,8 @@ ${PAPER_CSS}
 .hud .hud-cal-day.hud-cal-now { background: ${T.glow}; }
 .hud .hud-cal-day.hud-cal-picked { border-color: ${T.accentButton}; }
 .hud .hud-cal-day { position: relative; }
+/* The number and its mark sit clear of the band below them. */
+.hud .hud-cal-day.hud-cal-span { min-height: 48px; padding-bottom: 8px !important; }
 /* A festival is one band along the foot of its days, carried across the gaps between them. */
 .hud .hud-cal-day.hud-cal-span::after {
   content: '';
