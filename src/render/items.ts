@@ -11,6 +11,7 @@ import { paintedRod } from './scene';
 import type { Palette, SpriteSource } from '../sprites/sprite';
 import type { ConstellationId, ItemId, ToolId } from '../types/ids';
 import { constellationMark } from '../sprites/stars';
+import { paintSprite } from './stage';
 
 /** How many world pixels a pixel of an icon is, where the world draws one (a snack, a bubble). */
 export const ICON_SCALE = TILE_SIZE / ICON_SIZE;
@@ -58,10 +59,5 @@ export function drawRodIcon(canvas: HTMLCanvasElement, colour: RodColourId): voi
 
 function drawIcon(canvas: HTMLCanvasElement, key: string, art: ItemArt): void {
   const sprite = bake(key, art.source, art.palette);
-  canvas.width = sprite.width;
-  canvas.height = sprite.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(sprite, 0, 0);
+  paintSprite(canvas, sprite);
 }

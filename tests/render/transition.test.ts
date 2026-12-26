@@ -6,7 +6,7 @@ import {
   LANDING_MS,
   WASH_COLOUR,
   WASH_MS,
-  irisRows,
+  irisHoles,
   passageMs,
   swoopAt,
   Transitions,
@@ -27,29 +27,17 @@ function stepFor(t: Transitions, ms: number): void {
 }
 
 describe('the iris', () => {
-  it('is a circle of whole pixels round her: open inside, dark outside', () => {
-    const at = { x: 100, y: 100 };
-    const rows = irisRows(at, 40, 300, 300);
-    expect(rows).toHaveLength(300);
-    // Outside its height, the whole row is dark.
-    expect(rows[50]).toEqual({ left: 0, right: 0 });
-    expect(rows[150]).toEqual({ left: 0, right: 0 });
-    // Through its middle, as wide as it is round.
-    const middle = rows[100]!;
-    expect(middle.right - middle.left).toBeGreaterThanOrEqual(78);
-    expect(middle.right - middle.left).toBeLessThanOrEqual(81);
-    // Narrower toward its top, and every edge on a whole pixel.
-    const near = rows[64]!;
-    expect(near.right - near.left).toBeLessThan(middle.right - middle.left);
-    for (const r of rows) {
-      expect(Number.isInteger(r.left) && Number.isInteger(r.right)).toBe(true);
-    }
+  it('is a stack of sheets, each cut wider than the one behind it, down to a hole round her', () => {
+    const holes = irisHoles(120);
+    expect(holes.length).toBeGreaterThan(2);
+    expect(holes[0]!.r).toBe(120);
+    for (let i = 1; i < holes.length; i++) expect(holes[i]!.r).toBeGreaterThan(holes[i - 1]!.r);
+    expect(new Set(holes.map((h) => h.colour)).size).toBe(holes.length);
   });
 
-  it('shut, it is all dark; wide open, nothing is', () => {
-    expect(irisRows({ x: 50, y: 50 }, 0, 100, 100).every((r) => r.right === 0)).toBe(true);
-    const open = irisRows({ x: 50, y: 50 }, 1000, 100, 100);
-    expect(open.every((r) => r.left === 0 && r.right === 100)).toBe(true);
+  it('shut, every sheet of it is shut', () => {
+    expect(irisHoles(0).every((h) => h.r === 0)).toBe(true);
+    expect(irisHoles(-3).every((h) => h.r === 0)).toBe(true);
   });
 
   it('takes about 400 ms through a door, and the broom flies first', () => {

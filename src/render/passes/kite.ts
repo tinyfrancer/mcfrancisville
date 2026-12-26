@@ -9,6 +9,7 @@ import type { MapZone } from '../../world/zones/MapZone';
 import type { Point } from '../camera';
 import type { Drawable } from '../scene';
 import type { Pass } from './pass';
+import { thread } from '../snips';
 
 /*
  * Her kite up in the sky (1.6's X6, decision 385): climbing from her hand as it goes up, then
@@ -51,15 +52,17 @@ export function kiteAt(
   };
 }
 
-/** A pixel at a time along a sagging line from `a` to `b`. */
+/** A thread sagging from `a` to `b`, in the colour set to fill with. */
 function drawString(ctx: CanvasRenderingContext2D, a: Point, b: Point, sag: number): void {
   const steps = Math.max(8, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y)));
-  for (let i = 0; i <= steps; i++) {
+  const points = Array.from({ length: steps + 1 }, (_, i) => {
     const t = i / steps;
-    const x = a.x + (b.x - a.x) * t;
-    const y = a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * sag;
-    ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
-  }
+    return {
+      x: a.x + (b.x - a.x) * t + 0.5,
+      y: a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * sag + 0.5,
+    };
+  });
+  thread(ctx, points, String(ctx.fillStyle), 0.8);
 }
 
 /** Its tail streaming out downwind and down from the knot, a bow at a time, rippling. */
@@ -81,8 +84,14 @@ function drawTail(
     ctx.fillStyle = tie;
     drawString(ctx, last, at, 0);
     ctx.fillStyle = bow;
-    ctx.fillRect(at.x - 2, at.y - 1, 2, 2);
-    ctx.fillRect(at.x + 1, at.y - 1, 2, 2);
+    // Two snipped triangles meeting at the knot.
+    for (const out of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(at.x + 0.5, at.y);
+      ctx.lineTo(at.x + 0.5 + out * 3.4, at.y - 2);
+      ctx.lineTo(at.x + 0.5 + out * 3.4, at.y + 2);
+      ctx.fill();
+    }
     ctx.fillStyle = tie;
     ctx.fillRect(at.x, at.y - 1, 1, 2);
     last = at;

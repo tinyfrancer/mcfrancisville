@@ -7,7 +7,7 @@ import {
   type TitleApi,
 } from '../../src/hud/TitleScreen';
 
-const api: TitleApi = { art: () => {}, dedication: DEDICATION, festival: () => null };
+const api: TitleApi = { art: () => 1, dedication: DEDICATION, festival: () => null };
 
 function click(hud: HTMLElement, selector: string) {
   (hud.querySelector(selector) as HTMLElement).click();

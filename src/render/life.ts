@@ -9,7 +9,7 @@ import { iceSheen, tileHash } from '../sprites/terrain';
 import { tileAt, walkable, type PlacedProp, type TileMap } from '../systems/grid';
 import type { TileId } from '../types/ids';
 import type { Point } from './camera';
-import { fillPixelEllipse } from './ground';
+import { stageOf } from './stage';
 
 /**
  * The small life of a place outdoors (phase L): glints on the water, a sheen passing over the ice
@@ -123,7 +123,7 @@ export function sheenFrom(wx: number, wy: number, nowMs: number): number {
 
 /**
  * The sheen on the ice (1.1's A3): broad bands of light gliding slowly down across it on the
- * diagonal, a pixel at a time, lighting the dashes of its open face as they pass, brightest in
+ * diagonal, lighting the dashes of its open face as they pass, brightest in
  * the middle. Not in the rain, under a grey sky.
  */
 function drawSheen(ctx: CanvasRenderingContext2D, life: Life, cam: Point, nowMs: number): void {
@@ -225,13 +225,22 @@ function puff(size: number, colour: string): HTMLCanvasElement {
   const key = `${size}:${colour}`;
   let found = puffs.get(key);
   if (!found) {
-    found = document.createElement('canvas');
+    found = stageOf(document.createElement('canvas'), 2);
     found.width = size + 2;
     found.height = size + 2;
     const g = found.getContext('2d');
     if (!g) throw new Error('no 2d context');
     g.fillStyle = colour;
-    fillPixelEllipse(g, found.width / 2, found.height / 2, size, size - 2);
+    // Three snipped rounds overlapping, so it's a curl of paper smoke and not a ball.
+    for (const [dx, dy, r] of [
+      [-0.2, 0.08, 0.3],
+      [0.18, 0.12, 0.27],
+      [0.02, -0.14, 0.32],
+    ] as const) {
+      g.beginPath();
+      g.arc(found.width / 2 + dx * size, found.height / 2 + dy * size, r * size, 0, Math.PI * 2);
+      g.fill();
+    }
     puffs.set(key, found);
   }
   return found;

@@ -34,6 +34,7 @@ import {
   type SceneView,
   type Tapped,
 } from './scene';
+import { layerLike } from './stage';
 import {
   butterfliesPass,
   flyersPass,
@@ -198,7 +199,7 @@ export class OutdoorView implements SceneView {
   private groundShown = 'false:0:0';
   private readonly lighting = new Lighting();
   /** The lit parts of the frame, drawn over the night once they've been covered by what's in front. */
-  private readonly glowLayer = document.createElement('canvas');
+  private readonly glowLayer: HTMLCanvasElement;
   private readonly hour: number | null;
   private readonly weatherShown: Weather | null;
   private camera: Point = { x: 0, y: 0 };
@@ -226,6 +227,7 @@ export class OutdoorView implements SceneView {
     this.zone = zone;
     this.town = zone.id === 'town';
     this.canvas = canvas;
+    this.glowLayer = layerLike(canvas);
     this.hour = options.hour ?? null;
     this.weatherShown = options.weather ?? null;
     const ctx = canvas.getContext('2d');
@@ -496,7 +498,8 @@ export class OutdoorView implements SceneView {
 
   /**
    * How many pixels the ground drawn from its chunks differs from the same ground baked whole,
-   * as it is today: none, or there's a seam. For the smoke check only.
+   * as it is today, by more than a shadow's soft edge rounds: none, or there's a seam. For the smoke
+   * check only.
    */
   groundSeams(): number {
     const { map } = this.zone;
@@ -510,13 +513,9 @@ export class OutdoorView implements SceneView {
     const pb = b.getContext('2d')!.getImageData(0, 0, b.width, b.height).data;
     let differ = 0;
     for (let i = 0; i < pa.length; i += 4) {
-      if (
-        pa[i] !== pb[i] ||
-        pa[i + 1] !== pb[i + 1] ||
-        pa[i + 2] !== pb[i + 2] ||
-        pa[i + 3] !== pb[i + 3]
-      )
-        differ++;
+      let most = 0;
+      for (let c = 0; c < 4; c++) most = Math.max(most, Math.abs(pa[i + c]! - pb[i + c]!));
+      if (most > 2) differ++;
     }
     return differ;
   }

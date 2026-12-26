@@ -168,7 +168,10 @@ export async function tapTile(tx, ty) {
  * once it has been read, so it may be gone by the time the tap comes; then there's nothing to do.
  */
 export async function tapToastAway() {
-  const toast = await page.locator('.hud-toast-shown').boundingBox();
+  // Read as it stands: a locator's box would wait half a minute for a toast that has gone.
+  const toast = await page.evaluate(
+    () => document.querySelector('.hud-toast-shown')?.getBoundingClientRect().toJSON() ?? null,
+  );
   if (toast) await page.touchscreen.tap(toast.x + toast.width / 2, toast.y + toast.height / 2);
   await page.evaluate(() => window.view.step(40, 2));
 }

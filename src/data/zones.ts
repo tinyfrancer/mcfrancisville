@@ -104,7 +104,7 @@ export const ZONES: Record<ZoneId, ZoneRow> = {
     icon: 'lantern',
     map: LANTERN_SHORE,
     unlock: { open: true },
-    onMap: { x: 76, y: 76 },
+    onMap: { x: 78, y: 68 },
   },
   // Named after the castles they were married at (personal_touches.md, "Places"), by their own
   // names rather than the venue's.

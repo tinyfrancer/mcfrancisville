@@ -496,9 +496,20 @@ async function fishing() {
   // Her line is read off the real clock, so a bite comes in real time: wait for the middle of
   // the next one (`bestTapAt`, V1's R6a) and tap, once; a rare fish's reel is a second tap in time.
   // One missed only comes round again, so she has a few goes.
+  // Its picture is of a bite let go by, since the taking of it is longer than a bite.
+  await page.waitForFunction(() => window.world.fishing.line?.state === 'bite', null, {
+    timeout: 20_000,
+    polling: 10,
+  });
+  await page.screenshot({ path: '.smoke/fish-bite.png' });
   let landed = false;
   let taps = 0;
   const me = await playerTile();
+  // Where she'll tap is found before the bite: the finding is a few frames, and a bite is short.
+  const water = await page.evaluate((t) => window.view.tileToClient(t.tx, t.ty), {
+    tx: me.tx,
+    ty: me.ty + 2,
+  });
   for (let tries = 0; tries < 4 && !landed; tries++) {
     const wait = await page.evaluate(
       () =>
@@ -510,8 +521,7 @@ async function fishing() {
       null,
       { timeout: 20_000, polling: 10 },
     );
-    if (tries === 0) await page.screenshot({ path: '.smoke/fish-bite.png' });
-    await tapTile(me.tx, me.ty + 2);
+    await page.touchscreen.tap(water.x, water.y);
     taps++;
     await page.evaluate(() => window.view.step(16, 2));
     landed = await page.evaluate((id) => window.world.bag.count(id) > 0, first.critter);

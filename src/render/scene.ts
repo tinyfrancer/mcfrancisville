@@ -16,9 +16,10 @@ import {
   viewOf,
 } from '../sprites/doll';
 import { TIPPED_CAN } from '../sprites/actions';
-import { fillPixelEllipse, SHADOW_ALPHA } from './ground';
+import { softShadow } from './ground';
+import { star } from './snips';
 import type { Lighting, ScreenLight } from './lighting';
-import { drawBloom } from './bloom';
+import { BLOOM_REACH, drawBloom } from './bloom';
 import type { Daylight } from '../systems/clock';
 import { isTool, type Held } from '../data/tools';
 import { ITEM_ART } from '../sprites/items';
@@ -116,7 +117,9 @@ const WALK_FRAME_MS = 140;
 const FEET_BELOW_CENTRE = 14;
 
 /** She carries a little light of her own after dark, so she is never lost in it. */
-export const HER_LIGHT = { radius: 40, strength: 0.45 };
+export const HER_LIGHT = { radius: 44, strength: 0.55 };
+/** And each of her neighbours a little less, which is still enough to know them by. */
+const FOLK_LIGHT = { radius: 36, strength: 0.5 };
 
 /** Bakes the keys of a palette that light up, with every other key left clear. */
 export function glowOf(
@@ -127,7 +130,7 @@ export function glowOf(
   options: RasterOptions = {},
 ): HTMLCanvasElement {
   const unlit = Object.fromEntries(Object.keys(palette).map((k) => [k, null]));
-  return bake(key, source, { ...unlit, ...lit }, options);
+  return bake(key, source, { ...unlit, ...lit }, { ...options, shadow: false, ink: true });
 }
 
 /** Her, where she stands or mid-step, with her shadow under her. */
@@ -308,11 +311,8 @@ export function drawDrawables(
 ): void {
   for (const d of drawables) {
     if (d.shadow) {
-      ctx.globalAlpha = SHADOW_ALPHA;
-      ctx.fillStyle = PALETTE.ink;
       const { cx, cy, w, h } = d.shadow;
-      fillPixelEllipse(ctx, cx - cam.x, cy - cam.y, w, h);
-      ctx.globalAlpha = 1;
+      softShadow(ctx, cx - cam.x + 2, cy - cam.y + 1, w * 1.3, h * 1.5);
     }
     if (d.held?.behind) ctx.drawImage(d.held.sprite, d.held.x - cam.x, d.held.y - cam.y);
     if (d.alpha !== undefined) ctx.globalAlpha = d.alpha;
@@ -347,14 +347,17 @@ export function drawTarget(
   if (!target) return;
   const { x, y } = tileCentre(target);
   const r = 4 + 2 * Math.round((Math.sin(nowMs / 160) + 1) * 1.5);
-  const px = 2;
-  const cx = Math.round(x) - cam.x - px / 2;
-  const cy = Math.round(y) - cam.y - px / 2;
+  const cx = Math.round(x) - cam.x;
+  const cy = Math.round(y) - cam.y;
+  // Two stars cut from tissue, the little one laid across the big one, on a scrap of its shade.
+  ctx.globalAlpha = 0.3;
+  ctx.fillStyle = PALETTE.night;
+  star(ctx, cx + 1, cy + 1.6, r + 3);
+  ctx.globalAlpha = 1;
   ctx.fillStyle = PALETTE.candle;
-  ctx.fillRect(cx - r, cy, r * 2 + px, px);
-  ctx.fillRect(cx, cy - r, px, r * 2 + px);
+  star(ctx, cx, cy, r + 3);
   ctx.fillStyle = PALETTE.candleBright;
-  ctx.fillRect(cx, cy, px, px);
+  star(ctx, cx, cy, r * 0.75);
 }
 
 /**
@@ -390,6 +393,15 @@ export function drawLight(
     radius: HER_LIGHT.radius,
     strength: HER_LIGHT.strength * light.lamps,
   });
+  // Everyone about carries a little of the lantern's light, so a face is a face after dark.
+  for (const n of light.lamps > 0 ? world.neighbourhood.neighboursIn(world.scene) : []) {
+    lights.push({
+      x: Math.round(n.x) - cam.x,
+      y: Math.round(n.y) - cam.y - 12,
+      radius: FOLK_LIGHT.radius,
+      strength: FOLK_LIGHT.strength * light.lamps,
+    });
+  }
   lighting.apply(ctx, light, lights, soften, tint, season);
   if (light.lamps <= 0 || !drawables.some((d) => d.glow)) return;
 
@@ -400,7 +412,17 @@ export function drawLight(
   const g = layer.getContext('2d');
   if (!g) return;
   g.clearRect(0, 0, layer.width, layer.height);
+  // Where the glows so far are, for only what stands in front of one to be drawn over them.
+  const lit: Box[] = [];
   for (const d of drawables) {
+    const box = {
+      left: d.x - cam.x - BLOOM_REACH,
+      top: d.y - cam.y - BLOOM_REACH,
+      right: d.x - cam.x + d.sprite.width + BLOOM_REACH,
+      bottom: d.y - cam.y + d.sprite.height + BLOOM_REACH,
+    };
+    if (!d.glow && !lit.some((l) => meet(l, box))) continue;
+    if (d.glow) lit.push(box);
     // Something see-through rubs out only as much of the glow behind it as it covers.
     g.globalAlpha = d.alpha ?? 1;
     g.globalCompositeOperation = 'destination-out';
@@ -414,7 +436,23 @@ export function drawLight(
   }
   g.globalAlpha = 1;
   g.globalCompositeOperation = 'source-over';
+  // Laid over the frame no wider than the glows are: a frame's worth of clear is a frame's work.
+  const x = Math.max(0, Math.floor(Math.min(...lit.map((l) => l.left))));
+  const y = Math.max(0, Math.floor(Math.min(...lit.map((l) => l.top))));
+  const w = Math.min(layer.width, Math.ceil(Math.max(...lit.map((l) => l.right)))) - x;
+  const h = Math.min(layer.height, Math.ceil(Math.max(...lit.map((l) => l.bottom)))) - y;
+  if (w <= 0 || h <= 0) return;
   ctx.globalAlpha = light.lamps;
-  ctx.drawImage(layer, 0, 0);
+  ctx.drawImage(layer, x, y, w, h, x, y, w, h);
   ctx.globalAlpha = 1;
 }
+
+interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+const meet = (a: Box, b: Box) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;

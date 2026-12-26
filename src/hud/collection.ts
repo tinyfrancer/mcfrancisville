@@ -1,5 +1,5 @@
 import type { Glyph } from '../data/glyphs';
-import { el } from './dom';
+import { artSize, el } from './dom';
 import { glyph } from './glyph';
 
 /** One thing in a collection, as the collection sorts, filters and finds it. */
@@ -68,14 +68,14 @@ export const SLOT_ICON = 48;
 export const ROW_ICON = 64;
 
 /**
- * Sizes an icon drawn at 1× to the largest whole scale that fits its box, so every pixel is a
- * whole block of CSS pixels whatever size its grid is (16, 24, 32 or 64).
+ * Sizes an icon to fill its box, whatever size its grid is (16, 24, 32 or 64). It's cut from paper,
+ * so it needn't be at a whole scale as it was in pixels (decision 392).
  */
 export function fitIcon(canvas: HTMLCanvasElement, box: number): void {
-  const side = Math.max(canvas.width, canvas.height, 1);
-  const scale = Math.max(1, Math.floor(box / side));
-  canvas.style.width = `${canvas.width * scale}px`;
-  canvas.style.height = `${canvas.height * scale}px`;
+  const { width, height } = artSize(canvas);
+  const scale = box / Math.max(width, height, 1);
+  canvas.style.width = `${width * scale}px`;
+  canvas.style.height = `${height * scale}px`;
 }
 
 export interface Group {

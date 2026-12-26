@@ -113,9 +113,8 @@ async function camera() {
     bottomRow.detail,
   );
   const clamped = await page.evaluate((T) => {
-    const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('game'));
     const cam = window.view.cameraOrigin();
-    return cam.y + canvas.height <= window.world.map.height * T;
+    return cam.y + window.view.size().height <= window.world.map.height * T;
   }, TILE);
   check('the camera stops at the bottom edge of the town', clamped);
   await page.screenshot({ path: '.smoke/camera.png' });
@@ -406,10 +405,11 @@ async function closer() {
     page.evaluate(() => {
       const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('game'));
       const box = canvas.getBoundingClientRect();
+      const { width, height } = window.view.size();
       return {
-        scale: Math.round((box.width * devicePixelRatio) / canvas.width),
-        width: canvas.width,
-        height: canvas.height,
+        scale: Math.round((box.width * devicePixelRatio) / width),
+        width,
+        height,
         stored: localStorage.getItem('mcfrancisville:view'),
       };
     });

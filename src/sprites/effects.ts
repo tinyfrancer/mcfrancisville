@@ -15,7 +15,8 @@ export interface EffectArt {
   palette: Palette;
 }
 
-const EDGE = { '.': null, o: C.ink, w: C.white } as const;
+/** A bubble's rim is a shade of its own paper: its shadow is what stands it off the grass. */
+const EDGE = { '.': null, o: C.creamShade, w: C.white } as const;
 
 /**
  * The emotes she and her neighbours show that the "!" and "?" didn't cover: a heart, a note

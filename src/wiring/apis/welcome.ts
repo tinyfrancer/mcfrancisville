@@ -12,7 +12,8 @@ import type { ApiWiring, SheetApis } from './shared';
 /** The way in: the title, the mayor's notes, and Cody's list for her first day. */
 export function welcomeApis({ world }: ApiWiring): Pick<SheetApis, 'title' | 'notes' | 'firstDay'> {
   const title: TitleApi = {
-    art: (canvas) => drawTitleScene(canvas, world.wardrobe.look, dayKey(world.clock.now())),
+    art: (canvas, screen) =>
+      drawTitleScene(canvas, world.wardrobe.look, dayKey(world.clock.now()), screen),
     dedication: DEDICATION,
     festival: () => {
       const { festival } = world.calendar.today();

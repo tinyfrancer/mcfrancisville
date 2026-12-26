@@ -10525,3 +10525,45 @@ pointed at him (she'd lose pins, decision 11); an advent calendar (a day missed 
 presents under the tree at home (not every town has a tree there, and the square's is always up);
 the heap gone with the
 tree a few days after Christmas (a week away from her phone would lose it).
+
+## 392. Paper lantern: the whole look redrawn as a pop-up book (2026-12-25)
+
+**Context:** the user asked, for fun, for a complete graphic overhaul, designed from how the game
+plays. What the look got wrong, played on a phone at different hours: the town is charming in the
+middle of a day, but it keeps real time, so an evening's visit is a night-time one, and that's
+where it was weakest. Golden hour on snow went brown, night was dark blue on dark blue with dithered rings round the lamps, and
+every sheet was the same near-black panel with a purple edge, so a cosy town had the menus of a
+settings screen. The strongest thing in it was a lit window.
+
+**Decision:** one idea carried through everything: **the town is a pop-up book cut from paper, lit
+from inside like a lantern.** `docs/art_style.md`'s "Cut paper", "The ground is a stack of sheets",
+"Lantern light" and "The pages" hold the rules.
+
+- **The grids stay the art** (decision 2). Every sprite is cut at the moment it's shown
+  (`sprites/paper.ts`), so palette swaps, the wardrobe, seasons, shinies and every row in the
+  catalogue came along with nothing redrawn but the trees, and a new sprite is made as before.
+- **The game still lives in world pixels.** `render/stage.ts` stands in for the canvas: it measures
+  in the pixels it always did and is drawn two or three times finer, so no rule, camera, tap or
+  save knows. This replaces decision 86's one canvas pixel to a world pixel; the fit is still a
+  whole scale.
+- **The ground is painted, not tiled** (`sprites/paperGround.ts`): a quick draft the frame she
+  arrives, then the fine one a few rows a frame.
+- **The HUD is storybook pages** in a small theatre, with bundled open fonts. Its markup and
+  controls are as they were; the title screen alone is laid out again, full screen.
+- **The pages are night, and the lettering is plain.** They were parchment with plum ink first, in
+  Londrina Solid and Andika. The user found that easier to read than the old menus, but thought the
+  lettering needed work and that she likes them darker. So the pages are plum with cream ink, kept
+  as clear by contrast rather than by paleness: three inks held to 4.5 to 1 by a test, things in
+  nooks lit from behind, and one list of lit things whose words all go dark. Six faces were set in
+  the same menu: Londrina's narrow capitals ran together (its M and N most), Grandstander's capitals
+  read as small letters and Mali was thin on dark; Baloo 2 with Nunito was the clearest.
+
+**Costs, and how they're held:** cutting takes a few milliseconds a sprite, so a frame spends at most
+14 on it and shows the plain bake until a sprite's turn comes; the fine ground is kept for at most
+forty chunks. The stage is a lot of pixels for an old phone, so where frame after frame comes late
+(under 36 a second) it's drawn two to a world pixel from then on (`render/pace.ts`). The fonts add 72 KB and the launch screens about 1.5 MB to what's kept offline.
+
+**Rejected:** painting every sprite again by hand at a higher resolution (hundreds of them, and every
+palette swap lost); smoothing the canvas with a filter (blurred pixels, not a look); light
+pages (tried first: clear, but not the mood she likes);
+painted or watercolour textures (they fight the flat palettes the wardrobe is built on).

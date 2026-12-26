@@ -1,12 +1,13 @@
 import { THEME as T } from '../ui/theme';
+import { cut, laid } from './paperStyles';
 
 /** The fairground games' stage and what's under it (V1's R6b), read into the HUD's styles. */
 export const FAIR_CSS = `
 .hud-fair-stage {
   display: block;
   margin: 6px auto 4px;
-  image-rendering: pixelated;
-  border-radius: ${T.radius}px;
+  border-radius: ${cut(T.radius)};
+  box-shadow: ${laid(3)};
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;

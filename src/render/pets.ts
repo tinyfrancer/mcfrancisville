@@ -21,6 +21,7 @@ import type { World } from '../world/World';
 import type { Point } from './camera';
 import { bakeIcon } from './items';
 import { glowOf, type Drawable } from './scene';
+import { paintPicture, paintSprite } from './stage';
 
 /** How long each of a pet's trotting frames shows: quicker little steps than hers. */
 const TROT_FRAME_MS = 110;
@@ -180,25 +181,16 @@ export function drawPetPortrait(
 ): void {
   const sprite = bakePet(id, 'sitFront', accessory);
   const size = 32;
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.imageSmoothingEnabled = false;
-  ctx.clearRect(0, 0, size, size);
-  if (PETS[id].ghost) ctx.globalAlpha = 0.8;
-  ctx.drawImage(sprite, Math.floor((size - sprite.width) / 2), size - sprite.height);
-  ctx.globalAlpha = 1;
+  paintPicture(canvas, size, size, (ctx) => {
+    if (PETS[id].ghost) ctx.globalAlpha = 0.8;
+    ctx.drawImage(sprite, Math.floor((size - sprite.width) / 2), size - sprite.height);
+    ctx.globalAlpha = 1;
+  });
 }
 
 /** An accessory on its own, for the shop and the pet sheet, at 1×. */
 export function drawAccessoryIcon(canvas: HTMLCanvasElement, id: AccessoryId): void {
   const { source, palette } = accessoryIcon(id);
   const sprite = bake(`accessory:${id}`, source, palette);
-  canvas.width = sprite.width;
-  canvas.height = sprite.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(sprite, 0, 0);
+  paintSprite(canvas, sprite);
 }

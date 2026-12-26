@@ -10,6 +10,7 @@ import type { Point } from './camera';
 import { tileHash } from '../sprites/terrain';
 import { glowOf, playerDrawable, type Drawable, type WorldLight } from './scene';
 import { DOLL_HEIGHT, DOLL_WIDTH, SWING_HAND, viewOf } from '../sprites/doll';
+import { paintSprite } from './stage';
 
 /** How long each of a flier's wing frames shows: a quick flutter. */
 const FLAP_MS = 150;
@@ -248,10 +249,5 @@ export function drawNet(ctx: CanvasRenderingContext2D, world: World, cam: Point)
 export function drawSilhouette(canvas: HTMLCanvasElement, id: CritterId): void {
   const art = CRITTER_ART[id];
   const sprite = bake(`critter:${id}:missing`, art.world[0], silhouetteOf(id));
-  canvas.width = sprite.width;
-  canvas.height = sprite.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(sprite, 0, 0);
+  paintSprite(canvas, sprite);
 }

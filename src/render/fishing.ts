@@ -10,6 +10,7 @@ import type { Tile } from '../systems/pathfinding';
 import type { Point } from './camera';
 import type { Pass } from './passes/pass';
 import type { Drawable } from './scene';
+import { thread } from './snips';
 
 /**
  * Her line (phase Q): from her rod's tip, sagging a little, to her pumpkin float over the fish.
@@ -51,28 +52,33 @@ export function drawLine(
     float = { x: water.x, y: water.y + Math.round(Math.sin(nowMs / 500)) + dip };
   }
   // The line, sagging toward the water between her tip and the float.
-  ctx.fillStyle = C.ghost;
   ctx.globalAlpha = 0.8;
   const steps = Math.max(8, Math.ceil(Math.hypot(float.x - tip.x, float.y - tip.y)));
   const sag = line.state === 'bite' || line.state === 'reel' ? 0 : 6;
-  for (let i = 0; i <= steps; i++) {
+  const strung = Array.from({ length: steps + 1 }, (_, i) => {
     const t = i / steps;
-    const x = tip.x + (float.x - tip.x) * t;
-    const y = tip.y + (float.y - tip.y) * t + Math.sin(t * Math.PI) * sag;
-    ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
-  }
+    return {
+      x: tip.x + (float.x - tip.x) * t + 0.5,
+      y: tip.y + (float.y - tip.y) * t + Math.sin(t * Math.PI) * sag + 0.5,
+    };
+  });
+  thread(ctx, strung, C.ghost, 0.8);
   ctx.globalAlpha = 1;
   if (line.state !== 'casting') rings(ctx, water, line.state, nowMs, inHole ? HOLE.rx - 2 : 13);
   if (line.state === 'bite' || line.state === 'reel') return;
   // A little pumpkin: orange, a darker rib, and a green stem.
-  ctx.fillStyle = C.pumpkinDark;
-  ctx.fillRect(float.x - 3, float.y - 2, 6, 4);
-  ctx.fillStyle = C.pumpkin;
-  ctx.fillRect(float.x - 2, float.y - 2, 4, 3);
-  ctx.fillStyle = C.pumpkinLight;
-  ctx.fillRect(float.x - 2, float.y - 2, 1, 1);
+  for (const [colour, rx, dy] of [
+    [C.pumpkinDark, 3.6, 0.5],
+    [C.pumpkin, 3, 0],
+    [C.pumpkinLight, 1.2, -0.3],
+  ] as const) {
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    ctx.ellipse(float.x, float.y + dy, rx, 2.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
   ctx.fillStyle = C.leafDark;
-  ctx.fillRect(float.x, float.y - 4, 1, 2);
+  ctx.fillRect(float.x - 0.5, float.y - 4, 1.4, 2);
 }
 
 /**
@@ -112,16 +118,11 @@ const FISH_RING_MS = 2400;
 /** A flattened ring of pale dots on the water. */
 function ring(ctx: CanvasRenderingContext2D, at: Point, r: number, alpha: number): void {
   ctx.globalAlpha = alpha;
-  ctx.fillStyle = C.ghost;
-  for (let a = 0; a < 24; a++) {
-    const angle = (a / 24) * Math.PI * 2;
-    ctx.fillRect(
-      Math.round(at.x + Math.cos(angle) * r),
-      Math.round(at.y + 2 + Math.sin(angle) * r * 0.5),
-      1,
-      1,
-    );
-  }
+  ctx.strokeStyle = C.ghost;
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.ellipse(at.x, at.y + 2, r, r * 0.5, 0, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.globalAlpha = 1;
 }
 
@@ -281,10 +282,9 @@ function drawReel(ctx: CanvasRenderingContext2D, world: World, me: Drawable, cam
   const { w, h } = REEL_BAR;
   // The light rim, rounded at its corners, then the ink frame and the track inside it.
   ctx.fillStyle = C.ghost;
-  ctx.fillRect(x + 1, y, w - 2, h);
-  ctx.fillRect(x, y + 1, w, h - 2);
+  slab(ctx, x, y, w, h, 3);
   ctx.fillStyle = C.ink;
-  ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+  slab(ctx, x + 1, y + 1, w - 2, h - 2, 2);
   ctx.fillStyle = REEL_TRACK;
   const inner = { x: x + 2, y: y + 2, w: w - 4, h: h - 4 };
   ctx.fillRect(inner.x, inner.y, inner.w, inner.h);
@@ -302,9 +302,9 @@ function drawReel(ctx: CanvasRenderingContext2D, world: World, me: Drawable, cam
   const at = along(needle);
   const n = REEL_BAR.needle;
   ctx.fillStyle = C.ink;
-  ctx.fillRect(at - 2, y - n, 4, h + n * 2);
+  slab(ctx, at - 2, y - n, 4, h + n * 2, 2);
   ctx.fillStyle = C.white;
-  ctx.fillRect(at - 1, y - n + 1, 2, h + n * 2 - 2);
+  slab(ctx, at - 1, y - n + 1, 2, h + n * 2 - 2, 1);
 }
 
 /**
@@ -322,18 +322,43 @@ export function drawBite(
   // A bubble half again as big as her head is wide, with a tail pointing down at her (0.2's K2).
   const x = Math.round(me.x + me.sprite.width / 2 - cam.x) - 6;
   const y = Math.round(me.y - cam.y) - 24;
-  ctx.fillStyle = C.ink;
-  ctx.fillRect(x, y + 1, 13, 16);
-  ctx.fillRect(x + 1, y, 11, 18);
-  ctx.fillRect(x + 5, y + 18, 3, 1);
-  ctx.fillRect(x + 6, y + 19, 1, 1);
-  ctx.fillStyle = C.white;
-  ctx.fillRect(x + 1, y + 1, 11, 16);
-  ctx.fillRect(x + 6, y + 17, 1, 2);
+  for (const [colour, out] of [
+    [C.ink, 1],
+    [C.white, 0],
+  ] as const) {
+    ctx.fillStyle = colour;
+    slab(ctx, x + 1 - out, y + 1 - out, 11 + out * 2, 16 + out * 2, 4);
+    ctx.beginPath();
+    ctx.moveTo(x + 4 - out, y + 16.5);
+    ctx.lineTo(x + 6.5, y + 20 + out);
+    ctx.lineTo(x + 9 + out, y + 16.5);
+    ctx.fill();
+  }
+  // The mark, a wedge and a dot snipped from red.
   ctx.fillStyle = C.scarlet;
-  ctx.fillRect(x + 4, y + 3, 5, 7);
-  ctx.fillRect(x + 5, y + 10, 3, 2);
-  ctx.fillRect(x + 4, y + 13, 5, 3);
+  ctx.beginPath();
+  ctx.moveTo(x + 3.8, y + 3.4);
+  ctx.quadraticCurveTo(x + 6.5, y + 2.2, x + 9.2, y + 3.4);
+  ctx.lineTo(x + 7.6, y + 11);
+  ctx.lineTo(x + 5.4, y + 11);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x + 6.5, y + 13.8, 1.6, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+/** A strip of paper with its corners cut round. */
+function slab(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+): void {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
 }
 
 /**

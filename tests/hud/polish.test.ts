@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { COUNT_MS, countAt, countUp } from '../../src/hud/countUp';
 import { heartsRow } from '../../src/hud/hearts';
 import { price } from '../../src/hud/glyph';
-import { scale2x } from '../../src/render/scale2x';
+import { fitIcon } from '../../src/hud/collection';
+import { artSize } from '../../src/hud/dom';
 import { moonAge, SYNODIC_DAYS } from '../../src/systems/calendar';
 
 /** The chrome made a little more alive (V1's L5, decision 295). */
@@ -67,17 +68,16 @@ describe('a price', () => {
   });
 });
 
-describe('scale2x', () => {
-  const px = (r: number) => [r, 0, 0, 255];
-  it('doubles a picture, rounding a diagonal step and keeping a straight edge', () => {
-    // A 2×2 with one corner empty: the empty corner's inner quarter fills in.
-    const data = new Uint8ClampedArray([...px(1), ...px(1), ...px(1), 0, 0, 0, 0]);
-    const out = scale2x(data, 2, 2);
-    const at = (x: number, y: number) => out[(y * 4 + x) * 4 + 3];
-    expect(out.length).toBe(4 * 4 * 4);
-    expect(at(2, 2)).toBe(255);
-    expect(at(3, 3)).toBe(0);
-    expect(at(0, 0)).toBe(255);
+describe('a picture that is finer than it shows', () => {
+  it('is sized by what it says it is, not by its canvas', () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 96;
+    canvas.height = 48;
+    expect(artSize(canvas)).toEqual({ width: 96, height: 48 });
+    canvas.dataset.art = '16x8';
+    expect(artSize(canvas)).toEqual({ width: 16, height: 8 });
+    fitIcon(canvas, 48);
+    expect([canvas.style.width, canvas.style.height]).toEqual(['48px', '24px']);
   });
 });
 

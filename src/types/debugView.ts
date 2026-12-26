@@ -17,6 +17,10 @@ export interface DebugView {
   tileToClient(tx: number, ty: number): { x: number; y: number };
   /** The world pixel at the view's top-left. */
   cameraOrigin(): { x: number; y: number };
+  /** How big the game's canvas is in world pixels; it's drawn on a few times finer. */
+  size(): { width: number; height: number };
+  /** The colours drawn at a box of world pixels from the view's top-left, four numbers each. */
+  seen(x: number, y: number, width: number, height: number): number[];
   /** Where her sprite's top-left is drawn, in world pixels, as the last frame drew her. */
   playerDrawnAt(): { x: number; y: number };
   /** Saves at once, as a page being hidden would. */

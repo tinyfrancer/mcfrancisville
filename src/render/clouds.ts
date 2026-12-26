@@ -1,12 +1,11 @@
 import { PALETTE } from '../sprites/palette';
 import { seeded } from '../systems/random';
-import { dithered } from './dither';
 
 /**
  * The shadows of clouds drifting over the ground by day (V1's L3, decision 291): a tile of soft
  * blobs from low-frequency noise, repeating without a seam, drawn into the light map so they
  * darken the ground and everything on it alike, and cost the frame nothing more than the light
- * map it already lays. Their edges are dithered in world pixels, like the fog's.
+ * map it already lays. Their edges are soft, like the fog's.
  */
 export const CLOUD_TILE = 512;
 
@@ -16,8 +15,6 @@ export const CLOUD_DRIFT = [0.005, 0.0018] as const;
 /** How much of the ground a cloud covers, at its middle and its edge (0 to 1). */
 const COVER_FROM = 0.52;
 const COVER_SOFT = 0.16;
-/** How many steps a cloud's edge thickens in, dithered between. */
-const EDGE_LEVELS = 4;
 
 /**
  * Smooth value noise on a lattice that wraps round the tile, in two sizes: big slow banks and
@@ -50,7 +47,7 @@ function noiseOf(size: number, seed: number): (x: number, y: number) => number {
 
 /**
  * How deep in a cloud's shadow each pixel of a tile `size` across lies: 255 under its middle, 0
- * in the open, its edge a few steps of ordered dither between. One byte a pixel, row by row.
+ * in the open, its edge soft. One byte a pixel, row by row.
  */
 export function cloudMask(size = CLOUD_TILE, seed = 57): Uint8Array {
   const noise = noiseOf(size, seed);
@@ -59,11 +56,13 @@ export function cloudMask(size = CLOUD_TILE, seed = 57): Uint8Array {
     for (let x = 0; x < size; x++) {
       const v = (noise(x, y) - COVER_FROM) / COVER_SOFT;
       if (v <= 0) continue;
-      mask[y * size + x] = Math.round(dithered(v, EDGE_LEVELS, x, y) * 255);
+      mask[y * size + x] = Math.round(smoothEdge(Math.min(1, v)) * 255);
     }
   }
   return mask;
 }
+
+const smoothEdge = (t: number) => t * t * (3 - 2 * t);
 
 let tile: HTMLCanvasElement | null = null;
 

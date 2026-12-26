@@ -21,13 +21,14 @@ import { footprint } from '../systems/decor';
 import type { FlooringId, WallpaperId } from '../types/ids';
 import type { Point } from './camera';
 import { SHADOW_ALPHA } from './ground';
-import { bake, bakeLayers } from '../sprites/bake';
+import { bake, bakeLayers, inFull } from '../sprites/bake';
 import { isDisplayPiece, isSetPiece } from '../data/display';
 import { showcaseLayers } from '../sprites/display';
 import type { ItemId } from '../types/ids';
 import type { BroomLook } from '../data/broom';
 import { broomStandArt, lookKey } from '../sprites/broom';
 import { glowOf, type WorldLight } from './scene';
+import { stageOf } from './stage';
 import {
   SURROUND_EAVES,
   SURROUND_FOOTING,
@@ -122,6 +123,8 @@ export function pieceShadow(s: PieceSprite): { cx: number; cy: number; w: number
 }
 
 const shells = new Map<string, HTMLCanvasElement>();
+/** How fine a room's walls and floor are cut: they're drawn once and kept, so as fine as any. */
+const SHELL_RES = 3;
 
 /**
  * The walls papered and the floor laid, with a moulding along the top, a skirting board along the
@@ -131,7 +134,11 @@ const shells = new Map<string, HTMLCanvasElement>();
  * middle of its wall showing `sky` whatever the paper, and a hatch where the mat would be; a room
  * with a ladder up to one has the ladder where an arch would be.
  */
-export function roomShell(
+export function roomShell(...of: Parameters<typeof makeShell>): HTMLCanvasElement {
+  return inFull(() => makeShell(...of));
+}
+
+function makeShell(
   room: Room,
   wallpaper: WallpaperId,
   flooring: FlooringId,
@@ -149,7 +156,7 @@ export function roomShell(
   const width = room.width * T;
   const height = room.height * T;
   const wallHeight = room.wallRows * T;
-  const canvas = document.createElement('canvas');
+  const canvas = stageOf(document.createElement('canvas'), SHELL_RES);
   canvas.width = width;
   canvas.height = height;
   const g = canvas.getContext('2d');
@@ -157,8 +164,8 @@ export function roomShell(
   g.imageSmoothingEnabled = false;
   const paper = WALLPAPER_ART[wallpaper];
   const floor = FLOORING_ART[flooring];
-  const paperTile = bake(`wallpaper:${wallpaper}`, paper.source, paper.palette);
-  const floorTile = bake(`flooring:${flooring}`, floor.source, floor.palette);
+  const paperTile = bake(`wallpaper:${wallpaper}`, paper.source, paper.palette, { tile: true });
+  const floorTile = bake(`flooring:${flooring}`, floor.source, floor.palette, { tile: true });
   for (let ty = 0; ty < room.height; ty++) {
     for (let tx = 0; tx < room.width; tx++) {
       g.drawImage(ty < room.wallRows ? paperTile : floorTile, tx * T, ty * T);
@@ -231,8 +238,6 @@ export function roomShell(
   return canvas;
 }
 
-const panels = new WeakMap<CanvasRenderingContext2D, CanvasPattern>();
-
 /**
  * What the room stands in (decision 290): dark panelling over the whole canvas, moving with the
  * camera, then the house round the room, a roof on its top, posts at its sides and a footing
@@ -243,18 +248,13 @@ export function drawRoomFrame(ctx: CanvasRenderingContext2D, room: Room, cam: Po
   const y = -cam.y;
   const width = room.width * TILE_SIZE;
   const height = room.height * TILE_SIZE;
-  let panel = panels.get(ctx);
-  if (!panel) {
-    const tile = bake('surround:panel', SURROUND_PANEL.source, SURROUND_PANEL.palette);
-    panel = ctx.createPattern(tile, 'repeat') ?? undefined;
-    if (panel) panels.set(ctx, panel);
-  }
-  if (panel) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = panel;
-    ctx.fillRect(-x, -y, ctx.canvas.width, ctx.canvas.height);
-    ctx.restore();
+  const panel = bake('surround:panel', SURROUND_PANEL.source, SURROUND_PANEL.palette, {
+    tile: true,
+  });
+  const from = (at: number, size: number) => (((at % size) + size) % size) - size;
+  for (let py = from(y, panel.height); py < ctx.canvas.height; py += panel.height) {
+    for (let px = from(x, panel.width); px < ctx.canvas.width; px += panel.width)
+      ctx.drawImage(panel, px, py);
   }
   const roof = bakeSurround(`roof:${width}`, () => surroundRoof(width));
   const post = bakeSurround(`post:${height}`, () => surroundPost(height));

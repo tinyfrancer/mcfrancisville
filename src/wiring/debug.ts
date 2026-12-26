@@ -3,6 +3,7 @@ import type { FixedStep } from '../loop';
 import type { AutoSaver } from '../persistence/autosave';
 import type { Effects } from '../render/effects';
 import { playerDrawable, type SceneView } from '../render/scene';
+import { resOf } from '../render/stage';
 import type { Transitions } from '../render/transition';
 import { stanceOf } from '../systems/neighbourLife';
 import type { DebugView } from '../types/debugView';
@@ -11,6 +12,7 @@ import type { World } from '../world/World';
 
 /** What a dev build's handles reach: the loop, the views and what's drawn over them. */
 export interface Debugging {
+  canvas: HTMLCanvasElement;
   world: World;
   sound: SoundBoard;
   steps: FixedStep;
@@ -28,7 +30,19 @@ export interface Debugging {
  * which cranks the loop under `?loop=manual` and reads what's drawn) and `sound`.
  */
 export function exposeForDebugging(d: Debugging): void {
-  const { world, sound, steps, tick, drawFrame, view, views, autosave, effects, transitions } = d;
+  const {
+    canvas,
+    world,
+    sound,
+    steps,
+    tick,
+    drawFrame,
+    view,
+    views,
+    autosave,
+    effects,
+    transitions,
+  } = d;
   const debug: DebugView = {
     step(deltaMs, frames = 1) {
       for (let i = 0; i < frames; i++) steps.advance(deltaMs, tick);
@@ -37,6 +51,23 @@ export function exposeForDebugging(d: Debugging): void {
     draw: () => drawFrame(performance.now()),
     tileToClient: (tx, ty) => view().tileToClient(tx, ty),
     cameraOrigin: () => view().cameraOrigin(),
+    size: () => ({ width: canvas.width, height: canvas.height }),
+    seen: (x, y, width, height) => {
+      const out: number[] = [];
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return out;
+      // Read off the canvas behind, in its own finer pixels: the middle one of each world pixel.
+      const res = resOf(canvas);
+      const wide = width * res;
+      const { data } = ctx.getImageData(x * res, y * res, wide, height * res);
+      for (let row = 0; row < height; row++) {
+        for (let col = 0; col < width; col++) {
+          const at = ((row * res + (res >> 1)) * wide + col * res + (res >> 1)) * 4;
+          out.push(...data.subarray(at, at + 4));
+        }
+      }
+      return out;
+    },
     playerDrawnAt: () => {
       const { x, y } = playerDrawable(world);
       return { x, y };

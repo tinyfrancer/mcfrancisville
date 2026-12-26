@@ -76,7 +76,9 @@ async function fair() {
     const canvas = document.querySelector('canvas.hud-fair-stage');
     if (!(canvas instanceof HTMLCanvasElement)) return null;
     const box = canvas.getBoundingClientRect();
-    return { width: box.width, height: box.height, backing: canvas.width };
+    // The size it's drawn to, `96x64`; what's behind it is finer.
+    const backing = parseInt(canvas.dataset['art'] ?? '', 10);
+    return { width: box.width, height: box.height, backing };
   });
   check(
     "the ring toss's stage is drawn at a whole scale of its pixels",
@@ -276,7 +278,9 @@ async function bigWheel() {
     const canvas = document.querySelector('canvas.hud-ride-stage');
     if (!(canvas instanceof HTMLCanvasElement)) return null;
     const box = canvas.getBoundingClientRect();
-    return { width: box.width, height: box.height, backing: canvas.width, bottom: box.bottom };
+    // The size it's drawn to, `96x64`; what's behind it is finer.
+    const backing = parseInt(canvas.dataset['art'] ?? '', 10);
+    return { width: box.width, height: box.height, backing, bottom: box.bottom };
   });
   check(
     "the wheel's stage is drawn at a whole scale of its pixels, on screen",

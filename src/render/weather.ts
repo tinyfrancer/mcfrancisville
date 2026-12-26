@@ -2,6 +2,7 @@ import type { Weather } from '../data/weather';
 import { PALETTE } from '../sprites/palette';
 import { seeded } from '../systems/random';
 import type { Point } from './camera';
+import { stageOf } from './stage';
 
 /**
  * How a day's weather looks outdoors (phase L): the colour its light is greyed by, and how lit the
@@ -23,8 +24,11 @@ const RAIN_FALL = 0.42;
 const RAIN_LEAN = 0.25;
 const FOG_DRIFT = [0.006, -0.004] as const;
 
-function blank(size: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
-  const canvas = document.createElement('canvas');
+/** How fine a tile of weather is drawn, in its own pixels to a world pixel. */
+const TILE_RES = 2;
+
+function blank(size: number, res = TILE_RES): [HTMLCanvasElement, CanvasRenderingContext2D] {
+  const canvas = stageOf(document.createElement('canvas'), res);
   canvas.width = size;
   canvas.height = size;
   const g = canvas.getContext('2d');
@@ -32,27 +36,34 @@ function blank(size: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   return [canvas, g];
 }
 
+/** Draws something at a tile's four copies of a place, so what runs off one edge comes in at the other. */
+function wrapped(x: number, y: number, draw: (x: number, y: number) => void): void {
+  for (const dx of [0, -RAIN_TILE]) for (const dy of [0, -RAIN_TILE]) draw(x + dx, y + dy);
+}
+
 /**
- * A tile of falling rain: leaning streaks a pixel wide, wrapped round its edges so it repeats
- * without a seam, the near drops longer and brighter than the far ones. Each pixel carries its
- * own opacity, so the whole of the rain is one pass over the frame.
+ * A tile of falling rain: leaning slivers of tissue, wrapped round its edges so it repeats without
+ * a seam, the near drops longer and brighter than the far ones. Each carries its own opacity, so
+ * the whole of the rain is one pass over the frame.
  */
 function rainTile(): HTMLCanvasElement {
   const [canvas, g] = blank(RAIN_TILE);
   const random = seeded(11);
   g.fillStyle = PALETTE.rain;
-  for (const [drops, length, alpha] of [
-    [18, 5, 0.4],
-    [12, 8, 0.7],
+  for (const [drops, length, thick, alpha] of [
+    [18, 6, 0.5, 0.45],
+    [12, 10, 0.8, 0.75],
   ] as const) {
     g.globalAlpha = alpha;
     for (let i = 0; i < drops; i++) {
-      const x = Math.floor(random() * RAIN_TILE);
-      const y = Math.floor(random() * RAIN_TILE);
-      for (let j = 0; j < length; j++) {
-        const px = (x - Math.floor(j * RAIN_LEAN) + RAIN_TILE) % RAIN_TILE;
-        g.fillRect(px, (y + j) % RAIN_TILE, 1, 1);
-      }
+      wrapped(random() * RAIN_TILE, random() * RAIN_TILE, (x, y) => {
+        const lean = -length * RAIN_LEAN;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + lean + thick, y + length);
+        g.arc(x + lean, y + length, thick, 0, Math.PI);
+        g.fill();
+      });
     }
   }
   return canvas;
@@ -66,26 +77,32 @@ function splashTile(frame: number): HTMLCanvasElement {
   const [canvas, g] = blank(RAIN_TILE);
   const random = seeded(20 + frame);
   g.fillStyle = PALETTE.rain;
+  g.strokeStyle = PALETTE.rain;
+  g.lineWidth = 0.7;
   for (let i = 0; i < 7; i++) {
-    const x = 3 + Math.floor(random() * (RAIN_TILE - 6));
-    const y = 2 + Math.floor(random() * (RAIN_TILE - 4));
-    g.fillRect(x - 2, y, 1, 1);
-    g.fillRect(x + 2, y, 1, 1);
-    g.fillRect(x - 1, y + 1, 3, 1);
-    g.fillRect(x - 1, y - 1, 3, 1);
-    if (i % 2 === 0) g.fillRect(x, y - 3, 1, 1);
+    const x = 4 + random() * (RAIN_TILE - 8);
+    const y = 4 + random() * (RAIN_TILE - 8);
+    const r = 1.8 + (i % 3) * 0.7;
+    g.beginPath();
+    g.ellipse(x, y, r, r * 0.5, 0, 0, Math.PI * 2);
+    g.stroke();
+    if (i % 2 === 0) {
+      g.beginPath();
+      g.arc(x, y - 2.6, 0.6, 0, Math.PI * 2);
+      g.fill();
+    }
   }
   return canvas;
 }
 
 /**
- * A tile of fog: soft value noise in three sizes, stepped into a few levels and dithered, so it
- * drifts in clumps with the same crisp pixels as the art rather than a smooth blur. Since 0.2's
- * K1 the clumps are uneven (big banks, small wisps, and clear air between), where before they
+ * A tile of fog: soft value noise in three sizes, stepped into sheets of tissue whose edges only
+ * just show, so it drifts as torn paper does and not as a blur. Since 0.2's K1 the clumps are
+ * uneven (big banks, small wisps, and clear air between), where before they
  * were all much the same size, evenly spread.
  */
 function fogTile(): HTMLCanvasElement {
-  const [canvas, g] = blank(FOG_TILE);
+  const [canvas, g] = blank(FOG_TILE, 1);
   const random = seeded(31);
   const lattice = (cells: number) =>
     Array.from({ length: cells * cells }, () => random()) as readonly number[];
@@ -111,21 +128,21 @@ function fogTile(): HTMLCanvasElement {
     }
     return sum;
   };
-  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   const image = g.createImageData(FOG_TILE, FOG_TILE);
   const fog = parseInt(PALETTE.fog.slice(1), 16);
   for (let y = 0; y < FOG_TILE; y++) {
     for (let x = 0; x < FOG_TILE; x++) {
-      const threshold = (BAYER[(y % 4) * 4 + (x % 4)]! + 0.5) / 16;
-      // Three levels of thickness, the dither choosing between two neighbouring ones.
-      const level = Math.max(0, (noise(x, y) - 0.38) / 0.42) * 3;
-      const step = Math.min(3, Math.floor(level) + (level % 1 > threshold ? 1 : 0));
-      if (step === 0) continue;
+      // Three thicknesses of tissue, each sheet's edge a short slope and the rest of it flat.
+      const level = Math.min(3, Math.max(0, (noise(x, y) - 0.36) / 0.42) * 3);
+      const sheet = Math.floor(level);
+      const lap = smooth(Math.min(1, Math.max(0, (level - sheet - 0.35) / 0.3)));
+      const thick = Math.min(3, sheet + lap);
+      if (thick <= 0) continue;
       const at = (y * FOG_TILE + x) * 4;
       image.data[at] = (fog >> 16) & 0xff;
       image.data[at + 1] = (fog >> 8) & 0xff;
       image.data[at + 2] = fog & 0xff;
-      image.data[at + 3] = [0, 90, 150, 200][step]!;
+      image.data[at + 3] = Math.round(82 * thick - 6 * thick * thick);
     }
   }
   g.putImageData(image, 0, 0);
@@ -140,15 +157,25 @@ function snowTile(): HTMLCanvasElement {
   const [canvas, g] = blank(RAIN_TILE);
   const random = seeded(41);
   g.fillStyle = PALETTE.white;
-  for (const [flakes, size, alpha] of [
-    [16, 1, 0.6],
-    [9, 2, 0.9],
+  for (const [flakes, r, alpha] of [
+    [16, 0.75, 0.65],
+    [9, 1.45, 0.95],
   ] as const) {
     g.globalAlpha = alpha;
     for (let i = 0; i < flakes; i++) {
-      const x = Math.floor(random() * (RAIN_TILE - size));
-      const y = Math.floor(random() * (RAIN_TILE - size));
-      g.fillRect(x, y, size, size);
+      const turn = random() * Math.PI;
+      wrapped(random() * RAIN_TILE, random() * RAIN_TILE, (x, y) => {
+        // A near flake is a snipped square with its corners off, never quite round.
+        g.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = turn + (k / 6) * Math.PI * 2;
+          const reach = r * (k % 2 === 0 ? 1.08 : 0.86);
+          const [px, py] = [x + Math.cos(a) * reach, y + Math.sin(a) * reach];
+          if (k === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.fill();
+      });
     }
   }
   return canvas;

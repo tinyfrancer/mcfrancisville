@@ -1,5 +1,5 @@
 import type { DayWindow } from '../data/windows';
-import { bake } from '../sprites/bake';
+import { bake, inFull } from '../sprites/bake';
 import {
   BROOM_SEAT,
   POOF_FRAMES,
@@ -13,6 +13,7 @@ import { PALETTE } from '../sprites/palette';
 import type { World } from '../world/World';
 import type { Point } from './camera';
 import { bakeDoll } from './doll';
+import { refine, resOf, stageOf } from './stage';
 
 /*
  * Between places (V1's E4, decision 283): an iris that closes on her and opens on her at the new
@@ -82,7 +83,7 @@ export class Transitions {
   /** Her feet on the canvas as the last frame drew her. */
   private her: Point = { x: 0, y: 0 };
   /** The frame she left, kept only while a passage is under way. */
-  private readonly frozen = document.createElement('canvas');
+  private readonly frozen = stageOf(document.createElement('canvas'));
   /** Where she was last drawn (her place and room), to see a frame drawn after she has gone. */
   private where: string | null = null;
   /** The frame she left and where she stood on it, kept for the moment that says she went. */
@@ -102,6 +103,7 @@ export class Transitions {
   /** A copy of the frame she's leaving, made once as she goes. */
   private freeze(): HTMLCanvasElement {
     const { frozen, canvas } = this;
+    refine(frozen, resOf(canvas));
     frozen.width = canvas.width;
     frozen.height = canvas.height;
     frozen.getContext('2d')?.drawImage(canvas, 0, 0);
@@ -299,43 +301,46 @@ function farthest(at: Point, width: number, height: number): number {
   return Math.ceil(Math.hypot(dx, dy)) + 2;
 }
 
+/** The iris's sheets, the farthest in first, and how much further out than the last each is cut. */
+const IRIS_SHEETS = [
+  { colour: PALETTE.plum, out: 0 },
+  { colour: PALETTE.dusk, out: 7 },
+  { colour: PALETTE.night, out: 15 },
+  { colour: PALETTE.ink, out: 24 },
+] as const;
+/** How many petals each sheet's hole is cut with, and how deep. */
+const PETALS = 14;
+const PETAL = 3;
+
 /**
- * Each row's opening in an iris of radius `r` round `at`: the columns from `left` up to `right`
- * show the frame; the rest is dark. Whole pixels, so its edge is a staircase like the art's.
+ * The holes in an iris `r` across from its middle to its nearest edge: a stack of sheets each cut
+ * a little wider than the one behind, like looking down a paper tunnel. Shut, they're all shut.
  */
-export function irisRows(
-  at: Point,
-  r: number,
-  width: number,
-  height: number,
-): { left: number; right: number }[] {
-  const rows: { left: number; right: number }[] = [];
-  for (let y = 0; y < height; y++) {
-    const dy = y + 0.5 - at.y;
-    const half = r * r - dy * dy;
-    if (half <= 0) {
-      rows.push({ left: 0, right: 0 });
-      continue;
-    }
-    const w = Math.sqrt(half);
-    const left = Math.max(0, Math.round(at.x - w));
-    const right = Math.min(width, Math.round(at.x + w));
-    rows.push(left < right ? { left, right } : { left: 0, right: 0 });
-  }
-  return rows;
+export function irisHoles(r: number): { colour: string; r: number }[] {
+  const open = Math.min(1, Math.max(0, r) / 60);
+  return IRIS_SHEETS.map(({ colour, out }) => ({ colour, r: Math.max(0, r) + out * open }));
 }
 
 function drawIris(ctx: CanvasRenderingContext2D, at: Point, r: number): void {
   const { width, height } = ctx.canvas;
-  ctx.fillStyle = PALETTE.ink;
-  irisRows(at, r, width, height).forEach(({ left, right }, y) => {
-    if (right <= left) {
-      ctx.fillRect(0, y, width, 1);
-      return;
+  for (const hole of irisHoles(r)) {
+    ctx.fillStyle = hole.colour;
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    if (hole.r > 0) {
+      const deep = Math.min(PETAL, hole.r * 0.2);
+      for (let k = 0; k <= 168; k++) {
+        const a = (k / 168) * Math.PI * 2;
+        // Never nearer than `r`, so the whole frame is clear once it's open.
+        const reach = hole.r + deep * Math.abs(Math.sin((a * PETALS) / 2 + hole.r * 0.004));
+        const x = at.x + Math.cos(a) * reach;
+        const y = at.y + Math.sin(a) * reach;
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
     }
-    if (left > 0) ctx.fillRect(0, y, left, 1);
-    if (right < width) ctx.fillRect(right, y, width - right, 1);
-  });
+    ctx.fill('evenodd');
+  }
 }
 
 /** The poof's foot is this far below hers, so it hides her shadow too. */
@@ -358,12 +363,13 @@ function riderSprite(world: World): HTMLCanvasElement {
   const herTop = BROOM_SEAT.y - hips;
   const left = Math.min(0, herLeft);
   const top = Math.min(0, herTop);
-  const canvas = document.createElement('canvas');
+  const canvas = stageOf(document.createElement('canvas'), 3);
   canvas.width = Math.max(broom.width, herLeft + her.width) - left;
   canvas.height = Math.max(broom.height, herTop + her.height) - top;
   const c = canvas.getContext('2d')!;
-  c.imageSmoothingEnabled = false;
-  c.drawImage(broom, -left, -top);
-  c.drawImage(her, herLeft - left, herTop - top);
+  inFull(() => {
+    c.drawImage(broom, -left, -top);
+    c.drawImage(her, herLeft - left, herTop - top);
+  });
   return canvas;
 }

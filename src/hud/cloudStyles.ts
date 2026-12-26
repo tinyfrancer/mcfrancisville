@@ -1,13 +1,15 @@
 import { THEME as T } from '../ui/theme';
+import { HOLE } from './paperStyles';
 
 /** The Backup tab's cloud section and the offer of a newer town (V1's S2), read into the styles. */
 export const CLOUD_CSS = `
-.hud-sheet .hud-cloud-line { font-size: 14px; color: ${T.muted}; }
+.hud-sheet .hud-cloud-line { font-size: 15px; color: ${T.muted}; }
 .hud-sheet .hud-cloud-code {
   margin: 8px 0;
   padding: 10px;
   border-radius: ${T.radius}px;
   background: ${T.field};
+  box-shadow: ${HOLE};
   color: ${T.text};
   font: 600 15px ${T.mono};
   letter-spacing: 0;
@@ -25,9 +27,11 @@ export const CLOUD_CSS = `
   box-sizing: border-box;
   min-height: ${T.touchMin}px;
   padding: 10px;
-  border: 2px solid ${T.panelEdge};
+  border: none;
   border-radius: ${T.radius}px;
   background: ${T.field};
+  box-shadow: ${HOLE};
+  box-shadow: ${HOLE};
   color: ${T.text};
   font: 16px ${T.mono};
   text-transform: uppercase;

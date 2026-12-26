@@ -1412,7 +1412,7 @@ export interface BubbleArt {
   palette: Palette;
 }
 
-const BUBBLE_EDGE = { '.': null, o: C.ink, w: C.white } as const;
+const BUBBLE_EDGE = { '.': null, o: C.creamShade, w: C.white } as const;
 
 export const BUBBLE_ART: Record<Bubble, BubbleArt> = {
   // Dolly's bark: a spiky bubble with a "!".

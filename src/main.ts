@@ -18,6 +18,8 @@ import { runningStandalone } from './persistence/persist';
 import { registerServiceWorker } from './pwa';
 import { SoundBoard } from './audio/SoundBoard';
 import { showGallery } from './render/gallery';
+import { Pace } from './render/pace';
+import { beginFrame, canvasBehind, refine, resFor, stageOf } from './render/stage';
 import { fitPixelScale, fitRoom, placeBetweenBars, TILES_ACROSS } from './render/pixelScale';
 import { readCloseness, writeCloseness } from './settings';
 import { HomeView } from './render/HomeView';
@@ -56,7 +58,8 @@ const MAX_FRAME_MS = 100;
 const HER_FEET = 14;
 
 const root = document.getElementById('app') as HTMLElement;
-const canvas = document.getElementById('game') as HTMLCanvasElement;
+// The canvas as the game reads it, in world pixels, over the finer one it's drawn on.
+const canvas = stageOf(document.getElementById('game') as HTMLCanvasElement);
 
 // Whatever goes wrong uncaught is noted for Settings to mention, and the game carries on (V1's S3).
 catchErrors(window);
@@ -106,6 +109,7 @@ function startGame(): void {
   // A frame: the view, then over it any transition under way (only then), and where it drew her.
   // A frame drawn after she has gone somewhere, before its moment plays, keeps the one she left.
   const drawFrame = (now: number) => {
+    beginFrame();
     leaving();
     view().draw(now);
     const cam = view().cameraOrigin();
@@ -218,6 +222,7 @@ function startGame(): void {
     return `${shownCloseness()}:${inside ? `${inside.width}x${inside.height}` : 'out'}`;
   };
   let fitted = '';
+  const pace = new Pace();
   const resize = () => {
     // Refitted for a place she has just gone to: the frame she left is kept before it's cleared.
     leaving();
@@ -233,6 +238,8 @@ function startGame(): void {
       ? fitRoom(room.width, room.height, dpr, inside, tiles)
       : fitPixelScale(room.width, room.height, dpr, tiles);
     fitted = fitFor();
+    // The smoke check's browser draws without a graphics chip, so it's eased from the start.
+    refine(canvas, resFor(fit.scale, pace.easing || manual));
     canvas.width = fit.width;
     canvas.height = fit.height;
     canvas.style.left = `${room.left}px`;
@@ -249,7 +256,7 @@ function startGame(): void {
   resize();
 
   listenForTaps(
-    canvas,
+    canvasBehind(canvas),
     (x, y) => feelTap(view().tap(x, y), { world, effects, sound }),
     () => perf?.start(),
   );
@@ -284,10 +291,12 @@ function startGame(): void {
   let last = performance.now();
   const frame = (now: number) => {
     const started = performance.now();
-    const delta = Math.min(now - last, MAX_FRAME_MS);
+    const gap = now - last;
+    const delta = Math.min(gap, MAX_FRAME_MS);
     last = now;
     // With her camera up the town holds still (1.5's G5); only the view's own clock moves on.
     if (!manual && !world.posing) steps.advance(delta, tick);
+    if (pace.frame(gap) && !manual) resize();
     if (fitFor() !== fitted) resize();
     drawFrame(now);
     placeBed();
@@ -298,6 +307,7 @@ function startGame(): void {
 
   if (import.meta.env.DEV) {
     exposeForDebugging({
+      canvas,
       world,
       sound,
       steps,

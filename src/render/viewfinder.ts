@@ -4,7 +4,9 @@ import { ITEM_ART } from '../sprites/items';
 import { PALETTE } from '../sprites/palette';
 import type { Sticker } from '../systems/photo';
 import { filterPixels } from './filters';
+import { inFull } from '../sprites/bake';
 import { bakeIcon, ICON_SCALE } from './items';
+import { resOf, stageOf } from './stage';
 
 /*
  * The photo mode's viewfinder (1.5's G5, decision 374): a polaroid laid over the canvas, the world
@@ -101,13 +103,15 @@ function filterRegion(
   filter: FilterId,
   nowMs: number,
 ): void {
-  const key = `${filter}:${box.x},${box.y},${box.width}x${box.height}`;
+  // Pixels are read and put back by the canvas's own, finer than hers on the paper stage.
+  const k = resOf(ctx.canvas);
+  const key = `${filter}:${k}:${box.x},${box.y},${box.width}x${box.height}`;
   if (!kept || kept.key !== key || nowMs - kept.at >= REFILTER_MS) {
-    const pixels = ctx.getImageData(box.x, box.y, box.width, box.height);
-    filterPixels(pixels, filter);
+    const pixels = ctx.getImageData(box.x * k, box.y * k, box.width * k, box.height * k);
+    filterPixels(pixels, filter, k);
     kept = { pixels, key, at: nowMs };
   }
-  ctx.putImageData(kept.pixels, box.x, box.y);
+  ctx.putImageData(kept.pixels, box.x * k, box.y * k);
 }
 
 /** How big a sticker is on the photo, in her pixels: its 16-pixel icon at twice. */
@@ -125,15 +129,16 @@ export function photoFrom(
   const box = frameOf(canvas.width, canvas.height);
   if (!box) return null;
   const picture = document.createElement('canvas');
-  picture.width = box.width;
-  picture.height = box.height;
-  const ctx = picture.getContext('2d', { willReadFrequently: true });
+  const k = resOf(canvas);
+  const stage = stageOf(picture, k);
+  stage.width = box.width;
+  stage.height = box.height;
+  const ctx = stage.getContext('2d');
   if (!ctx) return null;
-  ctx.imageSmoothingEnabled = false;
   ctx.drawImage(canvas, box.x, box.y, box.width, box.height, 0, 0, box.width, box.height);
   if (filter !== 'plain') {
-    const pixels = ctx.getImageData(0, 0, box.width, box.height);
-    filterPixels(pixels, filter);
+    const pixels = ctx.getImageData(0, 0, box.width * k, box.height * k);
+    filterPixels(pixels, filter, k);
     ctx.putImageData(pixels, 0, 0);
   }
   for (const s of stickers) {
@@ -141,7 +146,7 @@ export function photoFrom(
     const sprite = bakeIcon(`item:${s.id}`, art.source, art.palette);
     const x = Math.round(s.x * box.width - sprite.width / 2);
     const y = Math.round(s.y * box.height - sprite.height / 2);
-    ctx.drawImage(sprite, x, y);
+    inFull(() => ctx.drawImage(sprite, x, y));
   }
   return picture;
 }

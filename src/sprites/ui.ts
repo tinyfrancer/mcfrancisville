@@ -2,9 +2,9 @@ import type { Glyph, GlyphId } from '../data/glyphs';
 import { CALENDAR_MARKS, NEIGHBOUR_CAKE } from './calendarMarks';
 import { CANDY_POP, PARCEL_POP } from './effects';
 import { ITEM_ART, type ItemArt } from './items';
-import { PALETTE as C } from './palette';
+import { PAGE, PALETTE as C } from './palette';
 import { CLEAR, Sketch } from './sketch';
-import type { SpriteSource } from './sprite';
+import type { Palette, SpriteSource } from './sprite';
 import { svgOf, svgUrl } from './svg';
 import { TOOL_ART } from './tools';
 import { BAT_FLYING, BAT_PALETTE } from './sky';
@@ -264,11 +264,11 @@ export const GLYPHS: Record<GlyphId, ItemArt> = {
     (s) => {
       for (const y of [3, 7, 11]) s.rect(3, y, 10, 2, 'w');
     },
-    { w: C.ghost },
+    { w: PAGE.ink },
     'w',
   ),
   heart: typed(HEART, { r: C.scarlet, R: C.roseLight, s: C.scarletShade }),
-  heartEmpty: typed(HEART, { o: C.plumLight, r: C.dusk, R: C.dusk, s: C.dusk }),
+  heartEmpty: typed(HEART, { o: C.lavenderShade, r: C.dusk, R: C.dusk, s: C.dusk }),
   // The sun coming up over the hills.
   morning: mark(
     (s) => {
@@ -497,7 +497,7 @@ export const GLYPHS: Record<GlyphId, ItemArt> = {
       ] as const)
         s.set(x, y, '.');
     },
-    { f: C.fog },
+    { f: C.lavender },
     'f',
   ),
   question: mark(
@@ -700,7 +700,6 @@ export const GLYPHS: Record<GlyphId, ItemArt> = {
   tallyLeft: mark(
     (s) => {
       s.ellipse(8, 8, 5, 5, 'q').ellipse(8, 8, 4, 4, '.');
-      s.replace('q', '.', (x, y) => (x + y) % 2 === 1);
     },
     { q: C.plumLight },
     'q',
@@ -710,7 +709,7 @@ export const GLYPHS: Record<GlyphId, ItemArt> = {
       s.line(7, 1, 7, 13, 'w').line(2, 4, 12, 10, 'w').line(2, 10, 12, 4, 'w');
       s.set(6, 2, 'w').set(8, 2, 'w').set(6, 12, 'w').set(8, 12, 'w').set(7, 7, 'W');
     },
-    { w: C.iceLight, W: C.white },
+    { w: C.sky, W: C.ice },
     'wW',
   ),
   blossom: mark(
@@ -771,13 +770,20 @@ export function glyphKey(glyph: Glyph): string {
 
 const urls = new Map<string, string>();
 
-/** A glyph as a URL an `<img>` takes: an SVG of its pixels, made once. */
+/** A mark's colours on the HUD's pages: its outline in the pages' own shade, softer than the art's. */
+function onPage(palette: Palette): Palette {
+  return Object.fromEntries(
+    Object.entries(palette).map(([key, c]) => [key, c === C.ink ? PAGE.shade : c]),
+  );
+}
+
+/** A glyph as a URL an `<img>` takes: an SVG cut from its grid, made once. */
 export function glyphUrl(glyph: Glyph): string {
   const key = glyphKey(glyph);
   let url = urls.get(key);
   if (!url) {
     const art = glyphArt(glyph);
-    url = svgUrl(svgOf(art.source, art.palette));
+    url = svgUrl(svgOf(art.source, onPage(art.palette)));
     urls.set(key, url);
   }
   return url;

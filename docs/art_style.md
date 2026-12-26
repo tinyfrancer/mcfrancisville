@@ -8,6 +8,68 @@ disagree, change the sprite, or change the rule here first and say why.
 **The look in one line:** spooky-cute, soft and warm. Rounded shapes, friendly faces, candlelit
 colour, and a Halloween town that's always glad to see her. Nothing is scary, gory or sharp.
 
+**What it's made of** (decision 392): the town is a pop-up book, cut from paper and lit from inside
+like a lantern. She visits in short sittings, a lot of them of an evening, so the look is built to be
+its best as the light goes: flat sheets of warm paper by day, and after dark their edges in plum
+shade with every window and pumpkin glowing through. The next three sections are that look; where an
+older rule further down speaks of pixels, it is about drawing the grid, not about what's shown.
+
+## Cut paper
+
+- **A sprite is still a grid** (decision 2) of semantic keys at 32 a tile, drawn as the rest of this
+  page says. What's shown is that grid **cut**: `cutPaper` (`src/sprites/paper.ts`) takes each colour
+  as a sheet, eases its staircase into a curve, stacks the sheets by how light they are, and gives
+  each a lit lip, a little shade on what's under it, a grain, and a drop shadow on the page.
+- **Nobody draws an outline for the page.** The rim pixels still go in the grid, since they part one
+  shape from another as you draw it, but the cutter gives a rim its inner colour and lets the
+  shadow do the work. A line inside a shape (an eyelash, a window's bars, a stitch, a letter) is
+  kept, and pulled a little harder so it isn't cut away with the corners.
+- **Draw in flat tones.** Two or three to a material, each a shape you could snip. A dither, a noisy
+  texture or one stray pixel is confetti once it's cut: leave it out.
+- **Foliage is stacked sheets** (`paintCrown`): each clump a scalloped sheet with a lighter one laid
+  on it; a pine is snipped skirts, one over the next.
+- **The little pieces are snips** (`src/render/snips.ts`): a crumb is round, a sliver tapers to a
+  point at each end, and any twinkle is a four-pointed star. Strings are threads.
+
+## The ground is a stack of sheets
+
+- `paintGround` (`src/sprites/paperGround.ts`) paints a place's ground whole, on the world's own
+  coordinates, so nothing repeats and no tile shows. Every kind of ground has a height; a higher
+  sheet throws its shade down and right on a lower one, so a path is let into the lawn, water lies
+  under its bank in three depths, and a hedge stands over all of it.
+- **A lawn is three or four sheets of one green**, never a texture: broad, slow edges, a few snipped
+  blades and flowers. Cobbles and slabs are cut stones with the same gap. Snow is a pad laid over the
+  lot, with drifts along its edges.
+- The ground stays calmer and a little greyer than anything standing on it.
+
+## Lantern light
+
+- **Lamplight is laid over the dark, not added to it** (`src/render/lighting.ts`): a few rounds of
+  warm tissue, so a pool is as golden on snow as on grass and never burns out to white.
+- **What glows is never shadowed.** A lit window, a carved pumpkin or a bulb is the light behind the
+  page, drawn over the night with no lip and no shade.
+- Night is a violet you can still see into, dusk is rose, and golden hour is peach. Never brown.
+
+## The pages
+
+- **The HUD is the book, read after dark.** A sheet is a page cut from plum night (`PAGE` in
+  `palette.ts`) with cream ink, torn along the top where the lantern behind it catches the tear.
+  What she can press is a **tag** laid on it (a lighter plum, a lit edge, a shade under it, corners
+  no two quite alike); what holds a thing is a **window cut in it**, lit softly from behind so a bat
+  shows as well as a daisy; a person or a view stands before **the evening**, in an arch.
+- **The bars are a little theatre** round the town: a striped valance with scallops along the top,
+  a line of dark hedges, pickets and a pumpkin along the foot.
+- **One accent does one job:** ember is ink for words that matter, pumpkin is the main thing to
+  press, and the lantern's gold is what's picked. Whatever's gold or pumpkin takes the dark inks: it
+  goes in `LIT` (`src/hud/paperStyles.ts`), and every word in it turns with it.
+- **Every ink reads at a glance.** `tests/ui/theme.test.ts` holds each to 4.5 to 1 on whatever it's
+  written on, and words are never under 13 pixels.
+- **The lettering is round and thick**, all open (`public/fonts`, with the licences): Baloo 2 for
+  titles, buttons and numbers, Nunito for anything longer, and Chewy for the town's name on the title
+  alone (its file holds only those letters). Light words on dark look thinner than they are, so
+  nothing is set lighter than 600.
+- Edges and grain are small repeating pictures in `src/hud/paperStyles.ts`, sharp at any width.
+
 ## Where it takes its cues
 
 No one game's look is copied (personal_touches.md, "The look, and the scale sheet"). Each of the
@@ -75,15 +137,13 @@ games she loves lends a cue, and the 3D ones are reimagined as 2D sprites:
 - **Inside lines only where two shapes need separating** (an arm across a body, a door in a wall),
   in the darker of the two's second tone.
 - **Never outline a glow, a light, water's surface or a shadow.**
-- One pixel wide, always. Corners are rounded by leaving out the corner pixel.
+- One pixel wide, always. Corners are rounded by leaving out the corner pixel. None of it shows as a
+  line in the town ("Cut paper"): it says where one shape stops.
 
 ## Texture and dithering
 
-- **Dither sparingly:** only on big, soft surfaces (a tree's canopy, a roof's tiles, deep water,
-  a night sky), to step between two tones without a hard band. `Sketch.sphere(…, { dither: true })`
-  and `Sketch.dither` do it.
-- **Never dither a face, hands or anything small.** A character's clothes are flat tones with a
-  shaded side.
+- **Don't dither** (decision 392; it was "sparingly" before): a step between two tones is the edge
+  of a sheet, and wants to be seen. A character's clothes are flat tones with a shaded side.
 - **Leaves are clumps, lit as one mass** (phase F3). A crown or a bush is overlapping leafy clumps
   in flat tones, lit from the top left across the whole crown, with shade tucked under each clump
   that overlaps another, a few leaf flecks, and its soft outline: `paintCrown` in
@@ -263,8 +323,8 @@ games she loves lends a cue, and the 3D ones are reimagined as 2D sprites:
   hand. See-through and glowing is for the ghost pets.
 - **A portrait is a bust** (`drawBust`, V1's L5, decision 295; for the talk sheet, the greeting,
   the neighbours sheet and the corkboard): head and shoulders of the figure facing her, framed from
-  the top of the head down to just under the shoulders, drawn at 64 by Scale2x from the figure's
-  own pixels, in an oval of evening. Its `mood` is the face, the same feeling the figure has in the world (V1's L7, decision 296). A neighbour she hasn't met is the same portrait filled with one colour,
+  the top of the head down to just under the shoulders, cut fine, on a scalloped round of evening
+  with a moon behind the head. Its `mood` is the face, the same feeling the figure has in the world (V1's L7, decision 296). A neighbour she hasn't met is the same portrait filled with one colour,
   a shape only (`drawShadowPortrait`), never a question mark.
 - **Idle and moods** move whole pixels: a bob is one pixel, a blink is one frame.
 - **A feeling is the face's own pixels** (V1's L7, decision 296: `sprites/faces.ts`): eyes, brows,
@@ -322,10 +382,10 @@ She finds spiders frightening, and they are still in the game, drawn gently
 
 ## Stars
 
-- **Stars are whole pixels at 32** (1.5's G4, decision 373, `src/sprites/stars.ts`): a speck, a
-  heart with four arms, or longer arms with a halo, in cream and lavender until traced and gold
-  once lit, the lines between them a pixel wide; the sky behind them is the title screen's bands
-  dithered into each other, and tonight's moon is the title's, at tonight's phase.
+- **Stars are four-pointed snips** (1.5's G4, decision 373; cut, decision 392): a speck, a small
+  star, or a bigger one on a round of its halo, in cream and lavender until traced and gold once
+  lit, a thread between them; the sky behind them is torn sheets (`skySheets`), and tonight's moon
+  is the title's, at tonight's phase.
 
 ## Animation
 
@@ -353,24 +413,28 @@ on purpose (decision 105): they read well in the sheets, and the world doubles t
 
 ## Marks and pictures in the sheets
 
-- **The calendar's marks are the game's own pixels** (`src/sprites/calendarMarks.ts`, decision
-  181): a 16-pixel mark for each row of the calendar, a few keys outlined in ink, so the month
+- **The calendar's marks are the game's own** (`src/sprites/calendarMarks.ts`, decision
+  181): a 16-pixel grid for each row of the calendar, a few keys outlined in ink, so the month
   looks like the town rather than a phone's emoji. A festival is one band across its days in its
   colour; a birthday is a lavender cake.
-- **A sheet's picture** (decision 179) is the thing it's about at 1×, sized by `fitIcon`: an item's
+- **A sheet's picture** (decision 179) is the thing it's about, sized by `fitIcon`: an item's
   icon, a piece's or fixture's art, a portrait. A sheet without one leaves the space to its title.
 
 - **The chrome's pictures are the game's own** (`src/sprites/ui.ts`, decision 295): a 16-pixel
-  glyph for every mark on a button, a toast, the map or a sheet, drawn like the calendar's marks,
-  outlined in ink so it holds against a plum button, and shown at 16 or 32 CSS pixels only. Where a
+  grid for every mark on a button, a toast, the map or a sheet, drawn like the calendar's marks and
+  outlined in ink, which `svgOf` (`src/sprites/svg.ts`) cuts into smooth sheets, so it's sharp in a
+  line of text and on a button alike. Here the outline is kept, in the page's plum. Where a
   thing has a picture already (an item, a calendar mark, a tool) that picture is its glyph; never an
   emoji.
-- **The app icon and the launch screens** (`src/sprites/appIcon.ts`) are her house at night at 64
-  pixels, the important part inside the middle 80% for a maskable icon's circle.
+- **The app icon and the launch screens** (`src/sprites/appIcon.ts`) are her house at night, cut as
+  the town's is, the important part inside the middle 80% for a maskable icon's circle.
+- **The title is the book open at her house** (`src/render/title.ts`): the whole screen, the night in
+  torn sheets with the castle on its hill, her corner of the town lit at dusk, and a dark strip of
+  garden nearest, where the words sit.
 
 ## Weather
 
 - **A grey day is still cozy.** Rain and fog grey the light a little (`WEATHER_LOOK`), and the
   lamps and windows glow at every hour, so a rainy afternoon looks like somewhere warm to be.
-- **Rain and fog are pixels too:** rain is one-pixel streaks leaning one across for four down,
-  fog is dithered clumps in three steps. Neither is smoothed or blurred.
+- **Rain, fog and snow are paper too:** rain is slivers of tissue leaning one across for four down,
+  fog is three thicknesses of it with soft torn edges, and a flake is a snipped scrap.

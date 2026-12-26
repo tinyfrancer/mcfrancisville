@@ -78,16 +78,8 @@ export function bevelIn(s: Sketch, x: number, y: number, w: number, h: number, m
 }
 
 /** A round thing of a material, lit from the top left in its own tones. */
-export function ball(
-  s: Sketch,
-  cx: number,
-  cy: number,
-  rx: number,
-  ry: number,
-  m: Material,
-  options: { dither?: boolean } = {},
-): void {
-  s.sphere(cx, cy, rx, ry, m.slice(1), options);
+export function ball(s: Sketch, cx: number, cy: number, rx: number, ry: number, m: Material): void {
+  s.sphere(cx, cy, rx, ry, m.slice(1));
 }
 
 /** A candle of `WHITE` wax with its flame on top, `top` being the flame's tip. */

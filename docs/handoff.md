@@ -3,18 +3,23 @@
 Written 2026-09-26 for version 0, and kept since by every plan's sessions; rewritten at the top by
 V1's review (decision 324) for after 1.0, by V1.1's (decision 356) for after 1.2, by V1.3's
 (decision 366) for after 1.3, by V1.5's (decision 377) for after 1.5, and by V1.6's
-(decision 386) for after 1.6, by the 1.7 release (decision 390) for after 1.7, and by 1.8's
-Christmas (decision 391). Read "In progress",
+(decision 386) for after 1.6, by the 1.7 release (decision 390) for after 1.7, by 1.8's
+Christmas (decision 391), and by 1.9's new look (decision 392). Read "In progress",
 then "If you are starting cold after a long gap", then "After 1.0"; "Where things stand" further
 down is the long history.
 
 ## In progress
 
-**1.8, a small Christmas update, is on `release-1.8`** (decision 391, 2026-12-25), its PR to `main`
-a draft until the user says release it. It's whole: presents under the tree, cocoa on Christmas
-evening, Wes gone and Cornelius the crow in his place, save v60 → v61, the `1.8` card. Merging
-publishes it to her phone and migrates her save, so **the merge is the user's**. Mentions of Wes
-further down this file are the history of how the mystery was built; he isn't in the code.
+**1.9, a new look for the whole game ("Paper lantern"), is on her phone** (decision 392, PR #247,
+merged 2026-12-25 at the user's word, save still v61). It changes only how things are drawn, but for
+its own card from the mayor. Read `docs/art_style.md` from the top, then `sprites/paper.ts`,
+`sprites/paperGround.ts`, `render/stage.ts` and `hud/paperStyles.ts`. **Not yet measured on a real
+phone**: it draws far more than the pixels did, `render/pace.ts` steps it down if frames come late,
+and `?perf` is the first thing to look at if the user says it's slow.
+
+**1.8, a small Christmas update, is on her phone** (decision 391, PR #246, merged 2026-12-25, save
+v60 → v61). Mentions of Wes further down this file are the history of how the mystery was built; he
+isn't in the code.
 
 ## If you are starting cold after a long gap
 

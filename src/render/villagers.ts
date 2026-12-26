@@ -26,7 +26,7 @@ import { forPhoto } from './photo';
 import { fillPixelEllipse } from './ground';
 import { bakeIcon } from './items';
 import { glowOf, type Drawable } from './scene';
-import { scale2x } from './scale2x';
+import { layerLike, paintPicture } from './stage';
 
 /** How long each of a neighbour's walk frames shows: a slower step than hers. */
 const AMBLE_FRAME_MS = 180;
@@ -181,26 +181,21 @@ export function drawPortrait(
   const stance: Stance = mood === 'neutral' ? {} : { feel: mood };
   const sprite = bakeFigure(id, 'down', 0, costume, null, stance);
   const size = 32;
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.imageSmoothingEnabled = false;
-  ctx.clearRect(0, 0, size, size);
   // Maude's sheet starts a little lower in her sprite than the others' heads.
   // A costume's tall hat is left above the frame, so the face sits where it always does.
   const hat = sprite.height - bakeFigure(id, 'down', 0).height;
   // The mayor's top hat is cropped to its brim, so his face is all there (V1's P3b).
   const top = (id === 'maude' ? 6 : id === 'robBoo' ? MAYOR_PORTRAIT_DROP : 0) + hat;
-  ctx.drawImage(sprite, 0, top, size, size, 0, 0, size, size);
+  paintPicture(canvas, size, size, (ctx) =>
+    ctx.drawImage(sprite, 0, top, size, size, 0, 0, size, size),
+  );
 }
 
 /** How a face looks on the bust (V1's L5): as it always does, or a feeling (V1's L7). */
 export type BustMood = 'neutral' | Feeling;
 
 /**
- * A bust's frame (V1's L5): head and shoulders in a square of 32 of the figure's pixels, drawn at 64
- * by `scale2x`, the shoulders running off its foot: `above` rows over the shoulders' line (the
+ * A bust's frame (V1's L5): head and shoulders in a square of 32 of the figure's pixels, the shoulders running off its foot: `above` rows over the shoulders' line (the
  * head's 24, and a little hair or hat), `below` under it.
  */
 const BUST = { size: 32, above: 25, below: 7 };
@@ -223,9 +218,8 @@ function firstRow(sprite: HTMLCanvasElement): number {
 
 /**
  * Draws a neighbour into a canvas of the HUD's as a bust (V1's L5): their head and shoulders
- * framed whole wherever their head starts in the sprite (a mummy's sheet, a tall hat), drawn at
- * 64 from their own pixels (`scale2x`: diagonals half-stepped, edges kept), in an oval of evening
- * like a cameo's. `mood` is the face, the one they have in the world as they say it (V1's L7,
+ * framed whole wherever their head starts in the sprite (a mummy's sheet, a tall hat), cut
+ * fine, on a scalloped round of evening like a cameo's. `mood` is the face, the one they have in the world as they say it (V1's L7,
  * baked through `bakeFigure` with it, so the world and the bust share one face); `shadow` fills
  * the figure with one colour, for someone she hasn't met.
  */
@@ -241,44 +235,53 @@ export function drawBust(
   const shoulders = sprite.height - DOLL_HEIGHT + 24;
   const top = Math.max(firstRow(sprite) - 1, shoulders - BUST.above, 0);
   const rows = Math.min(sprite.height, shoulders + BUST.below) - top;
-  const art = document.createElement('canvas');
-  art.width = BUST.size;
-  art.height = BUST.size;
-  const a = art.getContext('2d');
-  if (!a) return;
-  a.drawImage(
-    sprite,
-    0,
-    top,
-    sprite.width,
-    rows,
-    (BUST.size - sprite.width) >> 1,
-    BUST.size - rows,
-    sprite.width,
-    rows,
-  );
-  if (shadow) {
-    a.globalCompositeOperation = 'source-in';
-    a.fillStyle = shadow;
-    a.fillRect(0, 0, BUST.size, BUST.size);
-  }
-  const size = BUST.size * 2;
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.clearRect(0, 0, size, size);
-  // The oval of evening behind them, a shade lighter toward the top, as if lit from above.
+  const { size } = BUST;
+  paintPicture(canvas, size, size, (ctx) => {
+    // A cameo behind them: a round of evening with a scalloped edge, and the moon on it.
+    cameo(ctx, size);
+    const figure = layerLike(ctx.canvas);
+    figure.width = size;
+    figure.height = size;
+    const a = figure.getContext('2d');
+    if (!a) return;
+    const left = (size - sprite.width) >> 1;
+    a.drawImage(sprite, 0, top, sprite.width, rows, left, size - rows, sprite.width, rows);
+    if (shadow) {
+      a.globalCompositeOperation = 'source-in';
+      a.fillStyle = shadow;
+      a.fillRect(0, 0, size, size);
+    }
+    // Each figure throws a little shade on the moon behind it.
+    ctx.save();
+    ctx.shadowColor = 'rgba(28, 16, 44, 0.5)';
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 3;
+    ctx.shadowOffsetY = 4;
+    ctx.drawImage(figure, 0, 0);
+    ctx.restore();
+  });
+}
+
+/** The card a bust stands before. */
+function cameo(ctx: CanvasRenderingContext2D, size: number): void {
+  const c = size / 2;
   ctx.fillStyle = PALETTE.dusk;
-  fillPixelEllipse(ctx, size / 2, size / 2 + 6, 58, 64);
-  ctx.fillStyle = PALETTE.plum;
-  fillPixelEllipse(ctx, size / 2, size / 2 - 2, 40, 38);
-  const big = scale2x(a.getImageData(0, 0, BUST.size, BUST.size).data, BUST.size, BUST.size);
-  const figure = document.createElement('canvas');
-  figure.width = size;
-  figure.height = size;
-  figure.getContext('2d')?.putImageData(new ImageData(big, size, size), 0, 0);
-  ctx.drawImage(figure, 0, 0);
+  ctx.beginPath();
+  for (let k = 0; k <= 180; k++) {
+    const a = (k / 180) * Math.PI * 2;
+    const r = c - 1.6 + Math.abs(Math.sin(a * 9)) * 1.3;
+    ctx.lineTo(c + Math.cos(a) * r, c + Math.sin(a) * r);
+  }
+  ctx.fill();
+  for (const [colour, r] of [
+    [PALETTE.plum, 12],
+    [PALETTE.plumLight, 10],
+  ] as const) {
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    ctx.arc(c, c - 2, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 /** Where each twinkle of a spell sits round a neighbour's head, and its turn to shine. */

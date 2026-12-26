@@ -1528,7 +1528,7 @@ export const NEIGHBOUR_BUBBLES: Record<Emote, { source: SpriteSource; palette: P
         '..oo.....',
       ],
     },
-    palette: { '.': null, o: C.ink, w: C.white, x: C.scarlet },
+    palette: { '.': null, o: C.creamShade, w: C.white, x: C.scarlet },
   },
   '?': {
     source: {
@@ -1544,7 +1544,7 @@ export const NEIGHBOUR_BUBBLES: Record<Emote, { source: SpriteSource; palette: P
         '..oo.....',
       ],
     },
-    palette: { '.': null, o: C.ink, w: C.white, x: C.plum },
+    palette: { '.': null, o: C.creamShade, w: C.white, x: C.plum },
   },
   '+': {
     source: {
@@ -1560,6 +1560,6 @@ export const NEIGHBOUR_BUBBLES: Record<Emote, { source: SpriteSource; palette: P
         '..oo.....',
       ],
     },
-    palette: { '.': null, o: C.ink, w: C.white, x: C.pumpkin, y: C.plum },
+    palette: { '.': null, o: C.creamShade, w: C.white, x: C.pumpkin, y: C.plum },
   },
 };

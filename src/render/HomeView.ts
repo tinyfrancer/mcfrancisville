@@ -38,6 +38,8 @@ import {
   type SceneView,
   type Tapped,
 } from './scene';
+import { dashed } from './snips';
+import { layerLike } from './stage';
 
 /** A piece she has picked up while decorating floats this far above where it stands. */
 const LIFT = 4;
@@ -62,7 +64,7 @@ export class HomeView implements SceneView {
   private readonly hour: number | null;
   private readonly weatherShown: Weather | null;
   private readonly lighting = new Lighting();
-  private readonly glowLayer = document.createElement('canvas');
+  private readonly glowLayer: HTMLCanvasElement;
   private camera: Point = { x: 0, y: 0 };
   private readonly follower = new FollowCamera();
   private readonly effects: Effects | null;
@@ -71,6 +73,7 @@ export class HomeView implements SceneView {
     this.world = world;
     this.effects = options.effects ?? null;
     this.canvas = canvas;
+    this.glowLayer = layerLike(canvas);
     this.hour = options.hour ?? null;
     this.weatherShown = options.weather ?? null;
     const ctx = canvas.getContext('2d');
@@ -314,12 +317,8 @@ export class HomeView implements SceneView {
     const x = piece.tx * TILE_SIZE - cam.x;
     const y = piece.ty * TILE_SIZE - cam.y;
     ctx.globalAlpha = 0.6 + 0.4 * Math.sin(nowMs / 200);
-    ctx.fillStyle = PALETTE.candle;
-    const line = 2;
-    ctx.fillRect(x, y, w * TILE_SIZE, line);
-    ctx.fillRect(x, y + h * TILE_SIZE - line, w * TILE_SIZE, line);
-    ctx.fillRect(x, y, line, h * TILE_SIZE);
-    ctx.fillRect(x + w * TILE_SIZE - line, y, line, h * TILE_SIZE);
+    ctx.strokeStyle = PALETTE.candle;
+    dashed(ctx, x, y, w * TILE_SIZE, h * TILE_SIZE);
     ctx.globalAlpha = 1;
   }
 }

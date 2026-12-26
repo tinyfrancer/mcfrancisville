@@ -45,29 +45,28 @@ describe('a pool of lamplight', () => {
     expect(poolAlpha(30, 30, 40)).toBe(0);
   });
 
-  it('falls off in a few dithered steps, not hard rings, and keeps falling on average', () => {
+  it('falls off softly in a few laid rounds, and never gets brighter further out', () => {
     const r = 48;
-    const levels = new Set<number>();
     let last = Infinity;
-    for (let ring = 0; ring < r; ring += 4) {
-      let sum = 0;
-      for (let y = 0; y < 4; y++) {
-        for (let x = 0; x < 4; x++) {
-          const a = poolAlpha(ring + x, y, r);
-          levels.add(a);
-          sum += a;
-        }
+    let steepest = 0;
+    let gentlest = 1;
+    for (let d = 0; d <= r; d++) {
+      const a = poolAlpha(d, 0, r);
+      expect(a).toBeLessThanOrEqual(last + 1e-9);
+      if (d > 0) {
+        steepest = Math.max(steepest, last - a);
+        gentlest = Math.min(gentlest, last - a);
       }
-      expect(sum).toBeLessThanOrEqual(last + 1e-9);
-      last = sum;
+      last = a;
     }
-    expect(levels.size).toBeGreaterThan(5);
-    expect(levels.size).toBeLessThanOrEqual(9);
+    // A round's edge shows, and is still no hard ring.
+    expect(steepest).toBeGreaterThan(gentlest * 2);
+    expect(steepest).toBeLessThan(0.14);
   });
 });
 
 describe('the night vignette', () => {
-  it('leaves the middle of the frame white and darkens its corners, in dithered steps', () => {
+  it('leaves the middle of the frame white and darkens its corners', () => {
     const w = 390;
     const h = 724;
     const data = vignetteMask(w, h, 0.5);
