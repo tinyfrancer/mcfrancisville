@@ -321,7 +321,7 @@ export const NOTES: readonly PatchNotes[] = [
       'You may notice the town looks different. It has been cut out again, by hand, from very good ' +
         'paper. Everything is where you left it.',
       'Come by after dark if you can. The lamps, the windows and the big pumpkin glow properly ' +
-        'now. I can see them from my window, and have got very little typing done.',
+        'now. I can see them from my window, and get very little typing done.',
       'The menus have new lettering, rounder and easier to read. Agatha approves. She has read ' +
         'the whole shop aloud, twice.',
     ],
