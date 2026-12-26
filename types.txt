@@ -1,0 +1,49 @@
+
+> mcfrancisville@0.0.0 typecheck
+> tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json && tsc --noEmit -p api
+
+scripts/look-preview-shots.mjs(17,15): error TS7006: Parameter 'name' implicitly has an 'any' type.
+scripts/look-preview-shots.mjs(44,18): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+scripts/look-preview.mjs(4,8): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string | URL'.
+  Type 'undefined' is not assignable to type 'string | URL'.
+scripts/look-preview.mjs(11,15): error TS7006: Parameter 'f' implicitly has an 'any' type.
+scripts/look-preview.mjs(13,15): error TS7006: Parameter 'n' implicitly has an 'any' type.
+scripts/look-preview.mjs(13,18): error TS7006: Parameter 'w' implicitly has an 'any' type.
+scripts/look-preview.mjs(13,21): error TS7006: Parameter 'f' implicitly has an 'any' type.
+scripts/look-preview.mjs(99,25): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type 'string | undefined' is not assignable to parameter of type 'PathLike'.
+      Type 'undefined' is not assignable to type 'PathLike'.
+scripts/look-shots.mjs(9,3): error TS7006: Parameter 'name' implicitly has an 'any' type.
+scripts/look-shots.mjs(17,5): error TS7031: Binding element 'act' implicitly has an 'any[]' type.
+scripts/look-shots.mjs(37,37): error TS2698: Spread types may only be created from object types.
+scripts/look-shots.mjs(40,51): error TS2345: Argument of type '{} | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+scripts/look-shots.mjs(44,43): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(o: ArrayLike<any> | { [s: string]: any; }): [string, any][]', gave the following error.
+    Argument of type '{} | undefined' is not assignable to parameter of type 'ArrayLike<any> | { [s: string]: any; }'.
+      Type 'undefined' is not assignable to type 'ArrayLike<any> | { [s: string]: any; }'.
+  Overload 2 of 2, '(o: {}): [string, any][]', gave the following error.
+    Argument of type '{} | undefined' is not assignable to parameter of type '{}'.
+      Type 'undefined' is not assignable to type '{}'.
+scripts/look-shots.mjs(58,46): error TS2339: Property 'click' does not exist on type 'Element'.
+scripts/look-shots.mjs(68,14): error TS2339: Property 'click' does not exist on type 'Element'.
+scripts/look-shots.mjs(90,9): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(98,27): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(99,32): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(99,51): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(100,27): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(101,33): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(101,52): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(102,32): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(103,34): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(104,30): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(105,31): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(106,32): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(107,30): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(108,28): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(109,22): error TS2322: Type '{ zone: string; tx: number; ty: number; }' is not assignable to type 'null | undefined'.
+scripts/look-shots.mjs(110,31): error TS2322: Type '{ zone: string; tx: number; ty: number; }' is not assignable to type 'null | undefined'.
+scripts/look-shots.mjs(110,73): error TS2322: Type 'string' is not assignable to type 'never'.
+scripts/look-shots.mjs(111,44): error TS2322: Type 'string' is not assignable to type 'never'.
