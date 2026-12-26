@@ -1,0 +1,271 @@
+== cloud
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs cloud
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- cloud: safe
+PASS  a wobble is mentioned on the Sound tab, by its day  (Something went a bit wobbly on 26 December. If it keeps happening, copy this note for Cody.)
+PASS  its note copies, for Cody  (McFrancisVille 1.8
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, li)
+PASS  the Backup tab says when this phone last backed up, and today once a code is copied  (No backup code saved from this phone yet. -> Last backed up today.)
+--- cloud: cloud
+PASS  her town goes up to the cloud after a write
+PASS  what the cloud keeps is sealed: no town to read in it  (UTZkQq4hplpOtesN_cuU-IOz)
+PASS  the Backup tab says the town goes up to the cloud  (Your town goes up to the cloud as you play. Last kept at 12:58 AM.)
+PASS  and shows the cloud code in fours, the phone’s own key  (3PRS-CTFA-W410-XMTM-EPT3-K70H-QMDD)
+PASS  and as a QR, whole on screen  ({"width":165,"left":112.5,"right":277.5})
+PASS  a cloud upload counts as backing up  (Last backed up today.)
+PASS  a new phone brings her town back by its cloud code  ({"tx":2,"ty":9} -> {"tx":4,"ty":9}, hers {"tx":4,"ty":9})
+PASS  and takes the code as its own, its old key put aside  ({"now":"3PRSCTFAW410XMTMEPT3K70HQMDD","aside":["0DB42N7AE56WD0B0TD7KR1MZ38BJ"]})
+PASS  and nothing newer is offered over the town it just brought back
+PASS  opened behind the cloud, it asks before taking the newer town
+PASS  keeping this phone's town closes the card
+PASS  before the store is set up, the cloud says it isn't yet  (The cloud isn't set up yet. Until it is, your town is kept on this phone and in the code above.)
+PASS  no console errors
+
+38/38 checks passed
+== projects
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs projects
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- projects: projects
+PASS  .hud-notice-sheet is on the sheet frame  ({"title":"Noticeboard","size":29,"picture":false,"wide":false,"tabs":["Notes","Projects"],"parts":true})
+PASS  .hud-notice-sheet's Notes tab shows its own panel  ({"on":"Notes","shown":["hud-tab-4-notes"]})
+PASS  .hud-notice-sheet's Projects tab shows its own panel  ({"on":"Projects","shown":["hud-tab-4-projects"]})
+PASS  the Projects tab offers every project to start  (5)
+PASS  starting one makes it the one under way  (bandstand)
+PASS  it asks for Candy and each of its things, a row each  (4)
+PASS  giving three wood takes three from her bag  ({"wood":77,"post":"sitePost","woodBefore":80})
+PASS  and the posts go up on the square  ({"wood":77,"post":"sitePost"})
+PASS  on its side the Projects tab fits  ({"wide":false,"row":true})
+PASS  the posts, the frame and the bandstand each draw
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  the project and what she gave it survive a reload  ({"current":"bandstand","wood":3,"post":"sitePost"})
+--- projects: iceHut
+PASS  the ice hut stands on the pond bank, built  (iceHut)
+PASS  its door goes into the ice hut
+PASS  a tap on the hole in its floor casts her rod through it, into a winter fish  ({"held":"rod","fish":"icicleSmelt"})
+PASS  no console errors
+
+38/38 checks passed
+== farm
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs farm
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- farm: farm
+PASS  the first tap on a bed says what it will do  (A wild bed✕Dig it over, and it's ready for a seed.Dig it over)
+PASS  the pop-up sits over its bed, or along the bottom when there is no room, clear of it  ({"box":{"x":8,"y":76,"width":280,"height":124.25},"spot":{"x":100,"y":222},"barTop":790})
+PASS  and nothing is done yet
+PASS  its button walks up and tills it
+PASS  and the pop-up goes
+PASS  a tilled bed asks which seed to plant
+PASS  .hud-seed-sheet is on the sheet frame  ({"title":"What shall we plant?","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  every seed is a full thumb tall  (4 seeds)
+PASS  picking a seed plants it  (pumpkin)
+PASS  the sheet closes
+PASS  the quick bar shows outdoors, a thumb-sized slot for her hands, net, can and seeds  (9 slots)
+PASS  a tap on a seed puts it in her hand
+PASS  with a seed in her hand, the pop-up offers it and the row  (A wild bed✕Dig it over, and it's ready for a seed.Plant a rose seedPlant the row (3))
+PASS  planting the row fills the empty beds beside it, tilled first, without asking  (["pumpkin","rose","rose","rose",null,null,null,null])
+PASS  tapping it again waters it  (You watered the pumpkin. Ripe tomorrow!)
+PASS  watering puts the can in her hand, and the bar shows it
+PASS  a sprinkler from the quick bar goes in a bed, and waters the rose beside it  (sprinkler)
+PASS  up by the farm, the toast keeps clear of the bed she tended  ({"toastBox":{"x":25,"y":659.5,"width":340,"height":60.5},"bedAt":{"x":232,"y":262}})
+PASS  the sign at the gate names the farm  (Welcome to Hosta La Vista Farm! Nothing here ever wilts.)
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  the garden is still growing after a reload  ({"crop":"pumpkin","plantedAt":1798246764839,"waterings":1,"lastWatered":"2026-12-25"})
+--- farm: plots
+PASS  a bed in the woods says what a tap will do  (A wild bed✕Dig it over, and it's ready for a seed.Dig it over)
+PASS  the bed in the woods is dug over, and asks for a seed
+PASS  a hosta planted by the creek grows there a day sooner, and she is told so  ({"crop":"hosta","plantedAt":1798246775856,"waterings":0,"lastWatered":null,"quick":true} You planted a hosta division. It loves it here, and will be ready a day sooner!)
+PASS  the new garden row is made at the workbench  (made)
+PASS  the new row is baked into the ground with no seam  (0)
+PASS  a planter box at home is a bed of its own  (pumpkin)
+--- farm: booAcres
+PASS  down the main road west of town is Boo Acres
+PASS  a bed at Boo Acres says what a tap will do  (A wild bed✕Dig it over, and it's ready for a seed.Dig it over)
+PASS  the bed at Boo Acres is dug over, and asks for a seed
+PASS  a pumpkin is planted in the fields at Boo Acres  ({"crop":"pumpkin","plantedAt":1798246787884,"waterings":0,"lastWatered":null})
+--- farm: whatGrows
+PASS  a tap on an apple tree in the orchard picks apples  (0 -> 2: You picked 2 apples, warm from the sun, off the apple tree.)
+PASS  walking up to the seed cart opens it
+PASS  the seed cart sells every seed there is  (22)
+PASS  a seed bought at the cart goes in her bag  (500 -> 480: Iris bulb, into your bag!)
+PASS  walking up to the barn shows the wall, with her sprinklers and the farm's fields
+PASS  .hud-barn-sheet is on the sheet frame  ({"title":"The barn","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  sprinkling a field from the barn's wall stands her sprinklers in its beds  ({"standing":2,"bag":0}: 2 sprinklers in rows 1 and 2. Every bed there waters itself now!)
+PASS  the greenhouse door goes in
+PASS  a raised bed in the greenhouse says what a tap will do
+PASS  a pumpkin planted under the glass grows a day sooner  ({"crop":"pumpkin","plantedAt":1798246798635,"waterings":0,"lastWatered":null,"quick":true})
+--- farm: hens
+PASS  three hens and a rooster potter in the run by day  (4)
+PASS  walking up to the coop opens its card
+PASS  .hud-coop-sheet is on the sheet frame  ({"title":"The coop","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  a seed from her bag feeds the hens, once a day  ({"fed":true,"seeds":5}: You scattered 1 pumpkin seed for them. Peck pecks at it first, just to be sure.)
+PASS  the next morning, an egg from each hen waits in the coop  (3)
+PASS  collecting puts the three eggs in her bag  (0 -> 3)
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+--- farm: greenhouseBeds
+PASS  a seed planted in a raised bed shows in its soil, not floating over its back edge  (soil 92, above 0)
+PASS  a day on, a sprout stands in the raised bed
+PASS  no console errors
+
+73/73 checks passed
+== shops
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs shops
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- shops: shop
+PASS  her Candy shows along the top, clear of the buttons  ({"x":10,"y":6,"width":89,"height":44})
+PASS  walking up to Cobweb Corner's counter opens the shop
+PASS  .hud-shop-sheet is on the sheet frame  ({"title":"Cobweb Corner","size":29,"picture":false,"wide":false,"tabs":["Buy","Sell"],"parts":true})
+PASS  .hud-shop-sheet's Buy tab shows its own panel  ({"on":"Buy","shown":["hud-tab-4-buy"]})
+PASS  .hud-shop-sheet's Sell tab shows its own panel  ({"on":"Sell","shown":["hud-tab-4-sell"]})
+PASS  every price is a full thumb and on screen  (52 prices)
+PASS  Cobweb Corner has this week's boutique, a whole look
+PASS  buying a seed spends Candy and says it went in her bag  (300 -> 276: Rose seed, into your bag!)
+PASS  the Candy in the corner keeps up  (276)
+PASS  the last thing in a full bag shows what it fetches, and Sell, in sight without scrolling  ({"x":18,"y":786,"width":146,"height":44})
+PASS  selling one from her bag pays Candy, and takes just the one  (276 -> 366, recordBoolafonte 2 -> 1)
+PASS  Done closes the shop
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  her Candy is still there after a reload  (366 -> 366)
+PASS  and she is still in the shop  (cobwebCorner)
+note  the pop-up shop is not in town today, so its visit is skipped
+--- shops: held
+PASS  upright, a tap on + counts one, and holding it counts past ten, pricing Sell as it goes  (2, then 15: Sell 15 for 45)
+PASS  upright, held long enough it stops at all twenty
+PASS  upright, holding − counts back down  (17)
+PASS  on its side, a tap on + counts one, and holding it counts past ten, pricing Sell as it goes  (2, then 15: Sell 15 for 45)
+PASS  on its side, held long enough it stops at all twenty
+PASS  on its side, holding − counts back down  (17)
+PASS  selling the held-up count sells that many  (17, 3)
+--- shops: catalogue
+PASS  walking up to Ollie's post counter opens his catalogue
+PASS  .hud-catalogue-sheet is on the sheet frame  ({"title":"Ollie's catalogue","size":29,"picture":false,"wide":false,"tabs":["Catalogue","On its way"],"parts":true})
+PASS  .hud-catalogue-sheet's Catalogue tab shows its own panel  ({"on":"Catalogue","shown":["hud-tab-2-pages"]})
+PASS  .hud-catalogue-sheet's On its way tab shows its own panel  ({"on":"On its way","shown":["hud-tab-2-coming"]})
+PASS  the catalogue lists the armchair she has had from the first day, with its price
+PASS  ordering it spends its price, and Ollie will bring it in the morning  ({"candy":2067,"coming":1} Pumpkin armchair, ordered! Ollie will bring it round in the morning.)
+PASS  it is on its way
+PASS  on its side, Ollie's catalogue fits, its prices on screen  ({"wide":false,"price":{"right":818,"width":844}})
+PASS  next morning, the order has come: a letter from Ollie in her mailbox  ({"coming":0,"letter":{"from":"ollie","text":"Good morning, Smoke! One parcel, delivered with care and only one wobble on the bridge. It's tucked in your storage chest. Your mailbox and I are great friends now. Ollie","gift":{"furniture":"pumpkinChair"},"id":"order:furniture:pumpkinChair:0","on":"2026-10-07","opened":false}})
+PASS  Ollie's letter brings the armchair, into her storage chest: two chairs, at last  (0 -> 1: Enclosed: Pumpkin armchair, into your storage chest at home!)
+--- shops: workshop
+PASS  walking up to Gourdon's bench opens his workshop
+PASS  .hud-shop-sheet is on the sheet frame  ({"title":"Gourdon's workshop","size":29,"picture":false,"wide":false,"tabs":["The bench","His book","Figurines"],"parts":true})
+PASS  .hud-shop-sheet's The bench tab shows its own panel  ({"on":"The bench","shown":["hud-tab-2-buy"]})
+PASS  .hud-shop-sheet's His book tab shows its own panel  ({"on":"His book","shown":["hud-tab-2-book"]})
+PASS  .hud-shop-sheet's Figurines tab shows its own panel  ({"on":"Figurines","shown":["hud-tab-2-figurines"]})
+PASS  three pieces are fresh from the bench today
+PASS  a piece fresh from the bench is bought into her storage chest  ({"candy":5107,"pieces":2} -> {"candy":4747,"pieces":3})
+PASS  his book lists the yard's garden bench, at a quarter over its shelf price
+PASS  ordering it spends its price, and Ollie will bring it in the morning  ({"candy":4097,"coming":["gardenBench"]} Garden bench, ordered! Gourdon makes it tonight, and Ollie brings it in the morning.)
+PASS  on its side, Gourdon's book fits, its prices on screen  ({"wide":false,"price":{"right":818,"width":844}})
+PASS  next morning, Gourdon's piece has come: a letter from Ollie in her mailbox  ({"at":0,"from":"ollie","opened":false})
+PASS  Ollie's letter brings the garden bench Gourdon made, into her storage chest  (0 -> 1: Enclosed: Garden bench, into your storage chest at home!)
+--- shops: figurines
+PASS  his Figurines tab offers to carve a luna moth from her three
+PASS  Carve takes her three luna moths and puts their figurine in her storage chest  ({"moths":3,"figurines":0} -> {"moths":0,"figurines":1} Luna moth figurine, carved while you watched! Into your storage chest at home. Your first of those!)
+--- shops: sets
+PASS  Cobweb Corner has this week's furniture set on its shelf, every piece  (6)
+PASS  a piece of the week's set is bought into her storage chest  (Coffin sofa: 5 -> 6)
+PASS  the storage chest puts it out, and a tap puts it down in her room  (coffinSofa {"id":"coffinSofa","tx":7,"ty":8,"turn":0})
+PASS  no console errors
+
+72/72 checks passed
