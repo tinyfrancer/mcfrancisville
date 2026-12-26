@@ -463,8 +463,9 @@ ${PAPER_CSS}
 }
 .hud-today-on { font-size: 16px; }
 /* A bat is as dark as the page, so what's on the calendar is lit from behind. */
-:is(.hud-today-on, .hud-cal-icon, .hud-cal-key, .hud-cal-day) .hud-glyph {
-  filter: drop-shadow(0 0 1px ${T.glow}) drop-shadow(0 0 2px ${T.glow}); }
+:is(.hud-today-on, .hud-cal-icon, .hud-cal-key) .hud-glyph, .hud-cal-mark {
+  filter: drop-shadow(0 0 1px ${T.glow}) drop-shadow(0 0 2px ${T.glow});
+}
 .hud-today-left { font-size: 15px; color: ${T.accent}; }
 /*
  * What her meals are doing (0.3's A4): a dish's picture a chip, and under the last "till evening",
