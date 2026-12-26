@@ -16,8 +16,9 @@ store is the user's to link, README's "Cloud save").
 
 **1.8 is a small Christmas update** (decision 391, PR #246, save v60 → v61): presents under the
 square's tree, cocoa on Christmas evening, and Wes gone from the game. **1.8 is on her phone**
-(2026-12-25). **A new look for the whole game, "Paper lantern", is a draft PR** (decision 392,
-`claude/paper-lantern`): cut paper lit like a lantern, drawing only, the user's to release or not.
+(2026-12-25). **1.9 is a new look for the whole game, "Paper lantern"** (decision 392,
+PR #247, save unchanged): cut paper lit like a lantern, drawing only. **1.9 is on her phone**
+(2026-12-25, merged at the user's word).
 **There is no plan now: the last was `docs/v1.7_plan.md`** (settled 2026-10-26, decision 387,
 complete with its release, decision 390), the evening of the last day, from `v1.7-dev`: the rough
 edges 1.6's review logged, the wishing well and leaf piles, and the `1.7` card, the last update

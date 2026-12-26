@@ -314,6 +314,19 @@ export const NOTES: readonly PatchNotes[] = [
     ],
     ps: 'P.S. Rufus has told the whole town what he got you. Do act surprised.',
   },
+  {
+    version: '1.9',
+    lines: [
+      // 1.9's new look (decision 392). Nothing plays differently, so the card says so.
+      'You may notice the town looks different. It has been cut out again, by hand, from very good ' +
+        'paper. Everything is where you left it.',
+      'Come by after dark if you can. The lamps, the windows and the big pumpkin glow properly ' +
+        'now. I can see them from my window, and have got very little typing done.',
+      'The menus have new lettering, rounder and easier to read. Agatha approves. She has read ' +
+        'the whole shop aloud, twice.',
+    ],
+    ps: 'P.S. Please mind the edges. They are only paper.',
+  },
 ];
 
 /** The top of every card, and how it's signed. */
