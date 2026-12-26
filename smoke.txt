@@ -1,0 +1,384 @@
+== town
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs town
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- town: walk
+PASS  a real tap on the ground sets her walking
+PASS  she stops on the tapped tile  ({"end":{"tx":7,"ty":12},"goal":{"tx":7,"ty":12},"start":{"tx":4,"ty":9}})
+--- town: camera
+PASS  the town's top row, above her house, is in the world, under the bar, to be tapped  (8,0 at 272,70: game)
+PASS  the camera follows her down the map  (0 -> 870)
+PASS  the town's bottom row is in the world, above the bar, to be tapped  (26,49 at 201,768: game)
+PASS  the camera stops at the bottom edge of the town
+--- town: smooth
+PASS  the camera never shimmers on the walk east  (434 frames)
+PASS  her, in the world never shimmers on the walk east  (434 frames)
+PASS  her, on the screen never shimmers on the walk east  (434 frames)
+PASS  the camera never shimmers on the walk back  (254 frames)
+PASS  her, in the world never shimmers on the walk back  (254 frames)
+PASS  her, on the screen never shimmers on the walk back  (254 frames)
+PASS  the camera never shimmers on the walk south  (246 frames)
+PASS  her, in the world never shimmers on the walk south  (246 frames)
+PASS  her, on the screen never shimmers on the walk south  (246 frames)
+PASS  she ends the walk where she was headed  (17,27 for 17,27)
+--- town: ground
+PASS  the ground drawn from chunks has no seam  (0 pixels differ)
+PASS  checking for seams bakes every chunk  (35 of 35)
+PASS  a place she has left lets its ground go  (0 kept)
+PASS  and coming back bakes only the ground under the view  (8 of 35 chunks, 2.0 MB)
+--- town: gather
+PASS  tapping a tree shakes wood into her bag  (0 -> 3)
+PASS  the find is cheered at the top of the screen  (The tree shook loose 3 wood.)
+PASS  the bag shows something new
+--- town: notices
+PASS  walking up to the noticeboard opens its three notes  (3)
+PASS  .hud-notice-sheet is on the sheet frame  ({"title":"Noticeboard","size":29,"picture":false,"wide":false,"tabs":["Notes","Projects"],"parts":true})
+PASS  .hud-notice-sheet's Notes tab shows its own panel  ({"on":"Notes","shown":["hud-tab-4-notes"]})
+PASS  .hud-notice-sheet's Projects tab shows its own panel  ({"on":"Projects","shown":["hud-tab-4-projects"]})
+PASS  handing over what a note asks pays her  (300 -> 450)
+PASS  and the note says it is done
+--- town: passive
+PASS  shaking the candy tree gives her Candy  (450 -> 550)
+PASS  walking up to the honesty stall opens it
+PASS  .hud-stall-sheet is on the sheet frame  ({"title":"Honesty stall","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  putting her pumpkins out leaves them on the stall  ([{"id":"pumpkin","count":3}])
+--- town: weather
+PASS  the town draws in the rain
+PASS  the town draws in the fog
+--- town: night
+PASS  a snack is out after dark  ({"item":"chipsAndGuac","tx":24,"ty":37})
+PASS  walking to the snack puts it in her bag  (chipsAndGuac)
+PASS  the snack gets a fuss made over it
+PASS  it is gone until tomorrow night
+--- town: seeThrough
+PASS  out on the path, the tree by the crossroads is solid  ([{"tx":5,"ty":23,"alpha":0.5}])
+PASS  standing under its crown makes that tree see-through  ([{"tx":14,"ty":16,"alpha":0.5}])
+PASS  walked back out, the tree comes back solid, never flickering on the way  (213 frames)
+--- town: closer
+PASS  Close is the default: about 12 tiles across, her about 8 mm tall on an iPhone  ({"scale":3,"width":390,"height":730,"stored":null}, 8.0 mm)
+PASS  on its side, Close stays Close  ({"scale":3,"width":844,"height":330,"stored":null})
+PASS  Settings has a View tab, and Far is picked there
+PASS  Far is the view from before: about 18 tiles across, kept by the phone  ({"scale":2,"width":585,"height":1095,"stored":"far"})
+PASS  on its side, Far stays Far  ({"scale":2,"width":1266,"height":495,"stored":"far"})
+PASS  Far survives a reload
+PASS  the camera never shimmers on the walk east  (434 frames)
+PASS  her, in the world never shimmers on the walk east  (434 frames)
+PASS  her, on the screen never shimmers on the walk east  (434 frames)
+PASS  the camera never shimmers on the walk back  (254 frames)
+PASS  her, in the world never shimmers on the walk back  (254 frames)
+PASS  her, on the screen never shimmers on the walk back  (254 frames)
+PASS  the camera never shimmers on the walk south  (246 frames)
+PASS  her, in the world never shimmers on the walk south  (246 frames)
+PASS  her, on the screen never shimmers on the walk south  (246 frames)
+PASS  she ends the walk where she was headed  (17,27 for 17,27)
+PASS  at Far, her room fills the width in its house, the town scale or a step closer  ({"scale":3,"width":390,"height":734,"stored":"far","room":13,"shows":12.1875,"fills":1})
+PASS  on its side, the room keeps the town scale or a step closer  ({"scale":2,"width":1266,"height":501,"stored":"far"})
+PASS  and Close is picked back
+PASS  at Close, her room fills the width too  ({"scale":3,"width":390,"height":734,"stored":"close","room":13,"shows":12.1875,"fills":1})
+PASS  back outside, the town is Close again  ({"scale":3,"width":390,"height":730,"stored":"close"})
+PASS  no console errors
+
+86/86 checks passed
+== look
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs look
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- look: closet
+PASS  .hud-wardrobe is on the sheet frame  ({"title":"Closet","size":29,"picture":false,"wide":false,"tabs":["Clothes","Wrists","Tattoos","Face"],"parts":true})
+PASS  .hud-wardrobe's Clothes tab shows its own panel  ({"on":"Clothes","shown":["hud-tab-4-clothes"]})
+PASS  .hud-wardrobe's Wrists tab shows its own panel  ({"on":"Wrists","shown":["hud-tab-4-wrists"]})
+PASS  .hud-wardrobe's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-4-tattoos"]})
+PASS  .hud-wardrobe's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-4-face"]})
+PASS  the closet has her pink gardening gloves, and puts them on
+PASS  the closet puts a jacket on over her top  ({"id":"denimJacket","fabric":"denim"})
+PASS  the closet puts on a dress, in blue, with nothing under it  ({"id":"sundressGingham","fabric":"blue"})
+PASS  Done closes the closet
+--- look: salon
+PASS  going in opens no sheet
+PASS  the quick bar is put away indoors
+PASS  walking up to her salon chair opens the salon
+PASS  .hud-salon is on the sheet frame  ({"title":"Muse Hair Salon","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  the salon restyles her hair  (pixie lavender)
+PASS  walking onto the mat goes back out, in front of the salon door
+--- look: winter
+PASS  the closet dresses her for snow: a duffel coat, the scarf over it, hat, mittens and boots  ({"top":{"id":"sundressGingham","fabric":"blue"},"shoes":{"id":"snowBoots","fabric":"maroon"},"necklace":{"id":"longScarf","fabric":"scarlet"},"gloves":{"id":"mittens","fabric":"scarlet"},"outer":{"id":"duffelCoat","fabric":"navy"},"hat":{"id":"snowflakeHat","fabric":"cream"}})
+PASS  no console errors
+
+39/39 checks passed
+== hud
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs hud
+
+note  gather runs too, since bag needs it
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- town: gather
+PASS  tapping a tree shakes wood into her bag  (0 -> 3)
+PASS  the find is cheered at the top of the screen  (The tree shook loose 3 wood.)
+PASS  the bag shows something new
+--- hud: bag
+PASS  .hud-bag-sheet is on the sheet frame  ({"title":"Your bag","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  the bag holds the purse butter she started with, and the wood  (8 full of 20)
+PASS  every bag slot is a full thumb wide and on screen
+PASS  what she has just found is marked new  (2)
+PASS  tapping a slot says what it is, gathered things first  (Wood ×3)
+PASS  its card shows its picture big, and what it is under its name, beside it  ({"picture":64,"under":true,"beside":true})
+PASS  Done closes the bag
+PASS  having looked, the bag has nothing new
+--- hud: calendar
+PASS  the day's chip sits beside her Candy, clear of the buttons, and a thumb tall  ({"left":105,"right":215,"top":6,"bottom":50})
+PASS  the chip wears a dot while Today has something new
+PASS  the chip's dot goes once she has looked
+PASS  .hud-calendar-sheet is on the sheet frame  ({"title":"Calendar","size":29,"picture":true,"wide":false,"tabs":["Today","Month","Coming up"],"parts":true})
+PASS  .hud-calendar-sheet's Today tab shows its own panel  ({"on":"Today","shown":["hud-tab-5-today"]})
+PASS  .hud-calendar-sheet's Month tab shows its own panel  ({"on":"Month","shown":["hud-tab-5-month"]})
+PASS  .hud-calendar-sheet's Coming up tab shows its own panel  ({"on":"Coming up","shown":["hud-tab-5-soon"]})
+PASS  Today has the candy tree's line, saying what it holds  (The candy tree is holding 60 CandyGive it a shake, by your house. (60))
+PASS  every line of Today is one the world says, a thumb tall and on screen  (["firstDay","peddler","tree","notes","favour","favour","favour","mounds","happening","stars","freeGo","iceFishing","critters","wanted"])
+PASS  on its side, Today keeps every line on screen  ([[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826],[395.625,826]])
+PASS  the calendar shows a month of days, each a thumb tall and on screen  (31 days, narrowest 47.1)
+PASS  today is marked
+PASS  it pages on to the next month  (December 2026 -> January 2027)
+PASS  a tap on a day says what day it is  (Wednesday 13 January)
+PASS  the Coming up tab lists what is on soon  (4)
+PASS  Done closes the calendar
+PASS  a tap on the tree's line closes the calendar and sets her off to the tree  ({"tree":{"id":"candyTree","tx":7,"ty":11,"w":1,"h":1},"box":{"tx":7,"ty":11,"w":1,"h":1},"scene":"town"})
+--- hud: starChart
+PASS  the Sky tab draws her star chart across the sheet  ({"x":18,"y":326.125,"width":354,"height":100})
+PASS  with a name for every constellation, twelve and three  (15)
+PASS  a tap on one she has traced says what it is  (The Cat)
+PASS  and one she hasn't, when it's up and where to look  (Up from October to the end of December, through the telescope by the castle gate on a clear night.)
+--- hud: photoMode
+PASS  the camera has a slot on the quick bar outdoors
+PASS  lifting it holds the town for the photo, the bars gone but for its strip  ({"posing":true,"top":false,"quick":false,"strip":44,"buttons":[true,true,true,true,true,true]})
+PASS  every one of the strip's buttons is a thumb wide and on screen  ([true,true,true,true,true,true])
+PASS  a finger dragged across it looks about the place  ({"x":0,"y":0} -> {"x":100,"y":67})
+PASS  Filters opens its drawer of four  ({"open":true,"chips":4,"pressed":"true","at":"BUTTON.hud-round hud-camera-button","sheets":0,"box":[98,794,44,44]})
+PASS  the spooky filter is picked
+PASS  the sticker drawer has her squishy in it  (2)
+PASS  a sticker goes on the photo  ({"x":107.390625,"y":334.1875,"width":32,"height":32})
+PASS  and is dragged where she likes  ({"x":147.390625,"y":364.1875,"width":32,"height":32})
+PASS  the caption is written on the polaroid  (Us at the well)
+PASS  on its side, the strip is along the bottom and the polaroid in the room above it  ({"strip":{"left":4,"right":834,"bottom":384},"view":{"top":0,"bottom":334},"words":{"top":302,"bottom":324},"width":844,"height":390})
+PASS  the shutter shows the photo on its card, captioned, with Keep and Another  ({"picture":716,"caption":"Us at the well","keep":true,"another":true})
+PASS  Another goes back to the viewfinder
+PASS  Done puts the camera down: the town carries on, the bars come back  ({"posing":false,"top":true,"strip":0})
+--- hud: settings
+PASS  the settings button is a full thumb wide and on screen  ({"x":271,"y":6,"width":44,"height":44})
+PASS  the settings sheet shows a backup code  (MFV1-lVddb9w)
+PASS  .hud-settings-sheet is on the sheet frame  ({"title":"Settings","size":29,"picture":false,"wide":false,"tabs":["View","Sound","News","Backup"],"parts":true})
+PASS  .hud-settings-sheet's View tab shows its own panel  ({"on":"View","shown":["hud-tab-9-view"]})
+PASS  .hud-settings-sheet's Sound tab shows its own panel  ({"on":"Sound","shown":["hud-tab-9-sound"]})
+PASS  .hud-settings-sheet's News tab shows its own panel  ({"on":"News","shown":["hud-tab-9-notes"]})
+PASS  .hud-settings-sheet's Backup tab shows its own panel  ({"on":"Backup","shown":["hud-tab-9-backup"]})
+PASS  settings says under its title that the town is saved  (Your town is saved on this phone. Add the game to your Home Screen to keep it safe.)
+PASS  the backup code is on the Backup tab
+PASS  Done closes the sheet
+PASS  restoring the code brings back the town it was made from  ({"tx":2,"ty":3} -> {"tx":2,"ty":3})
+--- hud: sideways
+PASS  upright, the quick bar and the menu share one row along the bottom  ({"left":0,"top":784,"right":390,"bottom":844})
+PASS  on its side, the world keeps the whole width, over one thin strip along the bottom  ({"width":844,"height":390,"top":{"left":0,"top":330,"right":319,"bottom":390},"view":{"left":0,"top":0,"right":844,"bottom":330},"bottom":{"left":319,"top":330,"right":844,"bottom":390},"canvas":{"left":0,"top":0,"right":844,"bottom":330},"quick":true,"bag":true,"closet":false,"map":false,"neighbours":true})
+PASS  on its side, the world is drawn in its room, and the quick bar and bag are on screen  ({"width":844,"height":390,"top":{"left":0,"top":330,"right":319,"bottom":390},"view":{"left":0,"top":0,"right":844,"bottom":330},"bottom":{"left":319,"top":330,"right":844,"bottom":390},"canvas":{"left":0,"top":0,"right":844,"bottom":330},"quick":true,"bag":true,"closet":false,"map":false,"neighbours":true})
+PASS  on its side, a sheet with a thing's card up still shows its list  ({"view":330,"body":382,"slot":true})
+PASS  on its side, the map's ways out are on screen  ({"wide":false,"compass":{"left":395.625,"right":826,"width":844}})
+PASS  on its side, the title screen fits, Tap to begin and all  ({"top":322,"bottom":376,"height":390})
+PASS  no console errors
+
+86/86 checks passed
+== feel
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs feel
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- feel: effects
+PASS  chipping a rock pops the stone over her head  ([{"kind":"pop","zone":"town","age":150,"life":800,"icon":{"item":"stone"},"count":2}])
+PASS  a loved gift puts a ♥ over rufus  ([{"kind":"emote","zone":"town","age":41.66666666666667,"life":1000,"emote":"♥","over":{"villager":"rufus"}}])
+PASS  on its side too, a gather pops what she got  ([{"kind":"pop","zone":"town","age":216.66666666666674,"life":800,"icon":{"item":"stone"},"count":2}])
+--- feel: delights
+PASS  a butterfly lands on her hat as she stands still in town
+PASS  the butterfly flies off as she walks
+PASS  the crow on the scarecrow caws as she walks past
+PASS  her pets trot over to say hello as she comes home
+--- feel: wishingWell
+PASS  .hud-well-sheet is on the sheet frame  ({"title":"The wishing well","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  the card goes as she tosses
+PASS  a Candy goes in the well
+PASS  a wish comes back up, and with the first a lucky penny  (The well says wishes take time, like bread, and yours smells like it's rising. And with your very first wish, something bobs back up: a lucky penny, warm as anything. Keep it close.)
+PASS  once a day: the card has nothing more to toss
+--- feel: leafPiles
+PASS  two or three leaf piles in town  (2)
+PASS  a tap on a leaf pile in town walks her in, and it lies flat
+PASS  two or three leaf piles in whisperwood  (3)
+PASS  a tap on a leaf pile in whisperwood walks her in, and it lies flat
+PASS  two or three leaf piles in booAcres  (2)
+PASS  a tap on a leaf pile in booAcres walks her in, and it lies flat
+--- feel: verbs
+PASS  upright, she crouches at a rock she walks up to, turned to it  ({"pose":"crouch","facing":"down","here":{"tx":1,"ty":28},"rock":{"tx":2,"ty":29,"w":1,"h":1}})
+PASS  she faces a bed she walks up to, and crouches to dig it over  ({"pose":"crouch","facing":"up","here":{"tx":10,"ty":7},"bed":{"tx":11,"ty":6}})
+PASS  on its side, she crouches at a rock she walks up to, turned to it  ({"pose":"crouch","facing":"down","here":{"tx":31,"ty":3},"rock":{"tx":32,"ty":4,"w":1,"h":1}})
+--- feel: moves
+PASS  the fountain's jet plays through its frames  (0,2)
+PASS  a crow crosses the sky over town by day  (3)
+PASS  leaves fall under the trees in October  (17)
+PASS  no leaves fall in July  (0)
+--- feel: taps
+PASS  upright, a tap on a hedge she can't get round gets a shrug and a ?, and no toast  ({"pose":"shrug","moving":false,"shown":["ring","emote?"],"at":{"x":227,"y":294,"d":3},"scene":"town"})
+PASS  upright, a press held most of a second is a tap: she sets off, and it rings  ({"target":{"tx":33,"ty":5},"moving":true,"rings":1})
+PASS  on its side, a tap on a hedge she can't get round gets a shrug and a ?, and no toast  ({"pose":"shrug","moving":false,"shown":["ring","emote?"],"at":{"x":604,"y":229,"d":3},"scene":"town"})
+PASS  on its side, a press held most of a second is a tap: she sets off, and it rings  ({"target":{"tx":33,"ty":5},"moving":true,"rings":1})
+PASS  a tap on a neighbour aims at them, to bracket them  ({"villager":"rufus"})
+PASS  flying home with less motion fades through dark  ({"kind":"iris","progress":0.20833333333333331})
+PASS  and is done within a second
+PASS  flying back she is seen on her broom  ({"kind":"broom","progress":0.16493055555555555})
+PASS  then the iris closes on her and opens where she lands  ({"kind":"broom","progress":0.7465277777777782})
+PASS  and the town is drawn plain again
+PASS  upright, a sheet slides up over a backdrop easing in  ({"sheet":"hud-sheet-up","backdrop":"hud-backdrop-in"})
+PASS  upright, and slides away as it closes, then is gone  ({"leaving":1,"animation":"hud-sheet-down","gone":0})
+PASS  on its side, a sheet slides up over a backdrop easing in  ({"sheet":"hud-sheet-up","backdrop":"hud-backdrop-in"})
+PASS  on its side, and slides away as it closes, then is gone  ({"leaving":1,"animation":"hud-sheet-down","gone":0})
+PASS  no console errors
+
+62/62 checks passed
+== sound
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs sound
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- sound: sound
+PASS  a tap starts the sound  (running)
+PASS  settings has switches for the sounds, the music, the ambience and playing on silent (off)  (Sounds: on|Music: on|Ambience: on|Play on silent: off)
+PASS  turning the music off is remembered on this phone
+PASS  the town has its music playing  (christmas@night)
+PASS  a record player can be set out at home
+PASS  Walk the Tomb gets her dancing, with Cody beside her  ({"cody":{"tx":5,"ty":13}})
+PASS  a piano can be set out at home
+PASS  going out takes the record off
+PASS  the town's music comes back outside  (christmas@night after christmas@night)
+--- sound: fountain
+PASS  away from the fountain, the town plays its own tune  (town@night)
+PASS  its lamps have a beat to pulse to  (1.0167127739984874)
+--- sound: heard
+PASS  a HUD button ticks as it is pressed  (1)
+PASS  the night at Lantern Shore plays the night arrangement of its tune  ({"music":"lanternShore@night","bed":{"crickets":0.4,"wind":0.1,"water":0.6},"playing":["crickets","wind","water"],"weather":"fog"})
+PASS  and sounds like a place: crickets and water  ({"music":"lanternShore@night","bed":{"crickets":0.4,"wind":0.1,"water":0.6},"playing":["crickets","wind","water"],"weather":"fog"})
+PASS  there is somewhere on the shore to walk to
+PASS  her footsteps are heard as she walks  (3 steps)
+PASS  no console errors
+
+39/39 checks passed
