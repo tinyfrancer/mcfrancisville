@@ -1,0 +1,389 @@
+== firstDay
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs firstDay
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- firstDay: firstDay
+PASS  a new town opens on his list for her first day
+PASS  the day chip and the tray glow on her first day  ({"today":true,"more":true})
+PASS  the tray stops glowing once opened
+PASS  his list opens again from the tray
+PASS  the day chip opens the calendar
+PASS  and stops glowing
+PASS  his list fits a phone on its side
+PASS  shaking the candy tree is a step done, and Cody says so  (Cody: "Candy! It fills up a little every morning, afternoon )
+PASS  planting a seed is a step done, and Cody says so  (Cody: "Look at you, farmer. The rain waters it, and nothing )
+PASS  putting something on the stall is a step done, and Cody says so  (Cody: "Open for business! The Candy waits in its tin till yo)
+PASS  answering a note is a step done, and Cody says so  (Cody: "You answered a note! They'll talk about it all week. )
+PASS  meeting three neighbours is a step done, and Cody says so  (Cody: "Three new friends! They're all a bit odd, in the best)
+PASS  eating something is a step done, and Cody says so  (Cody: "That's your whole first day, mi amor, and you did all)
+PASS  with every step done, his keepsake is in her chest and the list leaves the tray  ({"open":false,"keepsake":true,"button":true})
+PASS  her first day stays done through a reload, with no list  ({"open":false,"done":6,"card":false})
+PASS  no console errors
+
+38/38 checks passed
+== pets
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs pets
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- pets: pets
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  all seven pets are at home  (florence, fibi, dolly, gary, wybie, elvira, pickle)
+PASS  .hud-pet-sheet is on the sheet frame  ({"title":"Dolly","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  her sheet has her name, a pat, and thumb-sized buttons on screen  ({"name":"Dolly","said":"Dolly wiggles all over. She barked at a leaf earlier and is very proud of herself.","thumb":true,"onScreen":true})
+PASS  she can take Dolly for a walk, dress her and rename her  ({"walking":"dolly","wearing":"scarletBandana","name":"Dolly Parton"})
+PASS  Dolly comes out into town at her side  ({"scene":"town","reach":1})
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  Dolly, her name and her walk are still there after a reload  ({"walking":"dolly","scene":"town","name":"Dolly Parton"})
+PASS  the pat as her sheet opened made Dolly fonder  (1)
+PASS  her sheet shows her fondness at the top, what she knows, and a Trick button  ({"level":"2","next":"On walks, Dolly Parton barks the shy critters out, so they settle for your net. And Dolly Parton spins, on the Trick button.","trick":true})
+PASS  on its side, her sheet keeps its buttons and bar on screen  ({"onScreen":true,"bar":true})
+PASS  Trick puts her sheet away and makes her spin, there in the world, saying so  ({"pose":"trick","sheet":false,"said":"Dolly Parton spins round and round and round, then has to sit down for a moment."})
+--- pets: pickle
+PASS  Pickle walks with her at night, carrying his lantern  ({"scene":"town","wearing":"tailLantern","reach":1})
+PASS  his sheet opens with a pat, and a compliment has him playing dead  ({"name":"Pickle","said":"You tell Pickle he's the best possum in McFrancisVille. He faints, delighted, then comes right back for more.","pose":"playDead","next":"On walks, Pickle forages after dark, and once a night brings you a snack he found. By day, he naps. And Pickle plays dead, then hangs by his tail, on the Trick button."})
+PASS  Trick has him play dead, then hang by his tail  ({"dead":"trick","pose":"trick","done":0.5861111111111111})
+PASS  no console errors
+
+38/38 checks passed
+== fair
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs fair
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- fair: fair
+PASS  walking up to the ring toss opens it
+PASS  .hud-game-sheet is on the sheet frame  ({"title":"Ring toss","size":29,"picture":true,"wide":false,"tabs":["Play","Prizes"],"parts":true})
+PASS  .hud-game-sheet's Play tab shows its own panel  ({"on":"Play","shown":["hud-tab-2-play"]})
+PASS  .hud-game-sheet's Prizes tab shows its own panel  ({"on":"Prizes","shown":["hud-tab-2-prizes"]})
+PASS  the ring toss's stage is drawn at a whole scale of its pixels  ({"width":288,"height":168,"backing":96})
+PASS  a go of three timed taps wins a prize  (0 → 1)
+PASS  a go tapped in time wins better than the floor  (For a near-perfect go. 1 ring toss rosette, and the go was free. (3 marks))
+PASS  on its side, the ring toss's stage is on screen  ({"left":466.8125,"right":754.8125,"top":32,"bottom":200})
+PASS  walking up to the duck pond opens it
+PASS  a duck picked at the duck pond wins a prize
+PASS  walking up to the strength bell opens it
+PASS  a swing at the strength bell wins a prize
+PASS  walking up to the corn dogs opens the stall
+PASS  .hud-snack-sheet is on the sheet frame  ({"title":"Corn dogs","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  fried pickles bought at the corn dog stall  (1)
+PASS  walking up to the fortune table opens it
+PASS  .hud-fortune-sheet is on the sheet frame  ({"title":"The fortune tent","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  her fortune is read, with a lucky critter, in Agatha's voice  ({"fortune":"“Someone in this town would love to hear from you. Go and say hello.”","lucky":"Lucky critter: a Glowworm, tonight, in Boo Acres.","line":"The fortune tentAgatha leans over the ball. 'Ooh, Smoke, it's swirling for you! Let me see…'"})
+--- fair: bigWheel
+PASS  walking up to the big wheel opens its sheet
+PASS  .hud-ride-sheet is on the sheet frame  ({"title":"The big wheel","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  the sheet says Agatha will ride along  (Agatha is at the fair, and will hop in beside you.Free ride!)
+PASS  Ride gets her into a car with Agatha, the first ride free  ({"with":"agatha","free":true})
+PASS  the wheel's stage is drawn at a whole scale of its pixels, on screen  ({"width":288,"height":336,"backing":96,"bottom":725.609375})
+PASS  the car comes round to the top
+PASS  Agatha says something at the top  (Agatha: “I didn't need the crystal ball for this one. I saw us up here days ago. The view's even better.”)
+PASS  on its side, the wheel's stage is on screen  ({"left":514.8125,"right":706.8125,"top":32,"bottom":256})
+PASS  back on the ground with a ticket stub for her first ride  ({"stub":1,"said":"Back on the ground!Your first ride!A ticket stub for your keepsakes, torn along the dotted line.Agatha is at the fair, and will hop in beside you.Round again 10"})
+PASS  the wheel's line drops 'on the house' once the free ride is spent  (Once round, nice and slow, with a stop at the very top. Round again whenever you like, love.)
+PASS  no console errors
+
+51/51 checks passed
+== places
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs places
+
+note  save runs too, since zones needs it
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- boot: save
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  she is where she was left after a reload  ({"tx":31,"ty":48} -> {"tx":31,"ty":48})
+PASS  she looks as she did, and the creator stays away  (Smoke bunches)
+--- places: zones
+PASS  the woods fade in from dark
+PASS  finding the woods is a moment
+PASS  the woods are drawn
+PASS  the top bar's buttons stay clear of her Candy
+PASS  the map shows the town, the woods and question marks  (McFrancisVille | Whisperwoodyou are here | ??? | ??? | ??? | ???)
+PASS  the map lists the ways out of the woods, the town by name  ( North a way nobody takes |  West McFrancisVille |  South somewhere still to find)
+PASS  .hud-map-sheet is on the sheet frame  ({"title":"Map","size":29,"picture":false,"wide":false,"tabs":["Ways out","World"],"parts":true})
+PASS  .hud-map-sheet's Ways out tab shows its own panel  ({"on":"Ways out","shown":["hud-tab-2-here"]})
+PASS  .hud-map-sheet's World tab shows its own panel  ({"on":"World","shown":["hud-tab-2-world"]})
+PASS  the map opens on the ways out, the town to the west of the woods  ({"here":"Whisperwoodyou are here","west":true})
+PASS  a tap on the way to town takes her to her door, and the map closes  ({"scene":"town","tile":{"tx":4,"ty":9},"spawn":{"tx":4,"ty":9},"sheet":false})
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a reload keeps her in the woods
+--- places: places
+PASS  the castle gate stands open from the first day
+PASS  she slides back off the ice to the bank  ({"tx":16,"ty":28,"ice":false})
+PASS  a tap on the toast sends it off, and leaves her where she is
+PASS  with her skates she goes out onto the ice  ({"tx":17,"ty":29})
+PASS  the shore is there past the creek
+PASS  going into the fortune tent says so  (The fortune tent. Candlelight, a crystal ball, and the smell of incense and toffee apples.)
+--- places: edges
+PASS  from where she starts in town, taps on what she can see take her to whisperwood  (taps: 7)
+PASS  from where she starts in town, taps on what she can see take her to booAcres  (taps: 1)
+PASS  from where she starts in town, taps on what she can see take her to castleHill  (taps: 6)
+PASS  from where she starts in town, taps on what she can see take her to fairground  (taps: 7)
+PASS  from where she starts in whisperwood, taps on what she can see take her to town  (taps: 1)
+PASS  from where she starts in whisperwood, taps on what she can see take her to lanternShore  (taps: 4)
+PASS  from where she starts in whisperwood, taps on what she can see take her to hiddenClearing  (taps: 5)
+PASS  from where she starts in lanternShore, taps on what she can see take her to whisperwood  (taps: 1)
+PASS  from where she starts in hiddenClearing, taps on what she can see take her to whisperwood  (taps: 1)
+PASS  from where she starts in castleHill, taps on what she can see take her to town  (taps: 3)
+PASS  from where she starts in fairground, taps on what she can see take her to town  (taps: 1)
+PASS  from where she starts in booAcres, taps on what she can see take her to town  (taps: 1)
+PASS  at Lantern Shore she walks round the south shore to the beds on the west bank  (taps: 4)
+PASS  at Lantern Shore she walks on up the west bank to the top of the wood  (taps: 2)
+PASS  at Lantern Shore she walks and on her skates over the creek, back where she began  (taps: 2)
+--- places: interiors
+PASS  going into Cody's manor says so  (Cody's manor. Velvet, candles, and a coffin he swears is just for show.)
+PASS  walking up to the pipe organ gets a line from it  (You press a key. It plays the first four notes of a love song, dramatically.)
+PASS  a keepsake of her husband's is hers to have at once  (Cody says you can have a velvet settee just like theirs! It's in your storage chest at home.)
+PASS  she sits on the settee  ({"seat":{"x":176,"y":179,"floor":192,"facing":"down"},"drawn":{"x":160,"y":138},"pose":"sit"})
+PASS  a tap stands her up, and only that  ({"seat":null,"moving":false})
+PASS  the mat takes her back out in front of Cody's door
+--- places: gerald
+PASS  every fossil is on show
+PASS  Wrapunzel's letter comes the day Gerald stands up
+PASS  walking up to Gerald reads his plaque  (GERALD. A dragon (probably), assembled from twelve fossils, some wire and a great deal of hope, by Wrapunzel. Donated by Smoke. Please do not feed Gerald.)
+--- places: broom
+PASS  Agatha's letter brings her broom, and its stand by her mat
+PASS  her broom is on the quick bar, a full thumb and in the bottom bar  ({"x":10,"y":790,"width":48,"height":48})
+PASS  a tap on it swoops her home, onto her mat
+PASS  walking up to the stand opens her broom
+PASS  .hud-broom-sheet is on the sheet frame  ({"title":"Your broom","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  its ribbon is hers to colour
+PASS  it offers to fly her back to where she left  (It gives a little wiggle. Back to Castle Mac-A-Boo, or somewhere new?)
+PASS  and flies her back to the very tile she left  ({"tx":16,"ty":9,"facing":"right","zone":"castleHill"} -> {"tx":16,"ty":9,"facing":"right","zone":"castleHill"})
+--- places: stargazing
+PASS  a clear night
+PASS  she is on the castle hill
+PASS  walking up to the telescope opens the night sky
+PASS  .hud-sky-sheet is on the sheet frame  ({"title":"The night sky","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  the stage is a whole scale of the sky, and fits the phone  ({"x":51,"y":376.40625,"width":288,"height":192})
+PASS  a star out of order only twinkles
+PASS  tapping its stars in order traces the Bat onto her star chart  (1 2 3 4 5 6 7 8 9)
+PASS  it lights up, and says so  (The Bat lights up! It's on your star chart now. And there's a letter from Hazel in your mailbox! A little bat with its wings spread over the castle, upside down to nobody but itself. October’s, of course.)
+PASS  and Hazel's letter comes with her star map, the first time  (0)
+--- places: kite
+PASS  a windy day at Lantern Shore is found  (2026-10-07)
+PASS  she is at Lantern Shore with her kite
+PASS  a tap on the end of the pier lifts her kite, and she holds its string up  ({"kite":"ghostKite","pose":"holdUp"})
+PASS  she hears it go up  (Up goes the ghost kite, its ribbons streaming. Whooo! Tap anywhere to wind it in. Your very first kite flight! You wind a little of the sky onto a spool to keep.)
+PASS  it stays up while the toasts come and go
+PASS  a tap winds it in, and she stays put
+PASS  no console errors
+
+92/92 checks passed
+== seasons
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs seasons
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- seasons: holidays
+PASS  Christmas Eve's decorations are up, with the tree in the square and snow falling  ({"decor":"christmas","sky":"snow","tree":"spookyTree"})
+PASS  the frozen pond takes her out onto the ice  ({"tx":22,"ty":42})
+PASS  the frozen pond is baked into its chunks with no seam  (0)
+PASS  fireworks light up the Fourth of July
+PASS  Barty's eggs are hidden round town on Easter  (8 eggs)
+PASS  walking onto an egg finds it  (1)
+PASS  Thanksgiving dinner is before the fairground stage, and the board says where  ({"where":{"zone":"fairground","doing":{"happening":"thanksgivingDinner"}},"posters":[{"icon":{"mark":"thanksgiving"},"name":"Thanksgiving dinner","line":"3pm to 8pm, at the fairground's stage"},{"icon":"telescope","name":"Stargazing at the lookout","line":"9pm to midnight, up at the lookout"}]})
+PASS  market day's stall at the fairground has the market table  (The market stallMarket day! A bit of everything, fresh off the cart. Have a rumm)
+PASS  the world map takes her to the castle
+--- seasons: presents
+PASS  a heap of presents is beside the tree on Christmas Day  (presentHeap)
+PASS  .hud-presents-sheet is on the sheet frame  ({"title":"Under the tree","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  Rufus's is first, and his tag gives it away  (MERRY CHRISTMAS Smoke! It's a HAT! Oh no)
+PASS  the hat goes in her closet
+PASS  on its side, the button for the next is on screen
+PASS  thirteen in all, and Cody's is the last  (13)
+PASS  the heap has gone once the lot are open
+--- seasons: seasons
+PASS  2027-01-15 draws the town in winter  ({"season":"winter","look":"winter","lawn":[221,222,234]})
+PASS  2027-04-15 draws the town in spring  ({"season":"spring","look":"spring","lawn":[134,169,110]})
+PASS  2027-07-15 draws the town in summer  ({"season":"summer","look":"summer","lawn":[116,157,100]})
+PASS  2026-10-15 draws the town in autumn  ({"season":"autumn","look":"autumn","lawn":[139,155,90]})
+PASS  the lawn lies under snow in winter  ({"winter":[221,222,234],"spring":[134,169,110],"summer":[116,157,100],"autumn":[139,155,90]})
+PASS  the lawn is green in spring, summer and autumn  ({"winter":[221,222,234],"spring":[134,169,110],"summer":[116,157,100],"autumn":[139,155,90]})
+PASS  the lawn is a different colour in every season  (221,222,234 | 134,169,110 | 116,157,100 | 139,155,90)
+--- seasons: snowDay
+PASS  her yard has open lawn to roll a snowball on
+PASS  a tap on herself in the snow rolls a snowball beside her  ({"tx":8,"ty":2,"size":1})
+PASS  a tap on the snowball rolls it bigger  (2)
+PASS  a half-rolled snowball is where she left it after a reload  ({"tx":8,"ty":2,"size":2})
+PASS  the third tap stands a snowman up  (snowmanTopHat)
+PASS  her steps leave footprints in the snow  (2)
+PASS  ?rainbow puts a rainbow over the town, a line in Today and a jar in her bag  ({"up":0.101865,"line":true,"jar":1})
+--- seasons: rare
+PASS  2026-11-29 is a meteor shower's night, shooting stars in the sky and a line in Today  ({"today":"meteorShower","sky":"meteors","line":true})
+PASS  the meteor shower is told by a toast  (Hazel's put a note on every door: a meteor shower tonight! Look up after eight, anywhere outdoors. And there's a letter in your mailbox!)
+PASS  the wandering stall is in town on 2026-11-18  ({"today":"wanderingStall","open":true})
+PASS  the wandering stall sells its curios  (The wandering stallCurios from far away, love! Here till Sunday, then the road takes me on. Have a good look.440 Candy By kindAllGatheredFoodSeedsCrittersCraftsTreasures By kindAllFor the floorFor the wallsLittle thingsFor the yard By kindAllCrittersSquishiesDollsFossilsCurios from far awayToadstool lampA red-capped toadstool with a soft glow under its cap. A woodland nightlight.340Potion bottlesThree little bottles of bubbling potion. Labelled, helpfully: LOVE, LUCK, SNACKS.300Pumpkin goo ballSqueeze it and its little pumpkin face squishes into a grin. Smells faintly of pie.120Marina GhoulsbyA sea ghoul with pearly fins and a shell purse. Smells faintly of the seaside.160Ghouly Parton record"Nine to Five Feet Under", on butterfly-pink vinyl. Tumble out of bed and stumble to the crypt.180Done)
+--- seasons: festival
+PASS  the Halloween Festival is on on 5 October, with its banner up  ({"banner":"halloweenFestival","left":26})
+PASS  the day chip counts down to Halloween  (Oct 526 days)
+PASS  the calendar shows the festival, its countdown, and all October banded  ({"festival":"The Halloween Festival26 days to Halloween!Day 5 of 31. All of October, the whole town dressed for it, with something new each week and a party on the 31st.","banded":31})
+PASS  the festival is one band across October, said under the month  ({"starts":5,"ends":5,"key":" The Halloween Festival, 1 October to 31 October"})
+PASS  November has Maude's and Wrapunzel's birthdays on it  (Monday 2 November, Maude's birthday | Wednesday 4 November, Wrapunzel's birthday)
+PASS  the title screen says the festival is on  ( The Halloween Festival26 days to Halloween!)
+--- seasons: trickOrTreat
+PASS  a knock at Barty's door on an October evening gets a sweet, and Barty's in costume  ({"scene":"town","toast":"Barty rattles to the door. \"Evening, Smoke! Grew these myself. Well. Not these.\" He hands you a candy corn.","costumed":true})
+--- seasons: october
+PASS  the pumpkin patch is ripe in mid-October, and gives her one to carve  ({"stage":"ripe","count":1})
+PASS  film night: the screen is up on the avenue, and the town is seated facing it  ({"screen":"filmScreen","seated":11,"facing":["up"]})
+--- seasons: finale
+PASS  the contest lines the town up along the front of the fairground stage, facing her  ({"zone":"fairground","ty":6,"facing":"down"})
+PASS  she crowns Rufus best costume, and he takes home the Golden Gourd  (Rufus wins best costume, and takes home the Golden Gourd! Go)
+PASS  the party's chili and pumpkins are set out before the fairground stage
+PASS  .hud-photo-sheet is on the sheet frame  ({"title":"Say \"boo\"!","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  their photo at the party: a picture of the two of them, captioned  ({"width":288,"caption":"Halloween 2026: you and a lion"})
+PASS  their photo: she faces the camera, on the party's own card (no Another, as the camera's has)  ({"her":"down","another":0})
+PASS  the photo can be kept, as a print big enough for the camera roll  (mcfrancisville-2026-12-26.png 1188)
+PASS  no console errors
+
+73/73 checks passed
+== gallery
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs gallery
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- gallery: gallery
+PASS  the gallery shows every sprite  (4089 sprites, 4089 on 82 pages)
+PASS  no console errors
+
+24/24 checks passed
