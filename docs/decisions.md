@@ -10548,15 +10548,22 @@ from inside like a lantern.** `docs/art_style.md`'s "Cut paper", "The ground is 
   whole scale.
 - **The ground is painted, not tiled** (`sprites/paperGround.ts`): a quick draft the frame she
   arrives, then the fine one a few rows a frame.
-- **The HUD is storybook pages** in a small theatre, with two bundled open fonts. Its markup, sizes
-  and controls are as they were; the title screen alone is laid out again, full screen.
+- **The HUD is storybook pages** in a small theatre, with bundled open fonts. Its markup and
+  controls are as they were; the title screen alone is laid out again, full screen.
+- **The pages are night, and the lettering is plain.** They were parchment with plum ink first, in
+  Londrina Solid and Andika. The user found that easier to read than the old menus, but thought the
+  lettering needed work and that she likes them darker. So the pages are plum with cream ink, kept
+  as clear by contrast rather than by paleness: three inks held to 4.5 to 1 by a test, things in
+  nooks lit from behind, and one list of lit things whose words all go dark. Six faces were set in
+  the same menu: Londrina's narrow capitals ran together (its M and N most), Grandstander's capitals
+  read as small letters and Mali was thin on dark; Baloo 2 with Nunito was the clearest.
 
 **Costs, and how they're held:** cutting takes a few milliseconds a sprite, so a frame spends at most
 14 on it and shows the plain bake until a sprite's turn comes; the fine ground is kept for at most
 forty chunks. The stage is a lot of pixels for an old phone, so where frame after frame comes late
-(under 36 a second) it's drawn two to a world pixel from then on (`render/pace.ts`). The fonts add 100 KB and the launch screens about 1.5 MB to what's kept offline.
+(under 36 a second) it's drawn two to a world pixel from then on (`render/pace.ts`). The fonts add 72 KB and the launch screens about 1.5 MB to what's kept offline.
 
 **Rejected:** painting every sprite again by hand at a higher resolution (hundreds of them, and every
-palette swap lost); smoothing the canvas with a filter (blurred pixels, not a look); a dark HUD in
-the new shapes (the pages are half the point, and dark text on light reads better in the day);
+palette swap lost); smoothing the canvas with a filter (blurred pixels, not a look); light
+pages (tried first: clear, but not the mood she likes);
 painted or watercolour textures (they fight the flat palettes the wardrobe is built on).

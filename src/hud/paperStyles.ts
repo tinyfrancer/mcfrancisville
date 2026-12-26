@@ -117,7 +117,9 @@ export const COUNTRY = svg(
     ]
       .map(([x, y]) => `<path d="M${x} ${y}l7 12h-3l5 8h-18l5-8h-3z"/>`)
       .join('') +
-    '</g>',
+    '</g>' +
+    // Read by lantern light, like the page it's on.
+    `<rect width="400" height="300" fill="${PAGE.evening}" fill-opacity=".3"/>`,
 );
 
 /** The night his words are written on: the title's sky in torn sheets, a few stars, and hills. */

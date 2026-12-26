@@ -390,7 +390,7 @@ export const PAGE = {
   /** The inks on anything lit: gold, pumpkin, or the paper of a letter. */
   dusk: '#2b1740',
   duskSoft: '#5a3350',
-  duskEmber: '#7c2413',
+  duskEmber: '#6e1f0f',
   /** A nook a thing sits in: lit enough behind that a bat shows as well as a daisy. */
   nook: '#54407a',
   nookLit: '#8f79b4',

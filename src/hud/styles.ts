@@ -325,7 +325,7 @@ ${PAPER_CSS}
 }
 .hud-slot-empty { opacity: 0.55; }
 /* A squishy or doll she hasn't had yet: its shadow (0.2's F2). */
-.hud-unhad .hud-icon { filter: brightness(0); opacity: 0.45; }
+.hud-unhad .hud-icon { filter: brightness(0); opacity: 0.6; }
 .hud-slot[aria-pressed='true'] {
   background: radial-gradient(circle at 50% 46%, ${T.glowLit}, ${T.nookLit} 78%) !important;
   border-color: ${T.glow} !important;
@@ -410,8 +410,9 @@ ${PAPER_CSS}
 .hud-item-text .hud-eats[hidden] { display: none; }
 .hud-item-card .hud-row { grid-column: 1 / -1; margin-top: 8px; gap: 8px; }
 .hud-item-card .hud-row[hidden] { display: none; }
+.hud-how-many { display: flex; align-items: center; gap: 4px; }
 /* First in its row, so the button it prices can grow and wrap without moving it off her thumb. */
-.hud-how-many { order: -1; display: flex; align-items: center; gap: 4px; }
+.hud-row > .hud-how-many { order: -1; }
 .hud-how-many .hud-chip { width: ${T.touchMin}px; padding: 0; font-size: 20px; }
 .hud-how-many-n { min-width: 2.4em; text-align: center; font: 600 21px ${T.display}; color: ${T.text}; }
 .hud-colours { display: flex; flex-direction: column; flex: 1; min-width: 0; }
@@ -446,12 +447,14 @@ ${PAPER_CSS}
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding: 0 10px !important;
+  padding: 0 9px !important;
   border-radius: ${T.touchMin / 2}px !important;
-  font-size: 18px !important;
+  font-size: 17px !important;
 }
 .hud-today-on { font-size: 16px; }
-.hud-today-left { font-size: 16px; color: ${T.accent}; }
+/* A bat is as dark as the chip it's on, so what's on is lit from behind. */
+.hud-today-on .hud-glyph { filter: drop-shadow(0 0 1px ${T.glow}) drop-shadow(0 0 2px ${T.glow}); }
+.hud-today-left { font-size: 15px; color: ${T.accent}; }
 /*
  * What her meals are doing (0.3's A4): a dish's picture a chip, and under the last "till evening",
  * small, so a chip is hardly wider than a thumb and the day beside it keeps its date.
@@ -556,9 +559,9 @@ ${PAPER_CSS}
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  padding: 0 12px 0 10px;
+  padding: 0 10px 0 8px;
   border-radius: ${T.touchMin / 2}px;
-  font: 600 21px ${T.display};
+  font: 600 19px ${T.display};
   color: ${T.onDark};
 }
 .hud-shop-head { padding: 2px 0; }
@@ -613,6 +616,8 @@ ${PAPER_CSS}
 .hud-love small { font-size: 14px; line-height: 1.25; }
 .hud-band { flex: none; font: 600 18px ${T.display}; color: ${T.accent}; white-space: nowrap; }
 .hud-ware[data-sent] { background: ${T.glow}; }
+/* What's laid straight on the town is as dark as its night, so each has a rim to be seen by. */
+.hud-card, .hud-toast, .hud-quick-say, .hud-decor-bar p { outline: 1.5px solid ${T.panelEdge}; }
 /* At the top of the world, under the bar. */
 .hud-toast {
   position: absolute;
@@ -1192,8 +1197,8 @@ ${CAMERA_CSS}
   box-shadow: ${laid(0)};
 }
 .hud .hud-today .hud-glyph { vertical-align: -3px; }
-.hud-today-on, .hud-today-left { margin-left: 4px; }
-.hud-today-window { margin-right: 5px; }
+.hud-today-on, .hud-today-left { margin-left: 3px; }
+.hud-today-window { margin-right: 4px; }
 .hud-candy {
   gap: 6px;
   background: ${T.barShade};

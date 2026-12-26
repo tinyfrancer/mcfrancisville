@@ -52,17 +52,22 @@ older rule further down speaks of pixels, it is about drawing the grid, not abou
 
 ## The pages
 
-- **The HUD is the book.** A sheet is a warm storybook page (`PAGE` in `palette.ts`), plum ink on
-  parchment, torn along the top. What she can press is a **tag** laid on it (cream, a lit edge, a
-  shade under it, corners no two quite alike); what holds a thing is a **window cut in it** (a
-  darker well with the page's shade falling in); a person or a view stands before **the evening**,
-  in an arch.
+- **The HUD is the book, read after dark.** A sheet is a page cut from plum night (`PAGE` in
+  `palette.ts`) with cream ink, torn along the top where the lantern behind it catches the tear.
+  What she can press is a **tag** laid on it (a lighter plum, a lit edge, a shade under it, corners
+  no two quite alike); what holds a thing is a **window cut in it**, lit softly from behind so a bat
+  shows as well as a daisy; a person or a view stands before **the evening**, in an arch.
 - **The bars are a little theatre** round the town: a striped valance with scallops along the top,
   a line of dark hedges, pickets and a pumpkin along the foot.
 - **One accent does one job:** ember is ink for words that matter, pumpkin is the main thing to
-  press, and the lantern's gold is what's picked. Never gold words on parchment.
-- **Two lettering faces**, both open (`public/fonts`, with their licences): Londrina Solid, which
-  looks snipped, for titles, buttons and numbers; Andika, made for new readers, for anything longer.
+  press, and the lantern's gold is what's picked. Whatever's gold or pumpkin takes the dark inks: it
+  goes in `LIT` (`src/hud/paperStyles.ts`), and every word in it turns with it.
+- **Every ink reads at a glance.** `tests/ui/theme.test.ts` holds each to 4.5 to 1 on whatever it's
+  written on, and words are never under 13 pixels.
+- **The lettering is round and thick**, all open (`public/fonts`, with the licences): Baloo 2 for
+  titles, buttons and numbers, Nunito for anything longer, and Chewy for the town's name on the title
+  alone (its file holds only those letters). Light words on dark look thinner than they are, so
+  nothing is set lighter than 600.
 - Edges and grain are small repeating pictures in `src/hud/paperStyles.ts`, sharp at any width.
 
 ## Where it takes its cues

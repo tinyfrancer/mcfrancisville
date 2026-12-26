@@ -268,7 +268,7 @@ export const GLYPHS: Record<GlyphId, ItemArt> = {
     'w',
   ),
   heart: typed(HEART, { r: C.scarlet, R: C.roseLight, s: C.scarletShade }),
-  heartEmpty: typed(HEART, { o: C.plumLight, r: C.dusk, R: C.dusk, s: C.dusk }),
+  heartEmpty: typed(HEART, { o: C.lavenderShade, r: C.dusk, R: C.dusk, s: C.dusk }),
   // The sun coming up over the hills.
   morning: mark(
     (s) => {
