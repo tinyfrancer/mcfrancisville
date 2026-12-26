@@ -16,7 +16,7 @@ export const TODAY_CSS = `
   cursor: pointer;
   align-items: center !important;
 }
-.hud .hud-cal-go { font-weight: 400; }
+.hud .hud-cal-go { font-weight: 600; }
 .hud-cal-go > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .hud-cal-go-mark { margin-left: auto; opacity: 0.7; }
 .hud-today { position: relative; }
@@ -29,7 +29,7 @@ export const TODAY_CSS = `
   height: 9px;
   border-radius: 50%;
   background: ${T.accentButton};
-  border: 2px solid ${T.card};
+  border: 2px solid ${T.barShade};
   animation: hud-dot-settle 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {

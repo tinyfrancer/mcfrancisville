@@ -365,35 +365,46 @@ export const PAPER = {
 } as const;
 
 /**
- * The HUD's paper (docs/art_style.md, "The pages"): warm storybook pages with plum ink, the theatre
- * the town stands in (its bars, cut from evening), and the lantern's light for what's picked.
+ * The HUD's paper (docs/art_style.md, "The pages"): pages cut from night, with cream ink and the
+ * lantern behind them, and the theatre the town stands in (its bars, darker again).
  */
 export const PAGE = {
-  sheet: '#f7ead2',
-  sheetLit: '#fff9ec',
+  sheet: '#2f1e48',
+  sheetLit: '#432f63',
   /** A window cut in the page, and the shade its edge throws in it. */
-  well: '#ead5b2',
-  wellShade: '#c5a578',
-  edge: '#d6b78c',
+  well: '#211335',
+  wellShade: '#10081d',
+  edge: '#6a5192',
   /** A tag she can press. */
-  tag: '#fff7e6',
-  tagEdge: '#e0c59c',
-  ink: '#3a2546',
-  inkSoft: '#6d5270',
+  tag: '#5c4484',
+  tagEdge: '#24153a',
+  ink: '#fff2da',
+  inkSoft: '#d6c5e8',
   /** Words that matter: a price, a heading, what's on today. */
-  ember: '#98371a',
+  ember: '#ffc470',
   /** The main thing to press, and what's picked. */
   pumpkin: '#f49b45',
-  pumpkinShade: '#c86a24',
+  pumpkinShade: '#b85a1c',
   lantern: '#ffcf6e',
+  lanternLit: '#fff1c4',
+  /** The inks on anything lit: gold, pumpkin, or the paper of a letter. */
+  dusk: '#2b1740',
+  duskSoft: '#5a3350',
+  duskEmber: '#7c2413',
+  /** A nook a thing sits in: lit enough behind that a bat shows as well as a daisy. */
+  nook: '#54407a',
+  nookLit: '#8f79b4',
+  /** A letter, the one page here that came from somebody else's desk. */
+  letter: '#f1dfba',
+  letterRule: '#d9bf92',
   /** The bars: a valance along the top and the hedges along the foot. */
-  valance: '#4d3266',
-  valanceLit: '#6b4a88',
-  valanceShade: '#2f1d44',
+  valance: '#2c1a45',
+  valanceLit: '#3f2a5f',
+  valanceShade: '#1c1030',
   /** The evening behind a picture: her in the mirror, a telescope's eyepiece. */
   evening: '#5b4279',
   eveningLit: '#8465a3',
-  shade: '#28163a',
+  shade: '#1f1130',
 } as const;
 
 /** The title's paper hills, from the farthest to the nearest, and the sky down to them. */

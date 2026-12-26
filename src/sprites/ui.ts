@@ -770,10 +770,10 @@ export function glyphKey(glyph: Glyph): string {
 
 const urls = new Map<string, string>();
 
-/** A mark's colours on the HUD's pages: its outline in the page's own ink, softer than the art's. */
+/** A mark's colours on the HUD's pages: its outline in the pages' own shade, softer than the art's. */
 function onPage(palette: Palette): Palette {
   return Object.fromEntries(
-    Object.entries(palette).map(([key, c]) => [key, c === C.ink ? PAGE.ink : c]),
+    Object.entries(palette).map(([key, c]) => [key, c === C.ink ? PAGE.shade : c]),
   );
 }
 

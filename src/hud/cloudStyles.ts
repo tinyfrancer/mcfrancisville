@@ -3,7 +3,7 @@ import { HOLE } from './paperStyles';
 
 /** The Backup tab's cloud section and the offer of a newer town (V1's S2), read into the styles. */
 export const CLOUD_CSS = `
-.hud-sheet .hud-cloud-line { font-size: 14px; color: ${T.muted}; }
+.hud-sheet .hud-cloud-line { font-size: 15px; color: ${T.muted}; }
 .hud-sheet .hud-cloud-code {
   margin: 8px 0;
   padding: 10px;

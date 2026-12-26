@@ -4,22 +4,18 @@ import { THEME as T } from '../ui/theme';
 
 /*
  * What the pages and the theatre round the town are cut from (docs/art_style.md, "The pages"): the
- * two lettering faces, the grain in the paper, and the edges snipped along the bars and the sheets.
+ * lettering, the grain in the paper, and the edges snipped along the bars and the sheets.
  * Each edge is a little picture that repeats, so it's the same crisp shape at any width.
  */
 
 const FONTS = `${import.meta.env.BASE_URL}fonts/`;
 
-/** Every letter but the ×, which this face cuts as a crossed box: Andika's is used for that. */
-const SIGNS = 'unicode-range: U+0000-00D6, U+00D8-FFFF;';
-
-const face = (family: string, file: string, weight: number, more = '') => `
+const face = (family: string, file: string, weight: number) => `
 @font-face {
   font-family: '${family}';
   src: url('${FONTS}${file}') format('woff2');
   font-weight: ${weight};
   font-display: swap;
-  ${more}
 }`;
 
 const svg = (w: number, h: number, body: string) =>
@@ -47,12 +43,17 @@ const HEDGE = svg(
   `<path fill="${PAGE.valance}" d="M0 18v-6c4-1 6-3 7-7 1 3 1 5 0 6 3 0 4-4 6-9 1 4 0 7-1 9 4 0 5-3 8-6 0 3-1 5-3 6h15V4l2.5-3L37 4v7h4V4l2.5-3L46 4v7h4V4l2.5-3L55 4v7h4V4l2.5-3L64 4v7h16c3 0 4-3 5-6 1 3 1 5 0 6 3 0 5-3 7-8 1 4 0 7-1 8h14c-3-6 1-9 5-8 0-2 1-3 2-3s1 1 0 3c4-1 8 2 5 8h20c2-1 4-3 5-7 1 3 1 5 0 7 3 0 5-3 6-6 1 3 0 5-1 6h20V8c0-4 3-6 6.5-6S172 4 172 8v4h14c3 0 4-3 5-8 1 4 1 6 0 8 3 0 5-3 7-6 0 3-1 5-2 6h12c3-1 5-3 6-8 1 4 1 6 0 8 4 0 6-3 7-6 1 3 0 5-1 6h20v6z"/>`,
 );
 
-/** A page's torn top edge. */
-const TORN = svg(
-  180,
-  10,
-  `<path fill="${PAGE.sheetLit}" d="M0 10V5c6-2 11 0 17-1s9-3 16-2 10 2 18 1 11-3 19-2 11 3 18 2 10-3 18-2 12 3 20 2 10-3 18-2 11 2 17 2 13-1 19 2v5z"/>`,
-);
+/** A page's torn top edge, the lantern behind it catching the tear. */
+const TORN = (() => {
+  const tear =
+    '5c6-2 11 0 17-1s9-3 16-2 10 2 18 1 11-3 19-2 11 3 18 2 10-3 18-2 12 3 20 2 10-3 18-2 11 2 17 2 13-1 19 2';
+  return svg(
+    180,
+    10,
+    `<path fill="${PAGE.sheetLit}" d="M0 10V${tear}v5z"/>` +
+      `<path fill="none" stroke="${PAGE.lantern}" stroke-opacity=".75" stroke-width="1.4" d="M0 ${tear}"/>`,
+  );
+})();
 
 /** The grain pressed into every page: a scatter of short fibres, some lighter, some darker. */
 const GRAIN = (() => {
@@ -69,8 +70,8 @@ const GRAIN = (() => {
   return svg(
     160,
     160,
-    `<g fill="none" stroke-width=".8" stroke-linecap="round"><path stroke="#fff" stroke-opacity=".55" d="${light}"/>` +
-      `<path stroke="${PAGE.wellShade}" stroke-opacity=".3" d="${dark}"/></g>`,
+    `<g fill="none" stroke-width=".8" stroke-linecap="round"><path stroke="${PAGE.ink}" stroke-opacity=".09" d="${light}"/>` +
+      `<path stroke="${PAGE.wellShade}" stroke-opacity=".28" d="${dark}"/></g>`,
   );
 })();
 
@@ -151,18 +152,51 @@ export const cut = (r: number) =>
 
 /** How a scrap of paper sits on a page, `up` pixels off it, lit along its top edge. */
 export const laid = (up: number) =>
-  `inset 0 1.5px 0 rgba(255, 255, 255, 0.85), 0 ${up}px 0 ${T.buttonEdge}, 0 ${up + 1}px ${up * 2 + 2}px ${T.shadow}`;
+  `inset 0 1.5px 0 rgba(255, 236, 205, 0.2), 0 ${up}px 0 ${T.buttonEdge}, 0 ${up + 1}px ${up * 2 + 2}px ${T.shadow}`;
 
 /** How a window cut in a page looks: the page's edge throwing its shade in from the top left. */
-export const HOLE = `inset 0 2px 3px ${T.fieldShade}, inset 1.5px 0 2px ${T.fieldShade}, 0 1px 0 rgba(255, 255, 255, 0.7)`;
+export const HOLE = `inset 0 2px 3px ${T.fieldShade}, inset 1.5px 0 2px ${T.fieldShade}, 0 1px 0 rgba(255, 236, 205, 0.14)`;
 
 export const GRAINED = GRAIN;
 
+/** Everything gold or pumpkin, and a letter: whatever's written on these is in the dark inks. */
+const LIT = [
+  '.hud-primary',
+  '.hud-sheet-tab[aria-selected="true"]',
+  '.hud-chip[aria-pressed="true"]',
+  '.hud-quick-slot[aria-pressed="true"]',
+  '.hud-sky-chip[aria-pressed="true"]',
+  '.hud-camera-button[aria-pressed="true"]',
+  '.hud-camera-filter[aria-pressed="true"]',
+  '.hud-bottom[data-open] .hud-more',
+  '.hud-cal-day.hud-cal-now',
+  '.hud-fair-target.hud-fair-glint',
+  '.hud-ware[data-sent]',
+  '.hud-project-ask',
+  '.hud-toast-special',
+  '.hud-map-centre',
+  '.hud-map-here .hud-map-name',
+  '.hud-letter',
+].join(', ');
+
 export const PAPER_CSS = `
-${face('Londrina Solid', 'londrina-solid-latin-400-normal.woff2', 400, SIGNS)}
-${face('Londrina Solid', 'londrina-solid-latin-900-normal.woff2', 900, SIGNS)}
-${face('Andika', 'andika-latin-400-normal.woff2', 400, 'size-adjust: 94%;')}
-${face('Andika', 'andika-latin-700-normal.woff2', 700, 'size-adjust: 94%;')}
+${face('Baloo 2', 'baloo-2-latin-600-normal.woff2', 600)}
+${face('Baloo 2', 'baloo-2-latin-700-normal.woff2', 700)}
+${face('Nunito', 'nunito-latin-600-normal.woff2', 600)}
+${face('Nunito', 'nunito-latin-800-normal.woff2', 800)}
+${face('Chewy', 'chewy-title.woff2', 400)}
+/* The inks: cream on a page and on every tag laid on it, and dark on whatever's lit. */
+.hud, :where(.hud button) {
+  --ink: ${PAGE.ink};
+  --ink-soft: ${PAGE.inkSoft};
+  --ink-loud: ${PAGE.ember};
+}
+:is(${LIT}) {
+  --ink: ${PAGE.dusk};
+  --ink-soft: ${PAGE.duskSoft};
+  --ink-loud: ${PAGE.duskEmber};
+  color: ${T.text};
+}
 /* A picture is finer than it's shown (\`render/stage.ts\`), so it says its size; a class can say another. */
 :where(canvas[data-art]) { width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); }
 /* The theatre: a striped valance scalloped along its foot, and the hedges along the bottom. */

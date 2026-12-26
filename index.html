@@ -6,7 +6,7 @@
          furniture clear of them with env(safe-area-inset-*). No user-scalable=no: iOS ignores it,
          and touch-action on the canvas is what actually stops accidental zoom. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#4d3266" />
+    <meta name="theme-color" content="#2c1a45" />
     <!-- An installed home-screen app keeps its own storage and is exempt from Safari's seven-day
          wipe of script-written data, which is what protects her save (decisions.md 5). -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -70,25 +70,26 @@
     <!-- The lettering, fetched with the page so its first words are already in it (decision 392). -->
     <link
       rel="preload"
-      href="/fonts/londrina-solid-latin-400-normal.woff2"
+      href="/fonts/baloo-2-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/londrina-solid-latin-900-normal.woff2"
+      href="/fonts/baloo-2-latin-700-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/andika-latin-400-normal.woff2"
+      href="/fonts/nunito-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
+    <link rel="preload" href="/fonts/chewy-title.woff2" as="font" type="font/woff2" crossorigin />
     <title>McFrancisVille</title>
     <style>
       html,
@@ -99,9 +100,9 @@
         height: 100%;
         overflow: hidden;
         overscroll-behavior: none;
-        background: #28163a;
-        color: #fff9ec;
-        font-family: 'Andika', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+        background: #1f1130;
+        color: #fff2da;
+        font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
       }
       #app {
         position: relative;

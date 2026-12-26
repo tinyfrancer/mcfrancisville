@@ -9,7 +9,7 @@ export const PET_CSS = `
   align-items: center;
   gap: 4px 8px;
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .hud-pet-fond .hud-pet-hearts { display: flex; gap: 2px; }
 .hud-pet-bar {

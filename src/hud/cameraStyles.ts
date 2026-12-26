@@ -68,7 +68,7 @@ export const CAMERA_CSS = `
   overflow-x: auto;
   overscroll-behavior: contain;
 }
-.hud-camera-shelf p { margin: 6px; font-size: 14px; }
+.hud-camera-shelf p { margin: 6px; font-size: 15px; }
 .hud .hud-camera-sticker-pick { flex: none; padding: 0; width: 48px; }
 .hud .hud-camera-input {
   flex: 1;
@@ -80,7 +80,7 @@ export const CAMERA_CSS = `
   box-shadow: ${HOLE};
   background: ${T.polaroid};
   color: ${T.polaroidInk};
-  font: 16px ${T.font};
+  font: 600 16px ${T.font};
   pointer-events: auto;
   user-select: text;
   -webkit-user-select: text;
@@ -124,7 +124,7 @@ export const CAMERA_CSS = `
   background: ${T.dim};
   color: ${T.onDark};
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
   pointer-events: none;
 }
 .hud .hud-camera-strip .hud-glyph { pointer-events: none; }

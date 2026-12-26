@@ -16,10 +16,10 @@ export const FIRST_DAY_CSS = `
 }
 .hud-first-day-step .hud-glyph { vertical-align: top; }
 .hud-first-day-mark { padding-top: 8px; }
-.hud-first-day-title { display: block; font: 400 20px/1.2 ${T.display}; margin-bottom: 4px; }
-.hud-first-day-count { font-weight: 600; font-size: 15px; opacity: 0.8; }
+.hud-first-day-title { display: block; font: 600 20px/1.2 ${T.display}; margin-bottom: 4px; }
+.hud-first-day-count { font-weight: 800; font-size: 15px; opacity: 0.8; }
 .hud-sheet .hud-first-day-line { margin: 0 0 4px; font-size: 15px; }
-.hud-sheet .hud-first-day-gift { margin: 0; font-size: 14px; opacity: 0.85; }
+.hud-sheet .hud-first-day-gift { margin: 0; font-size: 15px; opacity: 0.85; }
 .hud-first-day-step[data-done] .hud-first-day-title { opacity: 0.75; }
 .hud [data-hint] { animation: hud-hint-glow 1600ms ease-in-out infinite; }
 @keyframes hud-hint-glow {

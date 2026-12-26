@@ -11,7 +11,7 @@ export const PROJECT_CSS = `
   box-shadow: ${laid(1)};
 }
 .hud-project h3 { margin: 0 0 4px; font-size: 21px; }
-.hud-project p { margin: 0 0 6px; font-size: 14px; }
+.hud-project p { margin: 0 0 6px; font-size: 15px; }
 .hud-project small { color: ${T.muted}; }
 .hud-project-picture {
   display: flex;
@@ -44,7 +44,7 @@ export const PROJECT_CSS = `
 .hud-project-need .hud-icon-box { width: 32px; height: 32px; }
 .hud-project-need small { display: block; }
 .hud-project-need[data-done] { opacity: 0.6; }
-.hud-project-stage { color: ${T.accent}; font-weight: 600; }
+.hud-project-stage { color: ${T.accent}; font-weight: 800; }
 .hud-project-need .hud-primary { grid-column: 2 / span 2; }
 .hud-project-ask {
   margin-top: 8px;
