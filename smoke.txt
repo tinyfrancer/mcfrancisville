@@ -1,0 +1,317 @@
+== home
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs home
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- home: home
+PASS  at home, the Decorate button is a full thumb and on screen  ({"x":11,"y":794,"width":44,"height":44})
+PASS  a tap while decorating picks a piece up  (twoHeadedDuck)
+PASS  the next tap puts it down there, and Turn turns it  ({"id":"twoHeadedDuck","tx":9,"ty":9,"turn":1})
+PASS  the decorating bar sits on screen above the home bar  ({"x":10,"y":794,"width":370,"height":44})
+PASS  .hud-surfaces-sheet is on the sheet frame  ({"title":"Walls & floors","size":29,"picture":false,"wide":false,"tabs":["Wallpaper","Flooring"],"parts":true})
+PASS  .hud-surfaces-sheet's Wallpaper tab shows its own panel  ({"on":"Wallpaper","shown":["hud-tab-4-walls"]})
+PASS  .hud-surfaces-sheet's Flooring tab shows its own panel  ({"on":"Flooring","shown":["hud-tab-4-floors"]})
+PASS  .hud-storage-sheet is on the sheet frame  ({"title":"Storage chest","size":29,"picture":false,"wide":false,"tabs":["Furniture","Items"],"parts":true})
+PASS  .hud-storage-sheet's Furniture tab shows its own panel  ({"on":"Furniture","shown":["hud-tab-5-furniture"]})
+PASS  .hud-storage-sheet's Items tab shows its own panel  ({"on":"Items","shown":["hud-tab-5-items"]})
+PASS  the storage chest puts a piece out beside her, picked up  (succulents)
+PASS  Done stops decorating
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  after a reload she is still at home, with the duck put away where she left it  ({"scene":"home","duck":true})
+PASS  the door mat takes her back out to her front step  ({"tx":4,"ty":9})
+--- home: chest
+PASS  at home, the bag's Put away all puts the whole stack in her chest  ({"bag":0,"chest":3})
+PASS  the chest's Items tab takes the whole stack back out into her bag  ({"bag":3,"chest":0})
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  what she put away is still in her chest after a reload  ([{"id":"stone","count":1}])
+--- home: display
+PASS  .hud-display-sheet is on the sheet frame  ({"title":"Bell jar","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  the bell jar takes the luna moth from her bag and shows it  ({"shows":"lunaMoth","bag":0})
+PASS  the bell jar's Take it out puts the moth back in her bag  ({"shows":null,"bag":1})
+--- home: tabletop
+PASS  a tap while decorating puts the side table down  (sideTable)
+PASS  a tap on the table with the mug picked up stands the mug on it  ({"id":"skullMug","tx":8,"ty":9,"turn":0,"on":true})
+PASS  a tap on the mug again picks up the table under it  (sideTable)
+PASS  the table moves, and the mug goes with it  ([{"id":"sideTable","tx":4,"ty":10,"turn":0},{"id":"skullMug","tx":4,"ty":10,"turn":0,"on":true}])
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  after a reload the mug is still on its table  ({"id":"skullMug","tx":4,"ty":10,"turn":0,"on":true})
+PASS  the table goes in the chest with the mug
+--- home: craft
+PASS  .hud-craft-sheet is on the sheet frame  ({"title":"Workbench","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  the workbench makes a stump stool into her storage chest
+PASS  the roomy extension builds her house bigger  (1)
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  after a reload her house is still the bigger size  (1)
+--- home: backRoom
+PASS  the workbench builds her a back room  (["main","back"])
+PASS  she is in her back room, at home still  ({"scene":"home","width":11})
+PASS  a tap puts a piece down in the back room  (cauldron)
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  after a reload she is in her back room, with the cauldron where she put it  ({"here":"back","piece":"cauldron"})
+PASS  back through, she stands in the doorway  ({"tx":1,"ty":3})
+--- home: yard
+PASS  the tray’s Decorate starts decorating her yard
+PASS  her chest puts the garden bench out in her yard  (gardenBench)
+PASS  a tap puts the bench down on the lawn  (gardenBench,gardenBench)
+PASS  she walks round the bench, never through it  (5,13 5,12 6,12 7,12 8,12)
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  after a reload the bench is still in her yard  (gardenBench)
+PASS  the bench goes back in her chest
+--- home: cook
+PASS  .hud-stove-sheet is on the sheet frame  ({"title":"Stove","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  the stove cooks pumpkin soup into her bag  (1)
+PASS  the stove says what she cooked  (A late-night snackie! Pumpkin soup, cooked. It's in your bag.)
+PASS  the soup's card says what eating it does  (Eat it: a spring in your step till the window turns.)
+PASS  no meal chip in the top bar before she eats
+PASS  eating the soup puts a spring in her step  (Mmm, pumpkin soup! A spring in your step till morning.)
+PASS  upright, the chip for what she ate is in the top bar, a thumb's size, clear of the day (whole) and Settings  ({"chip":{"left":176,"top":6,"right":250,"bottom":50},"day":{"left":105,"top":6,"right":170,"bottom":50},"dayCut":false,"neighbours":{"left":256,"top":6,"right":300,"bottom":50},"settings":{"left":306,"top":6,"right":350,"bottom":50},"spills":false,"width":390})
+PASS  a tap on the chip says what the soup is doing  (A spring in your step till morning.)
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  after a reload the spring is still in her step  (1.35)
+PASS  after a reload, the chip for what she ate is in the top bar, a thumb's size, clear of the day (whole) and Settings  ({"chip":{"left":176,"top":6,"right":250,"bottom":50},"day":{"left":105,"top":6,"right":170,"bottom":50},"dayCut":false,"neighbours":{"left":256,"top":6,"right":300,"bottom":50},"settings":{"left":306,"top":6,"right":350,"bottom":50},"spills":false,"width":390})
+PASS  on its side, the chip for what she ate is in the top bar, a thumb's size, clear of the day (whole) and Settings  ({"chip":{"left":221,"top":340,"right":295,"bottom":384},"day":{"left":105,"top":340,"right":215,"bottom":384},"dayCut":false,"neighbours":{"left":301,"top":340,"right":345,"bottom":384},"settings":{"left":351,"top":340,"right":395,"bottom":384},"spills":false,"width":844})
+--- home: windows
+PASS  a wallpaper with windows is hung by taps  (archWindow)
+PASS  at ten at night her windows show the night sky, deep and blue  ({"r":30,"g":24,"b":55,"sum":109})
+PASS  at noon they show a day sky, light and blue  ({"r":100,"g":146,"b":197,"sum":443})
+--- home: winterSets
+PASS  in December Cobweb Corner has winter woollies, and a whole snug look for the week  (2 3)
+PASS  a winter woolly is bought into her closet  (Buy Puffer jacket for 540)
+PASS  the cabin and observatory pieces are put out in her room by taps  ([{"id":"rockingChair","tx":5,"ty":4,"turn":0},{"id":"logStove","tx":6,"ty":4,"turn":0},{"id":"brassTelescope","tx":7,"ty":4,"turn":0}])
+PASS  walking up to the rocking chair sits her in it
+PASS  walking up to the telescope plays the Starlight Lullaby
+--- home: attic
+PASS  the workbench builds her an attic  (["main","back","attic"])
+PASS  the back room has a ladder up  ({"tx":9,"ty":3,"to":"attic","ladder":true})
+PASS  she is up in her attic, under the eaves  ({"eaves":true,"width":7})
+PASS  a tap puts a piece down in the attic  (cauldron)
+PASS  a tall piece stays off the back row, and she is told why  ({"id":"grandClock","tx":3,"ty":6,"turn":0})
+PASS  at ten at night the round window shows the night sky  ({"r":50,"g":38,"b":79,"sum":167})
+PASS  down the hatch, she stands at the foot of the ladder  ({"tx":9,"ty":3})
+PASS  no console errors
+
+97/97 checks passed
+== neighbours
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs neighbours
+
+note  booAcres runs too, since scarah needs it
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- neighbours: neighbours
+PASS  no welcome is left open
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Barty","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  the talk shows how close they are, out of ten  (10)
+PASS  every answer is a full thumb and on screen  (3 buttons)
+PASS  on its side, every answer in the talk is on screen
+PASS  a gift and a talk bring barty closer  (20)
+PASS  barty remembers what she gave them  (purseButter)
+PASS  saying bye lets them go on their way
+PASS  .hud-mail-sheet is on the sheet frame  ({"title":"Your mailbox","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  Maude's letter teaches her a recipe  (Enclosed: Recipe learned: Moonflower lamp! Make it at your workbench at home.)
+PASS  the title greets her with his words every time after  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  friendships and letters are still there after a reload  ({"points":305,"mail":3})
+PASS  what she gave is still remembered after a reload  (purseButter)
+PASS  her answers are chips, each a full thumb and on screen, with Bye beside them  ([{"reply":true,"h":44,"right":179},{"reply":true,"h":44,"right":334},{"reply":true,"h":44,"right":222},{"reply":false,"h":44,"right":300}])
+PASS  on its side, every chip is on screen
+PASS  maude keeps her answer  (mystery)
+PASS  the chips go once she has answered
+PASS  walking up to the Moon Pie Man opens his cart
+--- neighbours: relations
+PASS  the 👥 is in the top bar, a thumb wide, clear of the day and Settings  ({"button":{"left":221,"right":265,"top":6,"bottom":50},"day":{"left":105,"right":215,"top":6,"bottom":50},"settings":{"left":271,"right":315,"top":6,"bottom":50},"width":390})
+PASS  .hud-neighbours-sheet is on the sheet frame  ({"title":"Your neighbours","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  all twelve neighbours live here, and every one is on it by name  (["maude","rufus","wrapunzel","agatha","barty","cody","ollie","nessa","gourdon","hazel","boothoven","scarah"])
+PASS  the mayor is only a shape on it till she's met him  (The mayorNobody's met the mayor yet. Someday, perhaps.)
+PASS  .hud-neighbour-sheet is on the sheet frame  ({"title":"Maude","size":29,"picture":true,"wide":false,"tabs":["About","Gifts"],"parts":true})
+PASS  .hud-neighbour-sheet's About tab shows its own panel  ({"on":"About","shown":["hud-tab-5-about"]})
+PASS  .hud-neighbour-sheet's Gifts tab shows its own panel  ({"on":"Gifts","shown":["hud-tab-5-gifts"]})
+PASS  maude's page shows what they'll give at each band  (3)
+PASS  Find closes the sheet and sets her walking
+PASS  Find says where rufus is, and never hops her there  (Rufus is at Crumbs & Curios. Head over and say hello!)
+--- neighbours: mystery
+PASS  the mayor's letter welcomes her by name  (Dear Smoke,
+
+Welcome to McFran)
+PASS  reading it pins the mayor's letter to her corkboard
+PASS  her corkboard is up at home
+PASS  .hud-corkboard-sheet is on the sheet frame  ({"title":"Who is the mayor?","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  the corkboard shows the clues found and the suspects so far  (Who is the mayor?2 of 14 clues pinned up. Red string at the )
+PASS  the corkboard keeps one pin for the mayor, marked ???  (???One pin left. Whoever the mayor is, they belong right here.)
+PASS  every clue card fits on screen
+--- neighbours: faces
+PASS  a loved gift changes rufus's face on the bust, upright  (happy -> laugh)
+PASS  and on rufus in the world, and on her, the same face, upright  ({"her":"laugh","neighbours":[{"id":"rufus","feel":"laugh"},{"id":"agatha","feel":null},{"id":"barty","feel":null},{"id":"cody","feel":null},{"id":"boothoven","feel":null}]})
+PASS  a loved gift changes agatha's face on the bust, on its side  (neutral -> laugh)
+PASS  and on agatha in the world, and on her, the same face, on its side  ({"her":"laugh","neighbours":[{"id":"rufus","feel":null},{"id":"agatha","feel":"laugh"},{"id":"barty","feel":null},{"id":"cody","feel":null},{"id":"boothoven","feel":null}]})
+--- neighbours: alive
+PASS  everyone standing in town is drawn more than one way within four seconds  ([{"id":"maude","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":true}"]},{"id":"agatha","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":true,\"blink\":true}"]},{"id":"barty","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":true,\"blink\":true}"]},{"id":"cody","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":true}"]},{"id":"boothoven","stances":["{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":true,\"blink\":false}"]},{"id":"scarah","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":true,\"blink\":true}"]}])
+PASS  two standing together chatter, a bubble over one  (… cody)
+PASS  on its side too, they breathe and blink  ([{"id":"maude","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":true}"]},{"id":"agatha","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":true}","{\"sit\":false,\"out\":false,\"blink\":false}"]},{"id":"barty","stances":["{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":true,\"blink\":false}"]},{"id":"cody","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":true}"]},{"id":"boothoven","stances":["{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":true}"]},{"id":"scarah","stances":["{\"sit\":false,\"out\":false,\"blink\":false}","{\"sit\":false,\"out\":true,\"blink\":false}","{\"sit\":false,\"out\":false,\"blink\":true}"]}])
+--- farm: booAcres
+PASS  down the main road west of town is Boo Acres
+PASS  a bed at Boo Acres says what a tap will do  (A wild bed✕Dig it over, and it's ready for a seed.Dig it over)
+PASS  the bed at Boo Acres is dug over, and asks for a seed
+PASS  a pumpkin is planted in the fields at Boo Acres  ({"crop":"pumpkin","plantedAt":1790607619113,"waterings":0,"lastWatered":null})
+--- neighbours: lives
+PASS  someone is in at ten in the morning
+PASS  maude talks to her in library
+--- neighbours: everyone
+PASS  all twelve neighbours live in town  (12)
+PASS  Ollie's house stands on its lot
+PASS  going into Ollie's cottage says so  (Ollie's cottage. Letters everywhere, in very neat piles, and a bicycle bell on the door.)
+PASS  the mat takes her back out in front of Ollie's door
+--- neighbours: scarah
+PASS  Scarah is at Boo Acres of a weekday morning  ({"zone":"booAcres","tx":28,"ty":13})
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Scarah","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  a tap on Scarah talks to her  (Scarah: Ooh, I like your stompy boots. You'd look lovely in a field of sunflowers. Most things do.)
+PASS  the farmhouse door goes into Scarah's farmhouse
+PASS  going into Scarah's farmhouse says so  (Scarah's farmhouse. It smells of fresh bread and hay, and there's a crow-sized cushion by the fire.)
+--- neighbours: jobs
+PASS  walking up to Rufus's flower buckets opens them as a shop  (Rufus's flower buckets)
+PASS  .hud-shop-sheet is on the sheet frame  ({"title":"Rufus's flower buckets","size":29,"picture":false,"wide":false,"tabs":[],"parts":true})
+PASS  his buckets have something in them today  (8)
+PASS  at book club, Maude's talk has its verb
+PASS  upright, every one of the talk's actions is on screen
+PASS  on its side, every one of the talk's actions is on screen
+PASS  picking next week's book offers three  (3)
+PASS  her pick is kept for next week, and Maude answers it  ({"on":"2026-11-11","choice":"littleWomenInSheets"} Four sisters, four sheets, and a lot of floating. It's practically my life story.)
+PASS  the verb is done for tonight
+--- neighbours: robBoo
+PASS  the mayor has promised, and is nowhere about yet  ({"ready":"2026-11-17","met":null,"about":false})
+PASS  .hud-reveal-sheet is on the sheet frame  ({"title":"The mayor","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  the dust sheet comes off the mayor, and it is Rob Boo  (["The mayor","Rob Boo, the mayor"])
+PASS  she has met the mayor, his clue is pinned, and he is there in the hall  ({"met":"2026-11-17","here":true,"pinned":"2026-11-17"})
+PASS  the next morning Rob Boo is out on the town hall's steps  ({"zone":"town","tx":28,"ty":27,"met":"2026-11-17"})
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Rob Boo","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  a tap on Rob Boo talks to him  (Rob Boo: School run done? You've been up since dawn and so have I. Well, I never sleep. But I appreciate a dawn.)
+--- neighbours: married
+PASS  the neighbours sheet's Cody is visiting her  ({"zone":"home","doing":{"visiting":"her"}})
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody asks how her day was, with her three answers, his hearts full  ({"said":"Okay, booby, debrief. How was today?","chips":["It was good!","Long day…","Tell you later"],"hearts":10})
+PASS  tapping "Long day…", he answers it, and what she said is kept for tomorrow  ({"said":"Long day? Feet up. I'll do the snacks. I'll do all of the snacks.","kept":{"day":"2026-10-05","answer":"long"},"buttons":["Snack run","Stargazing","Our song","Chat","Give a gift","Bye"]})
+PASS  what they can do together at hers is beside Chat  (["Snack run","Stargazing","Our song","Chat","Give a gift","Bye"])
+PASS  his page calls him married, never "getting to know you"  ([" Married, 6 years"," Cody is at your house, visiting you!"," He says it's tomorrow. It's always tomorrow.","Cody has sent you:"])
+PASS  no console errors
+
+102/102 checks passed
+== critters
+
+> mcfrancisville@0.0.0 smoke
+> node scripts/smoke/run.mjs critters
+
+--- boot: boot
+PASS  the canvas has a backing size
+PASS  the bars run along the top and bottom, and the world fills the room between them  ({"box":{"left":0,"top":54,"right":390,"bottom":784},"room":{"left":0,"top":54,"right":390,"bottom":784}})
+PASS  the canvas has been drawn on
+PASS  the game opens on its title screen
+PASS  his dedication to her follows the title the first time  (To my beautiful perfect angel baby wife, who is my whole world.)
+PASS  a new game opens the character creator
+PASS  .hud-creator is on the sheet frame  ({"title":"Welcome to McFrancisVille!","size":29,"picture":false,"wide":false,"tabs":["You","Hair","Face","Tattoos"],"parts":true})
+PASS  .hud-creator's You tab shows its own panel  ({"on":"You","shown":["hud-tab-1-you"]})
+PASS  .hud-creator's Hair tab shows its own panel  ({"on":"Hair","shown":["hud-tab-1-hair"]})
+PASS  .hud-creator's Face tab shows its own panel  ({"on":"Face","shown":["hud-tab-1-face"]})
+PASS  .hud-creator's Tattoos tab shows its own panel  ({"on":"Tattoos","shown":["hud-tab-1-tattoos"]})
+PASS  the creator won't finish without a name
+PASS  the preview is her at a whole-number scale  ({"width":96,"height":144})
+PASS  finishing the creator dresses her in what was picked  (Smoke bunches)
+PASS  the creator closes
+PASS  .hud-talk-sheet is on the sheet frame  ({"title":"Cody","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  Cody says hello to his new neighbour  (Hey, you made it. I'm Cody, your neighbo)
+PASS  her first visit's gift is on his greeting  ( A little welcome gift: 2 toasted ghost mallows, in your bag.)
+PASS  Cody's list for her first day follows his hello
+PASS  .hud-first-day is on the sheet frame  ({"title":"Your first day","size":29,"picture":true,"wide":false,"tabs":[],"parts":true})
+PASS  it lists six things to try, none done yet  (0/6)
+PASS  Got it closes it
+--- critters: critters
+PASS  critters are out after dark  (rolyPoly, owlEyeMoth, ghostMoth, blueOrb, catfish, ghostMinnow)
+PASS  a critter is out where she can see it
+PASS  tapping a critter walks her up to it and nets it  (rolyPoly)
+PASS  a new catch goes in the Curiosity Cabinet, with a fuss  (0 -> 1)
+PASS  .hud-cabinet-sheet is on the sheet frame  ({"title":"Curiosity Cabinet","size":29,"picture":false,"wide":false,"tabs":["Cases","Fossils","Sky","Shelves"],"parts":true})
+PASS  .hud-cabinet-sheet's Cases tab shows its own panel  ({"on":"Cases","shown":["hud-tab-2-cases"]})
+PASS  .hud-cabinet-sheet's Fossils tab shows its own panel  ({"on":"Fossils","shown":["hud-tab-2-fossils"]})
+PASS  .hud-cabinet-sheet's Sky tab shows its own panel  ({"on":"Sky","shown":["hud-tab-2-sky"]})
+PASS  .hud-cabinet-sheet's Shelves tab shows its own panel  ({"on":"Shelves","shown":["hud-tab-2-shelves"]})
+PASS  a case tapped is told in the foot, its picture big beside its name  ({"name":"Not found yet (one of the moths and butterflies)","width":64})
+PASS  the Curiosity Cabinet has a thumb-sized case for every critter, all on screen  ({"cases":74,"thumb":true,"onScreen":true,"found":"1 of 74 found, 0 on show at Crumbs & Curios. 1 of 74 shinies."})
+PASS  on its own tab, her shelves to finish, and every squishy and doll she's still to have  ({"sets":17,"setsFit":true,"shelves":19})
+PASS  it counts what she has found  (1 of 74 found, 0 on show at Crumbs & Curios. 1 of 74 shinies.)
+PASS  walking up to a case in Wrapunzel's museum opens it
+PASS  .hud-museum-sheet is on the sheet frame  ({"title":"Crumbs & Curios","size":29,"picture":false,"wide":false,"tabs":["To donate","On show"],"parts":true})
+PASS  .hud-museum-sheet's To donate tab shows its own panel  ({"on":"To donate","shown":["hud-tab-3-donate"]})
+PASS  .hud-museum-sheet's On show tab shows its own panel  ({"on":"On show","shown":["hud-tab-3-show"]})
+PASS  donating puts it on show, with a label  (A shiny roly-poly! Wrapunzel gasps, then gasps again, and gives it the case by the window.)
+PASS  the Cabinet and the museum are still there after a reload
+--- critters: fishing
+PASS  fish are in the water at noon  (ghostMinnow, pumpkinseed, booKoi)
+PASS  tapping a shadow walks her to the bank and casts her rod
+PASS  a tap on the bite lands the fish, into her bag  (ghostMinnow)
+PASS  a common fish lands with one tap in time  (1 taps)
+PASS  the fish landed is measured, its best kept in the Cabinet  (2)
+PASS  the catch is told with a fuss
+--- critters: iceFishing
+PASS  in January the fish are under the frozen pond  (icicleSmelt, bobblePerch, ghostMinnow)
+PASS  a tap on a shadow under the ice casts her rod through a hole in it  ({"held":"rod","onIce":true})
+PASS  a tap on the bite lands it, through the ice  (icicleSmelt)
+--- critters: drifter
+PASS  a shy critter is out somewhere to try
+PASS  rushed at, a shy critter hops a tile away, drawn from where it was  ({"slot":3,"critter":"mourningCloak","tx":25,"ty":37,"key":"critter:11:3","hop":{"tx":26,"ty":36,"t":0.215625}})
+PASS  creeping up, she nets it  (mourningCloak)
+--- critters: fossils
+PASS  a place has a mound with a fossil in it today
+PASS  tapping the mound walks her up to it, and she digs up a fossil, with a fuss  (town stoneAcorn {"count":1,"dug":true,"solid":true})
+PASS  the Cabinet has a Fossils tab, a thumb-sized case for each, the one she dug drawn in its own  (stoneAcorn {"slots":12,"names":["Not dug up yet","Not dug up yet","Not dug up yet","Stone acorn","Not dug up yet","Not dug up yet","Not dug up yet","Not dug up yet","Not dug up yet","Not dug up yet","Not dug up yet","Not dug up yet"],"fit":true})
+PASS  a fossil given to the museum goes in the seventh case, with a label  (The stone acorn sits in a little egg cup. Its hat is at a jaunty angle.)
+--- critters: crawlies
+PASS  a creepy-crawly is out at Boo Acres
+PASS  tapping a creepy-crawly at Boo Acres walks her up to it and nets it  (woollyBear)
+PASS  Wrapunzel's museum has an eighth case and a ninth, for the creepy-crawlies
+PASS  a creepy-crawly given to the museum goes on show  (woollyBear)
+PASS  no console errors
+
+62/62 checks passed
